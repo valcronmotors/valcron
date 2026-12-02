@@ -117,6 +117,32 @@ export function displayVehiclePrice(
   if (vehicle.pricing.landedEstimateUsd && vehicle.pricing.landedEstimateUsd > 0) {
     return { label: "Precio", primary: `US$${formatDecimal(vehicle.pricing.landedEstimateUsd, vehicle.pricing.landedEstimateUsd % 1 ? 2 : 0)}`, secondary: undefined };
   }
+  // Vehicles priced in DOP (local stock) always display in pesos, regardless
+  // of the visitor's display-currency toggle, and show no converted secondary.
+  if (
+    vehicle.listingKind !== "auction" &&
+    vehicle.pricing.currency === "DOP" &&
+    vehicle.pricing.rdPrice &&
+    vehicle.pricing.rdPrice > 0
+  ) {
+    const mode =
+      vehicle.pricing.publicPriceMode ??
+      resolvePublicPriceMode(
+        "valcron_stock",
+        vehicle.pricing.kind === "consult"
+          ? "contact"
+          : vehicle.pricing.kind === "from"
+            ? "from"
+            : vehicle.pricing.kind === "estimated"
+              ? "estimated"
+              : "fixed",
+      );
+    return {
+      label: mode === "fixed" ? "Precio de venta" : "Precio",
+      primary: formatCustomerFacingPrice(mode, vehicle.pricing.rdPrice, "DOP"),
+      secondary: undefined,
+    };
+  }
   const mode =
     vehicle.pricing.publicPriceMode ??
     resolvePublicPriceMode(
@@ -200,7 +226,10 @@ export function buildVehicleWhatsAppMessage(vehicle: PublicVehicle) {
   if (vehicle.availability === "sold") {
     return `Hola, me interesa un vehículo similar a este: ${title}. ${url}`;
   }
-  const price = formatVehiclePrice(vehicle.pricing.usdPrice, "USD");
+  const price =
+    vehicle.pricing.currency === "DOP" && vehicle.pricing.rdPrice
+      ? formatVehiclePrice(vehicle.pricing.rdPrice, "DOP")
+      : formatVehiclePrice(vehicle.pricing.usdPrice, "USD");
   return `Hola Valcron, quiero cotizar este vehículo: ${title}${price ? ` · precio ${price}` : ""}. ${url}`;
 }
 
