@@ -533,4 +533,197 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
     ],
     cta: { href: "/inventario", label: "Ver inventario" },
   },
+  {
+    kind: "guide",
+    slug: "importacion-por-encargo",
+    title: "Importación por encargo: cómo funciona el servicio paso a paso",
+    seoTitle: "Importación por encargo en República Dominicana | Valcron Motors",
+    description:
+      "Cómo funciona la importación por encargo con Valcron Motors: tú eliges el vehículo y eres su dueño; nosotros gestionamos subasta, transporte, aduana y primera placa. Pasos, costos y gestión por tramos.",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    category: "Importación",
+    excerpt:
+      "Importar por encargo no es comprar un carro «a ciegas»: es un servicio de gestión con pasos, documentos y costos separados. Aquí está el proceso completo, sin letra pequeña.",
+    hero: {
+      src: EDITORIAL.port.src,
+      alt: "Puerto y logística de vehículos, fotografía ilustrativa del proceso de importación",
+    },
+    blocks: [
+      {
+        type: "p",
+        text: "La importación por encargo es la forma de traer un vehículo de Estados Unidos eligiendo tú la unidad exacta —año, versión, color, millaje y condición— en vez de limitarte al stock que haya en el país. En Valcron Motors este servicio funciona con una regla clara desde el primer día: **el vehículo es tuyo y los costos son tuyos; nosotros cobramos la gestión**. No vendemos el vehículo de subasta como si fuera nuestro: lo compramos a tu nombre, lo movemos, lo despachamos y te lo entregamos con su primera placa, cobrando una tarifa de gestión definida por tramos. Esta guía explica cada paso, qué pagas en cada etapa y qué significan los precios que ves publicados en este sitio.",
+      },
+      { type: "h2", id: "modelo-servicio", text: "Un servicio de gestión, no una venta disfrazada" },
+      {
+        type: "p",
+        text: "La diferencia importa. En una venta tradicional, el dealer pone el precio final y asume el riesgo de la unidad. En la importación por encargo, tú apruebas la unidad y el presupuesto antes de que se mueva un solo dólar: la compra en subasta, los cargos de la plataforma, el transporte y los tributos se pagan por lo que realmente cuestan, con sus documentos. Nuestra remuneración es la gestión, publicada por tramos según el valor del vehículo puesto en República Dominicana: US$1,000 para vehículos de hasta US$25,000; US$1,500 entre US$25,000 y US$40,000; US$2,000 entre US$40,000 y US$70,000; y US$3,000 por encima de US$70,000. A eso se suma el servicio de dealer en República Dominicana, de RD$30,000, y solo cuando el caso lo requiere: el Repair Fee de US$400, que aplica únicamente cuando hay reparación y cambio de título de salvage a rebuilt, y el Custom Fee de US$100 para trámites especiales. Nada de esto se esconde en el precio del vehículo.",
+      },
+      { type: "h2", id: "paso-1", text: "Paso 1: eliges el vehículo en subasta" },
+      {
+        type: "p",
+        text: "Todo empieza con la selección. Trabajamos sobre las subastas de Copart e IAAI en Estados Unidos, concentrándonos en SUV y pickup de años recientes (2021–2025), con condición Run and Drive y daño menor, que es donde el mercado dominicano encuentra mejor valor. Tú puedes llegar con un lote ya identificado o pedirnos opciones según tu presupuesto y el uso que le darás. Antes de ofertar revisamos contigo la ficha completa: fotos, tipo de título, daño principal, millaje y ubicación del patio, porque cada uno de esos datos cambia el costo final. Si la unidad no aguanta el análisis, no se oferta — así de simple. La [guía para leer una publicación de Copart o IAA](/guias/leer-publicacion-copart-iaa) explica ese recorrido campo por campo.",
+      },
+      { type: "h2", id: "paso-2", text: "Paso 2: compra estimada, fees y aprobación" },
+      {
+        type: "p",
+        text: "Con la unidad elegida se arma el estimado: precio de compra esperado en la subasta más los fees propios de la plataforma (comisión del comprador, cargos de gestión y de internet de la subasta). Los precios que ves publicados en el catálogo de subastas de este sitio se construyen exactamente así: **compra estimada + fees de subasta + US$1,500**. Ese número es el punto de partida del encargo, y es importante entender lo que **no** incluye: no incluye el flete, los impuestos de importación, la primera placa ni la gestión completa del caso, que se cotizan aparte —normalmente por WhatsApp— según la unidad y la ruta. Antes de la subasta tú apruebas el techo de oferta; si el lote se pasa de ese techo, no se compra. Sin sorpresas posteriores: cada cargo de esta etapa queda documentado con la liquidación de la plataforma.",
+      },
+      { type: "h2", id: "paso-3", text: "Paso 3: grúa y movimiento dentro de Estados Unidos" },
+      {
+        type: "p",
+        text: "Ganada la subasta, el vehículo hay que retirarlo del patio dentro de los plazos de la plataforma y moverlo al puerto o al punto de consolidación. Ese movimiento se hace en grúa o transporte terrestre y su costo depende de la distancia entre el patio y el puerto de salida — por eso la ubicación del lote se revisa desde el paso 1. En esta etapa también se consolida el expediente de salida: título estadounidense, documentos de compra y el Bill of Lading cuando el vehículo embarca. Un expediente ordenado aquí es lo que hace fluido el despacho en República Dominicana; un papel mal hecho en Estados Unidos se convierte en semanas de atraso en destino.",
+      },
+      { type: "h2", id: "paso-4", text: "Paso 4: flete marítimo y llegada al país" },
+      {
+        type: "p",
+        text: "El vehículo viaja por vía marítima desde el puerto de salida en Estados Unidos hasta el puerto dominicano. El flete es una partida variable: depende de la ruta, la naviera, el tamaño de la unidad y las condiciones del momento, por lo que se cotiza para cada caso en vez de prometerse como cifra fija. Durante el tránsito te mantenemos informado del estado del embarque. Al arribo, la unidad pasa por el proceso portuario y queda disponible para su despacho aduanal, con el Bill of Lading como documento central del expediente.",
+      },
+      { type: "h2", id: "paso-5", text: "Paso 5: aduana (DGA), impuestos y primera placa" },
+      {
+        type: "p",
+        text: "En República Dominicana el vehículo se declara ante la Dirección General de Aduanas (DGA), que liquida los tributos correspondientes según la clasificación y el valor de la unidad. Los impuestos forman parte del costo del vehículo puesto en el país y varían por caso; no son un cargo de Valcron ni un porcentaje que inventemos en una página web: salen de la liquidación oficial. Completado el despacho, se gestiona la primera placa y la matrícula a nombre del comprador, para que el vehículo quede legalmente listo para circular y para su entrega. Si el vehículo es híbrido, en esta etapa puede aplicar el beneficio de la Ley 103-13, que explicamos en la [guía de híbridos y Ley 103-13](/guias/hibridos-ley-103-13).",
+      },
+      { type: "h2", id: "paso-6", text: "Paso 6: entrega" },
+      {
+        type: "p",
+        text: "La entrega se hace en nuestro dealer en Santo Domingo Este, revisando contigo la unidad contra lo pactado: VIN, título, estado físico y documentos. Si el encargo incluyó reparación para cambio de título (salvage a rebuilt), ese proceso se completa y se documenta antes de la entrega. Al final del proceso tienes algo que el stock local no siempre puede darte: el vehículo exacto que elegiste, con cada costo explicado y cada papel en regla.",
+      },
+      {
+        type: "callout",
+        title: "Respaldo formal",
+        text: "Valcron Motors Group SRL es un dealer importador registrado (RNC 133628988) con Licencia de Distribuidor Importador de la DGII vigente hasta 2031. La importación por encargo se formaliza con contrato de gestión: primero se entrega el Dealer Fee para reservar la gestión y, adjudicada la subasta, el cliente cubre la compra, los fees y la grúa en los plazos acordados. Escríbenos por WhatsApp al (829) 321-1271 para cotizar tu caso.",
+      },
+      {
+        type: "p",
+        text: "Si todavía estás en la etapa de entender el proceso general, la [guía completa para importar un vehículo desde Estados Unidos](/guias/importar-vehiculo-estados-unidos-republica-dominicana) y la [guía de costo total](/guias/calcular-costo-total-importar-vehiculo) son el complemento natural de esta página. Y si prefieres ver opciones ya disponibles en el país, revisa el [inventario local](/inventario).",
+      },
+    ],
+    faq: [
+      {
+        question: "¿El precio publicado de un vehículo de subasta es el precio final puesto en RD?",
+        answer:
+          "No. El precio publicado es compra estimada + fees de subasta + US$1,500. El flete, los impuestos, la primera placa y la gestión se cotizan aparte según el caso.",
+      },
+      {
+        question: "¿Quién es el dueño del vehículo durante el proceso?",
+        answer:
+          "Tú. Valcron presta un servicio de gestión: la compra se hace para ti y los costos del vehículo son tuyos; nuestra tarifa es la gestión por tramos.",
+      },
+      {
+        question: "¿Cuánto cuesta la gestión de Valcron?",
+        answer:
+          "Según el valor del vehículo puesto en RD: US$1,000 hasta US$25,000; US$1,500 de 25 a 40 mil; US$2,000 de 40 a 70 mil; US$3,000 sobre US$70,000. Más RD$30,000 de servicio de dealer en RD. El Repair Fee (US$400) solo aplica con reparación y cambio de título salvage a rebuilt, y el Custom Fee (US$100) solo en trámites especiales.",
+      },
+      {
+        question: "¿Puedo traer un vehículo que no sea de subasta?",
+        answer:
+          "El encargo está pensado para compras en subasta en EE. UU. Si tienes otra compra en Estados Unidos, consúltanos por WhatsApp y evaluamos el caso.",
+      },
+    ],
+    related: [
+      { kind: "guide", slug: "importar-vehiculo-estados-unidos-republica-dominicana" },
+      { kind: "guide", slug: "calcular-costo-total-importar-vehiculo" },
+      { kind: "guide", slug: "hibridos-ley-103-13" },
+    ],
+    cta: { href: "/importacion", label: "Cotizar mi importación" },
+  },
+  {
+    kind: "guide",
+    slug: "hibridos-ley-103-13",
+    title: "Vehículos híbridos y Ley 103-13: cómo se aplica la reducción del 50 %",
+    seoTitle: "Ley 103-13 e híbridos en RD: reducción del 50 % paso a paso",
+    description:
+      "La Ley 103-13 reduce un 50 % los derechos e impuestos de los vehículos híbridos en República Dominicana, y se aplica dos veces: en aduana al importar y en la primera placa. Requisitos, pasos y advertencias.",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    category: "Importación",
+    excerpt:
+      "El beneficio de la Ley 103-13 no se aplica solo ni una sola vez: hay que reclamarlo en aduana al importar y otra vez en la primera placa. Esta guía explica dónde se pierde si no se hace bien.",
+    hero: {
+      src: EDITORIAL.hybridEv.src,
+      alt: "Vehículo híbrido, fotografía ilustrativa de tecnología híbrida",
+    },
+    blocks: [
+      {
+        type: "p",
+        text: "La Ley 103-13, de incentivo a la importación de vehículos de energía no convencional, establece para los vehículos híbridos una reducción del 50 % en los derechos e impuestos de importación, incluida la primera placa. Es uno de los beneficios más valiosos —y más mal aplicados— al importar a República Dominicana. El error más común es creer que la reducción «sale automática» en algún punto del proceso. No sale: hay que clasificar bien el vehículo y reclamar el beneficio en **dos momentos distintos**, y si se falla en el primero, esa parte se pierde. Esta guía explica los dos momentos, los documentos que lo sostienen y las revisiones que hay que hacer antes de pagar.",
+      },
+      { type: "h2", id: "momento-1", text: "Primer momento: la liquidación de aduana (DGA)" },
+      {
+        type: "p",
+        text: "La primera aplicación del 50 % ocurre al importar, dentro de la liquidación de la declaración aduanera (DUA) ante la Dirección General de Aduanas. Para que la liquidación nazca correcta, el vehículo debe declararse **clasificado como híbrido** desde el inicio, y el expediente debe incluir la **constancia del fabricante** que acredita la tecnología híbrida de esa unidad. Según el artículo 3 de la ley, la reducción alcanza también el ITBIS de importación, no solo el arancel. El punto práctico es este: si el agente declara el vehículo como un vehículo convencional de gasolina, la liquidación sale sin el beneficio y corregirlo después no es el trámite normal. Por eso la instrucción al agente aduanal debe ser expresa —vehículo híbrido, Ley 103-13— y la liquidación debe **revisarse línea por línea antes de pagarla**, verificando que la clasificación, el arancel y el ITBIS reflejen la reducción. Una vez pagada una liquidación mal hecha, el dinero de esa mitad no se recupera por la vía ordinaria.",
+      },
+      { type: "h2", id: "momento-2", text: "Segundo momento: la primera placa (DGII)" },
+      {
+        type: "p",
+        text: "La segunda aplicación llega cuando el vehículo se vende y se emite su **primera placa**. La primera placa de un vehículo importado se calcula normalmente sobre el valor CIF; con la Ley 103-13, ese cálculo se hace aplicando la reducción del 50 %. El detalle que casi nadie conoce: el trámite debe hacerse mediante **depósito de documentos en el Departamento de Vehículos de Motor de la DGII**, porque la solicitud de matrícula en línea cobra el 100 % del valor, sin aplicar el beneficio. Es decir, el canal digital «rápido» hace perder la mitad del beneficio de placa. Con el depósito presencial y el expediente que respalda la condición híbrida, la placa se emite con la reducción aplicada. Este beneficio es de la primera placa: un traspaso posterior entre particulares ya no lo lleva.",
+      },
+      { type: "h2", id: "requisitos", text: "Requisitos y documentos que sostienen el beneficio" },
+      {
+        type: "ul",
+        items: [
+          "Que el vehículo sea efectivamente híbrido (tecnología híbrida verificable, no solo una versión con el nombre parecido).",
+          "Constancia del fabricante que acredite la condición híbrida de la unidad.",
+          "Declaración aduanera clasificada como híbrido desde la DUA, con la Ley 103-13 indicada al agente aduanal.",
+          "Liquidación de aduana revisada antes del pago: arancel e ITBIS con la reducción aplicada.",
+          "Para la primera placa: expediente depositado en el Departamento de Vehículos de Motor de la DGII, en vez de la solicitud en línea.",
+          "Que el vehículo cumpla las reglas generales de importación vigentes (antigüedad admitida, guía izquierda y las demás condiciones que apliquen).",
+        ],
+      },
+      { type: "h2", id: "ejemplo", text: "Un ejemplo ilustrativo (no una promesa)" },
+      {
+        type: "p",
+        text: "Para dimensionar el beneficio, piensa en un híbrido cuyo cálculo de primera placa, sin la ley, se haría sobre el 100 % de su valor CIF. Con la Ley 103-13 aplicada correctamente, tanto los tributos de la liquidación de aduana como el cálculo de la primera placa trabajan sobre la base reducida a la mitad. En vehículos de valor medio, la diferencia entre aplicar la ley dos veces, aplicarla una sola vez o no aplicarla puede representar una suma importante del costo total puesto en el país. Las cifras exactas dependen del CIF, la tasa de cambio y la liquidación oficial de cada caso: cualquier número cerrado que te prometan sin ver la liquidación es una adivinanza, no una cotización. En Valcron calculamos el escenario de cada unidad con sus documentos reales antes de que decidas.",
+      },
+      { type: "h2", id: "errores", text: "Errores que hacen perder el beneficio" },
+      {
+        type: "ol",
+        items: [
+          "Declarar el vehículo como gasolina en la DUA: se pierde la mitad de aduana completa.",
+          "No incluir la constancia del fabricante en el expediente de importación.",
+          "Pagar la liquidación sin revisarla, descubriendo el error cuando ya no hay corrección ordinaria.",
+          "Pedir la primera placa por la solicitud en línea de la DGII: cobra el 100 % del CIF.",
+          "Asumir que el beneficio aplica también a traspasos futuros: es solo de la primera placa.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Cómo lo manejamos en un encargo",
+        text: "Cuando un cliente importa un híbrido por encargo con Valcron, la clasificación híbrida y la constancia del fabricante entran en el expediente desde Estados Unidos, instruimos la aplicación de la Ley 103-13 en la liquidación y verificamos los renglones antes del pago; al venderse, la primera placa se gestiona por depósito de documentos en la DGII. El proceso completo está en la [guía de importación por encargo](/guias/importacion-por-encargo).",
+      },
+      {
+        type: "p",
+        text: "Si estás evaluando un híbrido en subasta, combina esta guía con el panorama general de [vehículos híbridos en República Dominicana](/blog/vehiculos-hibridos-republica-dominicana) y con la [guía de costo total de importación](/guias/calcular-costo-total-importar-vehiculo). Y recuerda: esta página explica el mecanismo según la ley y la práctica del trámite; la aplicación final la determinan la DGA y la DGII en cada expediente.",
+      },
+    ],
+    faq: [
+      {
+        question: "¿La reducción del 50 % se aplica una sola vez?",
+        answer:
+          "No. Se aplica en dos momentos: en la liquidación de aduana al importar (incluido el ITBIS de importación, según el Art. 3) y otra vez en el cálculo de la primera placa en la DGII.",
+      },
+      {
+        question: "¿Puedo pedir la primera placa en línea y que aplique la Ley 103-13?",
+        answer:
+          "La solicitud en línea cobra el 100 % del CIF. Para que la primera placa salga con la reducción, el trámite se hace por depósito de documentos en el Departamento de Vehículos de Motor de la DGII.",
+      },
+      {
+        question: "¿Qué documento prueba que el vehículo es híbrido?",
+        answer:
+          "La constancia del fabricante que acredita la tecnología híbrida de la unidad. Debe formar parte del expediente desde la importación.",
+      },
+      {
+        question: "¿El beneficio pasa al siguiente dueño si vendo el vehículo?",
+        answer:
+          "No. La reducción de placa es de la primera placa. Un traspaso posterior no lleva el beneficio.",
+      },
+    ],
+    related: [
+      { kind: "guide", slug: "importacion-por-encargo" },
+      { kind: "blog", slug: "vehiculos-hibridos-republica-dominicana" },
+      { kind: "guide", slug: "calcular-costo-total-importar-vehiculo" },
+    ],
+    cta: { href: "/importacion", label: "Cotizar un híbrido por encargo" },
+  },
 ];

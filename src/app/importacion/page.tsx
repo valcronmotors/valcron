@@ -117,6 +117,52 @@ export default async function ImportacionPage() {
           </div>
         </PageContainer>
       </Section>
+      <Section className="section-light bg-white" tight>
+        <PageContainer>
+          <h2 className="text-2xl font-bold text-[#08090b]">
+            Antes de importar, infórmate
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#676a70]">
+            Publicamos guías propias con el proceso explicado sin letra pequeña:
+            cómo funciona el servicio de gestión, qué incluye el precio publicado
+            y cómo se aplica el beneficio de los híbridos.
+          </p>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <Link
+              href="/guias/importacion-por-encargo"
+              className="rounded-2xl border border-[#e4e6ea] bg-[#f7f8fa] p-6"
+            >
+              <h3 className="font-bold text-[#08090b]">
+                Guía de importación por encargo
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#676a70]">
+                El proceso paso a paso: selección en subasta, compra estimada y
+                fees, grúa, flete marítimo, aduana, primera placa y entrega — y
+                la gestión por tramos de Valcron.
+              </p>
+              <span className="mt-3 inline-block font-semibold text-[#2b6cff] underline underline-offset-4">
+                Leer la guía
+              </span>
+            </Link>
+            <Link
+              href="/guias/hibridos-ley-103-13"
+              className="rounded-2xl border border-[#e4e6ea] bg-[#f7f8fa] p-6"
+            >
+              <h3 className="font-bold text-[#08090b]">
+                Híbridos y Ley 103-13
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#676a70]">
+                La reducción del 50 % se aplica dos veces: en la liquidación de
+                aduana al importar y en la primera placa en la DGII. Requisitos,
+                documentos y los errores que hacen perder el beneficio.
+              </p>
+              <span className="mt-3 inline-block font-semibold text-[#2b6cff] underline underline-offset-4">
+                Leer la guía
+              </span>
+            </Link>
+          </div>
+        </PageContainer>
+      </Section>
     </main>
   );
 }

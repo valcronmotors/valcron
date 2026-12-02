@@ -159,6 +159,8 @@ export const MEGA_NAV: readonly MegaNavItem[] = [
         links: [
           { href: "/calculadoras", label: "Calculadoras" },
           { href: "/guias", label: "Guías" },
+          { href: "/guias/importacion-por-encargo", label: "Guía de importación por encargo" },
+          { href: "/guias/hibridos-ley-103-13", label: "Híbridos y Ley 103-13" },
           { href: "/blog", label: "Blog" },
           { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },
         ],
@@ -197,6 +199,8 @@ export const FOOTER_CONTACT = [
 export const FOOTER_RESOURCES = [
   { href: "/blog", label: "Blog" },
   { href: "/guias", label: "Guías" },
+  { href: "/guias/importacion-por-encargo", label: "Guía de importación por encargo" },
+  { href: "/guias/hibridos-ley-103-13", label: "Híbridos y Ley 103-13" },
   { href: "/calculadoras", label: "Calculadoras" },
   { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },
 ] as const;

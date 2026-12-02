@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HomeFeaturedList } from "@/components/home/HomeFeaturedList";
+import { HomeEncargoInfo } from "@/components/home/HomeEncargoInfo";
 import { HomeFinalCta } from "@/components/home/HomeFinalCta";
 import { HomeFinancingTeaser } from "@/components/home/HomeFinancingTeaser";
 import { HomeTrust } from "@/components/home/HomeTrust";
@@ -47,6 +48,7 @@ export default async function Home() {
         <HomeHero />
         <HomeBrandCarousel />
         <HomeFeaturedList vehicles={auctions.data} error={auctions.error} />
+        <HomeEncargoInfo />
         <HomeImport />
         <HomeModelSpotlight />
         <HomeFinancingTeaser />

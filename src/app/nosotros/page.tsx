@@ -8,9 +8,9 @@ import { SITE } from "@/lib/site";
 import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata = publicPageMetadata({
-  title: "Nosotros | Dealer en Santo Domingo Este",
+  title: "Nosotros | Dealer importador en Santo Domingo Este",
   description:
-    "Valcron Motors en Av Principal 20. Inventario local, búsqueda y financiamiento con bancos locales.",
+    "Valcron Motors Group SRL: dealer importador en Santo Domingo Este con Licencia de Distribuidor Importador DGII vigente hasta 2031. Importación por encargo como servicio e inventario local.",
   path: "/nosotros",
 });
 
@@ -60,6 +60,71 @@ export default function NosotrosPage() {
                 </Link>
                 <Link href="/solicitar-vehiculo" className="btn-secondary">
                   Solicitar vehículo
+                </Link>
+              </div>
+            </div>
+          </div>
+        </PageContainer>
+      </Section>
+
+      <Section className="section-light bg-[#f7f8fa]" tight>
+        <PageContainer>
+          <SectionHeader
+            kicker="La empresa"
+            title="Un dealer importador, con papeles en regla"
+          />
+          <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-10">
+            <div className="space-y-4 text-[length:var(--text-body-lg)] leading-relaxed text-[#3c3f45]">
+              <p>
+                <strong className="text-[#08090b]">Valcron Motors Group SRL</strong> es un
+                dealer de vehículos establecido en Santo Domingo Este, República
+                Dominicana, registrado con el RNC 133628988. Operamos con{" "}
+                <strong className="text-[#08090b]">
+                  Licencia de Distribuidor Importador otorgada por la DGII, vigente hasta
+                  2031
+                </strong>
+                , lo que nos habilita para importar vehículos y gestionarlos dentro del
+                marco formal: registro de vehículos, despacho y primera placa a nombre del
+                comprador al momento de la venta.
+              </p>
+              <p>
+                Nuestro trabajo diario combina dos frentes: un{" "}
+                <strong className="text-[#08090b]">inventario local</strong> de vehículos
+                ya en el país, listos para ver y probar, y la{" "}
+                <strong className="text-[#08090b]">importación por encargo</strong> desde
+                las subastas de Estados Unidos para quien quiere elegir una unidad
+                específica. En ambos casos la regla es la misma: datos verificados contra
+                el documento oficial, costos explicados partida por partida y nada dado
+                por publicado sin verificarlo antes.
+              </p>
+            </div>
+            <div className="space-y-4 text-[length:var(--text-body-lg)] leading-relaxed text-[#3c3f45]">
+              <p>
+                La importación por encargo la trabajamos como lo que es: un{" "}
+                <strong className="text-[#08090b]">servicio de gestión</strong>. El
+                cliente es el dueño del vehículo desde la compra en subasta y paga los
+                costos reales de su unidad —compra, fees, transporte, flete e impuestos—
+                con sus documentos. Valcron cobra la gestión por tramos según el valor
+                del vehículo puesto en el país, más el servicio de dealer en República
+                Dominicana. Sin costos escondidos dentro del precio del carro y sin
+                presentar plataformas como Copart o IAAI como socios: son las fuentes
+                donde se compra, y lo decimos así.
+              </p>
+              <p>
+                Nos especializamos en SUV y pickup de años recientes, que es lo que el
+                mercado dominicano busca, y publicamos contenido propio para que el
+                cliente entienda antes de decidir: cómo funciona el encargo, cómo se lee
+                una ficha de subasta y cómo se aplica la Ley 103-13 a los híbridos.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link href="/guias/importacion-por-encargo" className="btn-secondary">
+                  Cómo funciona el encargo
+                </Link>
+                <Link href="/guias" className="btn-secondary">
+                  Ver todas las guías
+                </Link>
+                <Link href="/preguntas-frecuentes" className="btn-secondary">
+                  Preguntas frecuentes
                 </Link>
               </div>
             </div>

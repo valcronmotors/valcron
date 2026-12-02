@@ -36,8 +36,36 @@ export const HOME_FAQS = [
 export const PAGE_FAQS = [
   ...HOME_FAQS,
   {
+    q: "¿Cómo funciona la importación por encargo?",
+    a: "Es un servicio de gestión: tú eliges el vehículo en subasta en EE. UU. (Copart o IAAI) y eres su dueño desde la compra. Valcron gestiona la compra, la grúa, el flete marítimo, el despacho en aduana (DGA) y la primera placa, y cobra una gestión por tramos. El paso a paso completo está en nuestra guía de importación por encargo.",
+  },
+  {
+    q: "¿Qué incluye el precio publicado de un vehículo de subasta?",
+    a: "El precio publicado es la compra estimada en subasta más los fees de la subasta más US$1,500. No incluye flete, impuestos de importación, primera placa ni gestión: esos se cotizan aparte, por WhatsApp, según la unidad y la ruta.",
+  },
+  {
+    q: "¿Cuánto cuesta la gestión de Valcron en un encargo?",
+    a: "Por tramos según el valor del vehículo puesto en RD: US$1,000 hasta US$25,000; US$1,500 de 25 a 40 mil; US$2,000 de 40 a 70 mil; US$3,000 sobre US$70,000. Además, el servicio de dealer en RD es de RD$30,000. El Repair Fee de US$400 solo aplica cuando hay reparación y cambio de título salvage a rebuilt, y el Custom Fee de US$100 solo en trámites especiales.",
+  },
+  {
+    q: "¿Qué vehículos se pueden importar por encargo?",
+    a: "Trabajamos principalmente SUV y pickup 2021–2025 de marcas como Toyota, Honda, Kia, Hyundai, Mazda, Chevrolet, Ford, GMC, Mercedes-Benz y BMW, con condición Run and Drive y daño menor. Si buscas otro tipo de unidad, consúltanos el caso.",
+  },
+  {
     q: "¿Cuánto tarda una importación?",
-    a: "Depende del vehículo, el transporte y el proceso en República Dominicana. Te damos un cronograma estimado para tu caso, no una promesa genérica.",
+    a: "Como rango orientativo, el proceso completo suele tomar varias semanas: días para la compra y el retiro en EE. UU., el tránsito marítimo según la ruta y los tiempos de despacho y placa en RD. No prometemos una fecha exacta: te damos el cronograma estimado de tu caso y te mantenemos informado en cada etapa.",
+  },
+  {
+    q: "¿Cómo se paga la gestión del encargo?",
+    a: "El encargo se formaliza con contrato de gestión: primero se entrega el Dealer Fee para reservar la gestión y, una vez adjudicada la subasta, se cubren la compra, los fees de subasta y la grúa en los plazos acordados. Cada pago queda documentado.",
+  },
+  {
+    q: "¿Los vehículos híbridos tienen algún beneficio al importar?",
+    a: "Sí. La Ley 103-13 reduce un 50 % los derechos e impuestos de los híbridos, y se aplica dos veces: en la liquidación de aduana al importar y en la primera placa en la DGII. Hay que clasificar el vehículo como híbrido y presentar la constancia del fabricante; en nuestra guía de híbridos y Ley 103-13 explicamos el proceso.",
+  },
+  {
+    q: "¿Dónde están ubicados?",
+    a: "En Av Principal 20, Santo Domingo Este, República Dominicana. Atiende por WhatsApp al (829) 321-1271 o desde www.valcronmotors.com.",
   },
 ] as const;
 
