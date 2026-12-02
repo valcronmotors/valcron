@@ -74,6 +74,7 @@ export default function InventarioPage({
         <nav aria-label="Categorías del catálogo" className="mt-5 flex flex-wrap gap-2">
           <Link href="/subastas" className="inline-flex min-h-11 items-center rounded-xl bg-[#101114] px-5 text-sm font-semibold text-white hover:bg-[#303136]">Oportunidades de subasta</Link>
           <span aria-current="page" className="inline-flex min-h-11 items-center rounded-xl border border-[#d8d8d8] bg-white px-5 text-sm font-semibold text-[#252525]">Vehículos disponibles</span>
+          <a href="https://www.supercarros.com/Dealers/valcronmotorsgroup/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl border border-[#d8d8d8] bg-white px-5 text-sm font-semibold text-[#252525] hover:bg-[#f4f4f5]">Ver inventario en SuperCarros</a>
         </nav>
         <div className="mt-6 md:mt-8">
           <Suspense fallback={<CatalogSkeleton />}>
