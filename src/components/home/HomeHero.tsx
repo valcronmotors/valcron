@@ -31,16 +31,16 @@ export function HomeHero() {
         <div className="mx-auto mt-4 grid w-full max-w-[42rem] grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4">
           <Link
             href="/inventario"
-            className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 rounded-xl px-2 text-center text-[12px] font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
+            className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-center text-[11px] leading-none font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
           >
-            Inventario Local{" "}
+            Inventario Local
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
           <Link
             href="/subastas"
-            className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 rounded-xl px-2 text-center text-[12px] font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
+            className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-center text-[11px] leading-none font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
           >
-            Inventario de Subasta{" "}
+            Inventario de Subasta
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
         </div>
