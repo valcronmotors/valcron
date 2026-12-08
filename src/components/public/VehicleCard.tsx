@@ -58,7 +58,7 @@ export function VehicleCard({
       style={{ borderRadius: "1rem" }}
     >
       <div
-        className={`vehicle-card-media relative block aspect-[5/3] overflow-hidden sm:aspect-[16/10] ${
+        className={`vehicle-card-media relative block aspect-[4/3] overflow-hidden ${
           light ? "bg-[#f3f4f6]" : "bg-[#12141a]"
         }`}
       >
@@ -66,11 +66,7 @@ export function VehicleCard({
           src={cover}
           alt={vehicleImageAlt(vehicle)}
           sizes="(min-width: 1600px) 20vw, (min-width: 1280px) 24vw, (min-width: 1024px) 31vw, (min-width: 768px) 45vw, 96vw"
-          className={
-            vehicle.listingKind === "dealer"
-              ? "object-contain object-center"
-              : "object-cover object-center"
-          }
+          className="object-cover object-center"
         />
         {showBadge ? (
           <span

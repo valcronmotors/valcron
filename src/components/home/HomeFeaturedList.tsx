@@ -81,7 +81,7 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
     <article className="group overflow-hidden rounded-2xl border border-[#e8eaed] bg-white shadow-[0_8px_28px_rgba(8,9,11,0.05)]">
       <Link
         href={href}
-        className="relative block aspect-[16/10] overflow-hidden bg-[#f3f4f6]"
+        className="relative block aspect-[4/3] overflow-hidden bg-[#f3f4f6]"
         aria-label={`Ver detalles de ${title || "este vehículo"}`}
       >
         <VehiclePhoto
