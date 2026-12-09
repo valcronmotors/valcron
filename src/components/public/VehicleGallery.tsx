@@ -49,10 +49,10 @@ export function VehicleGallery({ photos, title }: { photos: GalleryPhoto[]; titl
   if (!cover) {
     return (
       <div
-        className="relative aspect-[16/10] min-h-[14rem] overflow-hidden border border-[#e8eaed] bg-[#f3f4f6]"
+        className="relative aspect-[4/3] overflow-hidden border border-[#e8eaed] bg-[#f3f4f6] sm:aspect-[16/10]"
         style={{ borderRadius: "1rem" }}
       >
-        <VehiclePhoto src={null} alt={title} className="object-contain" />
+        <VehiclePhoto src={null} alt={title} className="object-cover" />
       </div>
     );
   }
@@ -60,7 +60,7 @@ export function VehicleGallery({ photos, title }: { photos: GalleryPhoto[]; titl
   return (
     <div className="min-w-0">
       <div
-        className="relative aspect-[16/10] min-h-[14rem] overflow-hidden border border-[#e8eaed] bg-[#f3f4f6] sm:min-h-[18rem] lg:min-h-[22rem]"
+        className="relative aspect-[4/3] overflow-hidden border border-[#e8eaed] bg-[#f3f4f6] sm:aspect-[16/10] lg:min-h-[22rem]"
         style={{ borderRadius: "1rem" }}
         onTouchStart={(event) => setTouchStart(event.changedTouches[0]?.clientX ?? null)}
         onTouchEnd={(event) => onTouchEnd(event.changedTouches[0]?.clientX ?? 0)}
@@ -70,7 +70,7 @@ export function VehicleGallery({ photos, title }: { photos: GalleryPhoto[]; titl
           alt={cover.alt}
           priority
           sizes="(min-width: 1600px) 900px, (min-width: 1024px) 58vw, 100vw"
-          className="object-contain object-center"
+          className="object-cover object-center"
         />
 
         {count > 1 ? (
