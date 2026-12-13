@@ -86,11 +86,20 @@ export function toPublicVehicle(row: VehicleRow): PublicVehicle {
   const images = photosToImages(row.vehicle_photos, title);
   const landed = validatedLandedEstimate(row);
   const purchaseEstimate = auctionOrigin ? numberOrNull(row.auction_purchase_estimate_usd) : null;
-  const auctionPrice =
-    purchaseEstimate != null
-      ? auctionPublicPriceUsd(purchaseEstimate, auctionProviderFromPlatform(auctionHints?.platform))
+  const storedPrice = numberOrNull(row.price);
+  // Orden de Gabriel (2026-12-13): con precio fijo guardado, ese es el precio
+  // público; si no, solo el precio de subasta (compra estimada, sin fees ni
+  // ganancia). El estimado «puesto en RD» queda solo como último respaldo.
+  const storedFixedPrice =
+    auctionOrigin && row.public_price_mode === "fixed" && storedPrice != null && storedPrice > 0
+      ? storedPrice
       : null;
-  const price = auctionOrigin ? (auctionPrice ?? landed) : numberOrNull(row.price);
+  const auctionPrice =
+    storedFixedPrice ??
+    (purchaseEstimate != null
+      ? auctionPublicPriceUsd(purchaseEstimate, auctionProviderFromPlatform(auctionHints?.platform))
+      : null);
+  const price = auctionOrigin ? (auctionPrice ?? landed) : storedPrice;
   const currency = auctionOrigin ? "USD" : row.currency === "DOP" ? "DOP" : "USD";
   const mode = auctionOrigin ? (price != null ? "from" : "contact") : resolvePublicPriceMode(row.source_type, row.public_price_mode);
   const lotNumber = auctionOrigin ? cleanText(row.stock_number) : null;

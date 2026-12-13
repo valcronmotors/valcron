@@ -7,17 +7,23 @@ import {
   vehicleSelectWithoutAuctionPurchase,
 } from "./auction-price";
 
-describe("auction public price (compra + fees + US$1,500)", () => {
-  it("applies the Copart fee schedule and the US$1,500 profit", () => {
+describe("auction public price (solo el precio de subasta, orden 2026-12-13)", () => {
+  it("keeps the Copart fee schedule for fee calculations", () => {
     // Compra 400: buyer fee 175 (tramo <500) + internet 79 (tramo <1000) + fijo 130.
     expect(auctionFeesTotalUsd(400, "copart")).toBe(384);
-    expect(auctionPublicPriceUsd(400, "copart")).toBe(2284);
   });
 
-  it("applies the IAAI fixed fee and internet cap", () => {
+  it("publishes only the auction price, without fees or profit (Copart)", () => {
+    expect(auctionPublicPriceUsd(400, "copart")).toBe(400);
+  });
+
+  it("keeps the IAAI fee schedule for fee calculations", () => {
     // Compra 400: buyer 175 + internet 79 (tope 160) + fijo 140.
     expect(auctionFeesTotalUsd(400, "iaai")).toBe(394);
-    expect(auctionPublicPriceUsd(400, "iaai")).toBe(2294);
+  });
+
+  it("publishes only the auction price, without fees or profit (IAAI)", () => {
+    expect(auctionPublicPriceUsd(400, "iaai")).toBe(400);
   });
 
   it("returns null without a valid purchase estimate", () => {

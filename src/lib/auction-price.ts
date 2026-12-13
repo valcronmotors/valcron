@@ -2,10 +2,12 @@ import { auctionFeesForPrice } from "@/lib/import-estimate";
 import { formatDecimal } from "@/lib/money";
 
 /**
- * Precio público de subasta (orden de Gabriel, 2026-11-27):
- * compra estimada + fees de subasta + US$1,500 de ganancia.
- * Ya no se publica el total «puesto en RD»: el flete, los impuestos, la primera
- * placa y la gestión de importación se cotizan aparte.
+ * Precio público de subasta (orden de Gabriel, 2026-12-13):
+ * SOLO el precio de subasta (la compra estimada), sin fees de subasta y
+ * sin ganancia. Sustituye la fórmula del 2026-11-27 (compra estimada +
+ * fees de subasta + US$1,500 de ganancia).
+ * El flete, los impuestos, la primera placa y la gestión de importación
+ * se cotizan aparte por WhatsApp.
  */
 export const AUCTION_PROFIT_USD = 1500;
 
@@ -24,14 +26,14 @@ export function auctionFeesTotalUsd(purchaseUsd: number, provider: AuctionFeePro
   return fees.buyer + fees.internet + fees.fixed;
 }
 
-/** Precio público según la fórmula vigente; null si la compra estimada no es válida. */
+/** Precio público = solo el precio de subasta (compra estimada); null si la compra estimada no es válida. */
 export function auctionPublicPriceUsd(
   purchaseUsd: number | null | undefined,
   provider: AuctionFeeProvider,
 ): number | null {
   const purchase = Number(purchaseUsd);
   if (!Number.isFinite(purchase) || purchase <= 0) return null;
-  return Math.round(purchase + auctionFeesTotalUsd(purchase, provider) + AUCTION_PROFIT_USD);
+  return Math.round(purchase);
 }
 
 /** Precio público formateado, sin etiqueta (orden de Gabriel, 2026-11-27: el precio sale solo). */
