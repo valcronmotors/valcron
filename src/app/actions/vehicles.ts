@@ -319,7 +319,7 @@ export async function saveVehicleAuctionPurchaseEstimate(formData: FormData): Pr
   if (error || !data) return { error: publicActionError(error, "No se pudo guardar la compra estimada de esta subasta.") };
   revalidateVehicles(id);
   revalidatePath("/admin/subastas/[id]", "page");
-  return { error: null, success: parsed.data.auction_purchase_estimate_usd != null ? "Compra estimada guardada: el precio público será compra + fees de subasta + US$1,500." : "Compra estimada eliminada: la ficha vuelve al precio anterior." };
+  return { error: null, success: parsed.data.auction_purchase_estimate_usd != null ? "Compra estimada guardada: el precio público será solo la compra estimada en subasta." : "Compra estimada eliminada: la ficha vuelve al precio anterior." };
 }
 
 export async function createVehicle(

@@ -4,7 +4,6 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { saveVehicleAuctionPurchaseEstimate } from "@/app/actions/vehicles";
 import {
-  AUCTION_PROFIT_USD,
   auctionFeesTotalUsd,
   auctionPublicPriceUsd,
   type AuctionFeeProvider,
@@ -13,9 +12,10 @@ import { formatDecimal } from "@/lib/money";
 import { AdminField, AdminInput, AdminPrimaryButton, AdminSelect } from "@/components/admin/ui";
 
 /**
- * Precio público de subasta (fórmula de Gabriel, 2026-11-27): el admin registra
- * la compra estimada del lote y el website publica compra + fees + US$1,500.
- * Sustituye al estimado «puesto en RD» como precio publicado.
+ * Precio público de subasta (regla de Gabriel, 2026-12-13): el admin registra
+ * la compra estimada del lote y el website publica SOLO esa compra, sin fees
+ * de subasta ni ganancia. Sustituye al estimado «puesto en RD» como precio
+ * publicado.
  */
 export function AdminAuctionPriceEditor({
   vehicleId,
@@ -47,9 +47,9 @@ export function AdminAuctionPriceEditor({
         </AdminSelect>
       </AdminField>
       <p className="text-xs text-[var(--admin-text-muted)]">
-        Precio público = compra estimada + fees de subasta + US${formatDecimal(AUCTION_PROFIT_USD, 0)} de ganancia.
+        Precio público = compra estimada en subasta (sin fees ni ganancia).
         {publicPrice != null && fees != null
-          ? <> Con esta compra, el website publicará <strong>US${formatDecimal(publicPrice, 0)}</strong> (fees estimados: US${formatDecimal(fees, 0)}).</>
+          ? <> Con esta compra, el website publicará <strong>US${formatDecimal(publicPrice, 0)}</strong> (fees estimados del lote: US${formatDecimal(fees, 0)}, no incluidos en el precio).</>
           : " Sin compra estimada, la ficha mantiene el precio anterior."}
         {" "}El precio publicado ya no incluye flete, impuestos ni placa: se cotizan aparte.
       </p>
