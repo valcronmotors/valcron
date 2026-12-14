@@ -36,8 +36,8 @@ export const SITE = {
   whatsappSecondaryDigits: "18492572225",
   whatsappSecondaryDisplay: "(849) 257-2225",
   whatsappSecondaryUrl: "https://wa.me/18492572225",
-  instagramUrl: "https://www.instagram.com/valcronmotors/",
-  instagramHandle: "@valcronmotors",
+  instagramUrl: "https://www.instagram.com/valcronmotorsgroup",
+  instagramHandle: "@valcronmotorsgroup",
   facebookUrl:
     "https://www.facebook.com/people/Valcron-Motors-Group/61584457784163/",
   tiktokUrl: "https://www.tiktok.com/@valcronmotors",
