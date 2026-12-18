@@ -6,6 +6,9 @@ import { HomeImport } from "@/components/home/HomeImport";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeCredentials } from "@/components/home/HomeCredentials";
 import { HomeBrandCarousel } from "@/components/home/HomeBrandCarousel";
+import { HomeBenefits } from "@/components/home/HomeBenefits";
+import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
+import { auctionPriceLabel } from "@/lib/auction-price";
 import { HomeModelSpotlight } from "@/components/home/HomeModelSpotlight";
 import type { ImportSearchOptions } from "@/components/home/HomeImportSearch";
 import { loadAuctionCatalogVehicles } from "@/lib/public-inventory";
@@ -71,15 +74,26 @@ export default async function Home() {
   // destacada (12 vehículos, 3 columnas × 4). Sin inventario local (Fase 1).
   const auctions = await loadAuctionCatalogVehicles();
   const searchOptions = buildSearchOptions(auctions.data);
+  const liveAuctions = filterAuctionCatalogVehicles(auctions.data);
+  const pricedAuctions = liveAuctions
+    .map((vehicle) => vehicle.pricing.auctionPriceUsd ?? 0)
+    .filter((price) => price > 0);
+  const heroStats = {
+    count: liveAuctions.length,
+    minPriceLabel: pricedAuctions.length
+      ? auctionPriceLabel(Math.min(...pricedAuctions))
+      : null,
+  };
 
   return (
     <>
       <JsonLd data={autoDealerJsonLd()} />
       <main>
-        <HomeHero searchOptions={searchOptions} />
+        <HomeHero searchOptions={searchOptions} stats={heroStats} />
         <HomeCredentials />
-        <HomeBrandCarousel />
+        <HomeBenefits />
         <HomeFeaturedList vehicles={auctions.data} error={auctions.error} />
+        <HomeBrandCarousel />
         <HomeImport />
         <HomeModelSpotlight />
         <HomeFinalCta />

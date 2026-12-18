@@ -2,9 +2,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageContainer, Section } from "@/components/public/layout";
 import { VehiclePhoto } from "@/components/shared/VehiclePhoto";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
+import { EligibilityBadge } from "@/components/public/EligibilityBadge";
 import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
+import { saleDateInfo } from "@/lib/auctions/sale-date";
 import {
+  buildVehicleWhatsAppUrl,
   displayVehiclePrice,
+  formatMileage,
   formatPublicVehicleModel,
   vehicleImageAlt,
 } from "@/lib/vehicles/vehicle-formatters";
@@ -12,9 +17,36 @@ import { vehiclePath } from "@/lib/vehicles/vehicle-slugs";
 import type { PublicVehicle } from "@/types/vehicle";
 
 /**
- * Home — Inventario destacado (orden de Gabriel, 2026-11-27): lista limpia
- * estilo Deluxe, 12 vehículos de subasta en 3 columnas × 4 filas, tarjeta
- * simple con foto, nombre, precio solo (sin etiqueta) y «Ver detalles».
+ * Orden de destacados por señal comercial: primero las subastas próximas
+ * (la fecha manda), luego las unidades con precio publicado, menor millaje,
+ * año más reciente y menor precio de subasta.
+ */
+function compareFeatured(a: PublicVehicle, b: PublicVehicle): number {
+  const saleA = saleDateInfo(a.auction?.saleDate);
+  const saleB = saleDateInfo(b.auction?.saleDate);
+  const timeA = saleA && !saleA.past ? saleA.date.getTime() : Number.POSITIVE_INFINITY;
+  const timeB = saleB && !saleB.past ? saleB.date.getTime() : Number.POSITIVE_INFINITY;
+  if (timeA !== timeB) return timeA - timeB;
+
+  const priceA = a.pricing.auctionPriceUsd ?? 0;
+  const priceB = b.pricing.auctionPriceUsd ?? 0;
+  if ((priceA > 0) !== (priceB > 0)) return priceA > 0 ? -1 : 1;
+
+  const milesA = a.mileage ?? Number.POSITIVE_INFINITY;
+  const milesB = b.mileage ?? Number.POSITIVE_INFINITY;
+  if (milesA !== milesB) return milesA - milesB;
+
+  const yearA = a.year ?? a.ano ?? 0;
+  const yearB = b.year ?? b.ano ?? 0;
+  if (yearA !== yearB) return yearB - yearA;
+
+  return priceA - priceB;
+}
+
+/**
+ * Home — Inventario destacado: 12 vehículos de subasta ordenados por señal
+ * (subasta próxima, precio, millaje), tarjeta con foto grande, sello
+ * «PRECIO EN SUBASTA», precio, millaje y doble salida: ficha y WhatsApp.
  */
 export function HomeFeaturedList({
   vehicles,
@@ -24,7 +56,9 @@ export function HomeFeaturedList({
   error: string | null;
 }) {
   if (error) return null;
-  const items = filterAuctionCatalogVehicles(vehicles).slice(0, 12);
+  const items = [...filterAuctionCatalogVehicles(vehicles)]
+    .sort(compareFeatured)
+    .slice(0, 12);
   if (items.length === 0) return null;
 
   return (
@@ -35,7 +69,8 @@ export function HomeFeaturedList({
             Inventario destacado
           </h2>
           <p className="mt-2 text-sm text-[#676a70] md:text-base">
-            Oportunidades de subasta seleccionadas por Valcron.
+            Oportunidades de subasta seleccionadas por Valcron, con su precio
+            de subasta. El costo total puesto en RD lo calculas en cada ficha.
           </p>
         </div>
 
@@ -76,9 +111,14 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
   const title = [year, make, model, trim].filter(Boolean).join(" ");
   const href = vehiclePath(vehicle.slug);
   const cover = vehicle.images[0]?.url;
+  const mileage = formatMileage(vehicle.mileage, vehicle.mileageUnit);
+  const lot = vehicle.auction?.lotNumber;
+  const meta = [mileage, lot ? `Lote ${lot}` : null].filter(Boolean).join(" · ");
+  const sale = saleDateInfo(vehicle.auction?.saleDate);
+  const hasPrice = Boolean(price.primary) && (vehicle.pricing.auctionPriceUsd ?? 0) > 0;
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-[#e8eaed] bg-white shadow-[0_8px_28px_rgba(8,9,11,0.05)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8eaed] bg-white shadow-[0_8px_28px_rgba(8,9,11,0.05)]">
       <Link
         href={href}
         className="relative block aspect-[4/3] overflow-hidden bg-[#f3f4f6]"
@@ -90,25 +130,58 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
           sizes="(min-width: 1024px) 45vw, (min-width: 640px) 50vw, 96vw"
           className="object-cover object-center transition duration-300 group-hover:scale-[1.03]"
         />
+        {hasPrice ? (
+          <span className="absolute right-3 top-3 rounded-md bg-[#ec752f] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-white shadow-sm">
+            Precio en subasta
+          </span>
+        ) : null}
       </Link>
-      <div className="flex items-center justify-between gap-4 px-5 py-4">
-        <div className="min-w-0">
-          <h3 className="truncate font-display text-lg font-bold tracking-tight text-[#111111]">
-            {title || "Vehículo"}
-          </h3>
-          {price.primary ? (
-            <p className="mt-0.5 font-display text-xl font-bold tracking-tight text-[#111111]">
-              {price.primary}
-            </p>
-          ) : null}
+      <div className="flex flex-1 flex-col px-5 py-4">
+        <h3 className="font-display text-lg font-bold tracking-tight text-[#111111]">
+          {title || "Vehículo"}
+        </h3>
+        {hasPrice ? (
+          <p className="mt-1 font-display text-[1.55rem] font-bold leading-none tracking-tight text-[#111111]">
+            {price.primary}
+          </p>
+        ) : (
+          <p className="mt-1 text-base font-semibold text-[#676a70]">
+            Precio a consultar
+          </p>
+        )}
+        {meta ? <p className="mt-1.5 text-xs font-medium text-[#8a8d91]">{meta}</p> : null}
+        {sale && !sale.past ? (
+          <p
+            className={`mt-1.5 text-xs font-semibold ${
+              sale.urgent ? "text-[#b3400f]" : "text-[#676a70]"
+            }`}
+          >
+            {sale.label}
+            {sale.urgent ? " · ¡No lo dejes pasar!" : ""}
+          </p>
+        ) : null}
+        <div className="mt-2">
+          <EligibilityBadge vehicle={vehicle} />
         </div>
-        <Link
-          href={href}
-          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#111111] underline-offset-4 hover:underline"
-        >
-          Ver detalles
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        <div className="mt-auto grid grid-cols-[1fr_auto] gap-2 pt-4">
+          <Link
+            href={href}
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#08090b] px-4 text-sm font-semibold text-white transition hover:bg-[#191919]"
+          >
+            Ver detalles
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <a
+            href={buildVehicleWhatsAppUrl(vehicle)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#128c4b] px-4 text-sm font-semibold text-white transition hover:bg-[#0e703c]"
+            aria-label={`Cotizar ${title || "este vehículo"} por WhatsApp`}
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Cotizar
+          </a>
+        </div>
       </div>
     </article>
   );

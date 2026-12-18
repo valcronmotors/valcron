@@ -15,8 +15,11 @@ import {
  */
 export function HomeHero({
   searchOptions,
+  stats,
 }: {
   searchOptions: ImportSearchOptions;
+  /** Inventario en vivo: conteo de oportunidades y menor precio de subasta. */
+  stats?: { count: number; minPriceLabel: string | null };
 }) {
   return (
     <section
@@ -59,6 +62,20 @@ export function HomeHero({
             <Calculator className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
         </div>
+        {stats && stats.count > 0 ? (
+          <p className="mx-auto mt-4 flex w-full max-w-[42rem] items-center justify-center gap-2 text-center text-sm font-semibold text-[#17191d]">
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#128c4b] opacity-60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#128c4b]" />
+            </span>
+            {stats.count} oportunidades en subasta ahora
+            {stats.minPriceLabel ? (
+              <span className="font-bold text-[#b3540e]">
+                · desde {stats.minPriceLabel}
+              </span>
+            ) : null}
+          </p>
+        ) : null}
       </PageContainer>
     </section>
   );

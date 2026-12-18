@@ -137,18 +137,13 @@ export default function SubastasPage({
     <main>
       <PageHero
         kicker="Oportunidades de subasta"
-        title="Más opciones seleccionadas por Valcron"
-        subtitle="Vehículos seleccionados por Valcron en plataformas de subasta de Estados Unidos."
+        title="Vehículos en subasta en EE. UU."
+        subtitle="Solo unidades revisadas y publicadas por Valcron. No es el catálogo completo de Copart."
       />
 
       <Section className="section-light bg-[#f7f8fa]" tight>
         <PageContainer>
-          <SectionHeader
-            kicker="Marketplace"
-            title="Oportunidades publicadas"
-            subtitle="Solo unidades revisadas y publicadas por Valcron. No es el catálogo completo de Copart."
-          />
-          <div className="mt-6">
+          <div>
             <Suspense fallback={<CatalogSkeleton />}>
               <AuctionMarketplace searchParams={searchParams} />
             </Suspense>

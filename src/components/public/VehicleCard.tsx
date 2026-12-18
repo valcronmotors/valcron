@@ -84,6 +84,11 @@ export function VehicleCard({
             {badge.label}
           </span>
         ) : null}
+        {isAuction && (vehicle.pricing.auctionPriceUsd ?? 0) > 0 ? (
+          <span className="absolute right-3 top-3 rounded-md bg-[#ec752f] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-white shadow-sm">
+            Precio en subasta
+          </span>
+        ) : null}
       </div>
 
       <div
@@ -187,7 +192,7 @@ export function VehicleCard({
             rel="noopener noreferrer"
             className={
               light
-                ? "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#d8dbe0] bg-white px-4 text-sm font-semibold text-[#08090b] transition hover:border-[#08090b]"
+                ? "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-sm font-semibold text-white transition hover:bg-[#0e703c]"
                 : "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/30 px-4 text-sm font-semibold text-white transition hover:border-white"
             }
           >
