@@ -23,13 +23,17 @@ export function HomeFinalCta() {
               necesitas.
             </p>
           </div>
-          <div className="mt-7 flex justify-center md:mt-0">
+          <div className="relative mt-7 flex items-center justify-center md:mt-0">
+            <div
+              aria-hidden="true"
+              className="absolute h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.45)_0%,rgba(255,255,255,0.12)_55%,rgba(255,255,255,0)_72%)] sm:h-72 sm:w-72"
+            />
             <Image
               src="/branding/mascota-valcron.png"
               alt="Mascota de Valcron Motors Group"
               width={1000}
               height={1333}
-              className="h-auto w-44 sm:w-52"
+              className="relative h-auto w-44 sm:w-52"
             />
           </div>
           <div className="mt-7 flex flex-col items-start gap-3 md:mt-0 md:items-end">
