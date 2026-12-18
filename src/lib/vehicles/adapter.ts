@@ -200,7 +200,7 @@ async function loadDetailIndex(): Promise<{ data: PublicVehicle[]; error: string
   const supabase = createAnonClient();
   const { data, error } = await supabase
     .from("vehicles")
-    .select("id, year, make, model, trim, status, published, published_at, updated_at")
+    .select("id, year, make, model, trim, status, source_type, published, published_at, updated_at")
     .eq("published", true)
     .in("status", [...DETAIL_STATUSES]);
 
@@ -287,7 +287,7 @@ export async function getPublicSitemapVehicles() {
   }
   const { data, error } = await supabase
     .from("vehicles")
-    .select("id, year, make, model, trim, status, published, published_at, updated_at")
+    .select("id, year, make, model, trim, status, source_type, published, published_at, updated_at")
     .eq("published", true)
     .in("status", [...DETAIL_STATUSES]);
 
