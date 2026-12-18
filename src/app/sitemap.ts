@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
+import { isAuctionCatalogVehicle } from "@/lib/catalogs";
 import { listArticles, contentPath } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { getPublicSitemapVehicles } from "@/lib/vehicles/adapter";
+import { vehiclePath } from "@/lib/vehicles/vehicle-slugs";
 
 const STATIC_PATHS = [
   "/",
-  "/inventario",
   "/comprar",
   "/solicitar-vehiculo",
   "/subastas",
@@ -45,8 +46,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let vehicleEntries: MetadataRoute.Sitemap = [];
   try {
     const vehicles = await getPublicSitemapVehicles();
-    vehicleEntries = (vehicles.data ?? []).map((vehicle) => ({
-      url: `${SITE.url}/inventario/${vehicle.slug}`,
+    // Solo fichas de subasta: el inventario local salió del website (Fase 1).
+    vehicleEntries = (vehicles.data ?? []).filter(isAuctionCatalogVehicle).map((vehicle) => ({
+      url: `${SITE.url}${vehiclePath(vehicle.slug)}`,
       lastModified: vehicle.updatedAt ?? vehicle.publishedAt ?? undefined,
       images: vehicle.images.map((image) => image.url.startsWith("http") ? image.url : `${SITE.url}${image.url}`),
     }));

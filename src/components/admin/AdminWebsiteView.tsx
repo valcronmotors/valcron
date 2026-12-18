@@ -58,9 +58,6 @@ export function AdminWebsiteView({
             <Link href="/" target="_blank">
               <AdminPrimaryButton>Ver Home</AdminPrimaryButton>
             </Link>
-            <Link href="/inventario" target="_blank">
-              <AdminSecondaryButton>Ver Inventario</AdminSecondaryButton>
-            </Link>
             <Link href="/subastas" target="_blank">
               <AdminSecondaryButton>Ver Subastas</AdminSecondaryButton>
             </Link>
@@ -214,7 +211,7 @@ export function AdminWebsiteView({
                     {vehicleLabel(vehicle)}
                   </Link>
                   <Link
-                    href={`/inventario/${vehicle.id}`}
+                    href={`/subastas/${vehicle.id}`}
                     target="_blank"
                     className="text-xs text-[var(--admin-text-muted)] underline-offset-2 hover:underline"
                   >

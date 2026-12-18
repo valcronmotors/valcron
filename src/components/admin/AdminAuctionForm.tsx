@@ -370,7 +370,7 @@ export function AdminAuctionForm({
   const [notice, setNotice] = useState<string | null>(() =>
     !saved && recoveredDraft ? "Borrador local recuperado. Guarda para persistirlo en el servidor." : null,
   );
-  const [publicPath, setPublicPath] = useState<string | null>(linkedVehicle?.published ? `/inventario/${linkedVehicle.id}` : null);
+  const [publicPath, setPublicPath] = useState<string | null>(linkedVehicle?.published ? `/subastas/${linkedVehicle.id}` : null);
   const [pending, startTransition] = useTransition();
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);

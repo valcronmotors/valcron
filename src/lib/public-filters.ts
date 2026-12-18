@@ -107,7 +107,7 @@ export function inventorySearchHref(filters: {
     }
   }
   const query = params.toString();
-  return query ? `/inventario?${query}` : "/inventario";
+  return query ? `/subastas?${query}` : "/subastas";
 }
 
 export function monthlyPayment(

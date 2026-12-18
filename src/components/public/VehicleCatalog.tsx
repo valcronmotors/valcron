@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { SlidersHorizontal, X } from "lucide-react";
 import { InventoryEmptyState } from "@/components/public/LandingInventory";
+import { SearchRequestForm } from "@/components/public/SearchRequestForm";
 import { VehicleCard } from "@/components/public/VehicleCard";
 import {
   catalogQueryString,
@@ -13,10 +14,7 @@ import {
   uniqueMarcas,
   uniqueModelos,
 } from "@/lib/public-filters";
-import {
-  PUBLIC_INVENTORY_EMPTY,
-  PUBLIC_INVENTORY_FILTER_EMPTY,
-} from "@/lib/admin-copy";
+import { PUBLIC_INVENTORY_EMPTY } from "@/lib/admin-copy";
 import type { PublicVehicle } from "@/lib/public-catalog";
 
 const fieldClass = "field-input";
@@ -36,14 +34,14 @@ export function VehicleCatalog({
   initialVehicles = [],
   initialError = null,
   catalogKind = "local",
-  basePath = "/inventario",
+  basePath = "/subastas",
 }: {
   initialFilters: CatalogFilters;
   initialVehicles?: PublicVehicle[];
   initialError?: string | null;
   /** Locks catalog boundary — never mixes local stock with auction opportunities. */
   catalogKind?: "local" | "auction";
-  basePath?: "/inventario" | "/subastas";
+  basePath?: "/subastas";
 }) {
   const router = useRouter();
   const vehicles = initialVehicles;
@@ -398,21 +396,27 @@ export function VehicleCatalog({
         ) : null}
 
         {visible.length === 0 ? (
-          <InventoryEmptyState
-            tone="light"
-            title={
-              emptyCatalog
-                ? PUBLIC_INVENTORY_EMPTY.title
-                : PUBLIC_INVENTORY_FILTER_EMPTY.title
-            }
-            copy={
-              emptyCatalog
-                ? PUBLIC_INVENTORY_EMPTY.copy
-                : PUBLIC_INVENTORY_FILTER_EMPTY.copy
-            }
-            showRequest={emptyCatalog}
-            onClear={emptyCatalog ? undefined : clearFilters}
-          />
+          emptyCatalog ? (
+            <InventoryEmptyState
+              tone="light"
+              title={PUBLIC_INVENTORY_EMPTY.title}
+              copy={PUBLIC_INVENTORY_EMPTY.copy}
+              showRequest
+            />
+          ) : (
+            <div className="grid gap-4">
+              <SearchRequestForm />
+              <div>
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="btn-secondary"
+                >
+                  Limpiar filtros
+                </button>
+              </div>
+            </div>
+          )
         ) : (
           <div className="grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {visible.map((vehicle) => (
@@ -440,14 +444,7 @@ export function VehicleCatalog({
               Explorar oportunidades
             </Link>
           </p>
-        ) : (
-          <p className="text-center text-sm text-[#676a70]">
-            ¿Prefieres inventario local?{" "}
-            <Link href="/inventario" className="font-semibold text-[#2b6cff]">
-              Ver Inventario Valcron
-            </Link>
-          </p>
-        )}
+        ) : null}
       </div>
     </div>
   );

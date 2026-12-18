@@ -26,6 +26,9 @@ import {
   AUCTION_QUOTE_PREFILL,
   auctionPublicPriceDisclaimer,
 } from "@/lib/public-price-mode";
+import { importCalculatorHref } from "@/lib/auctions/calculator-link";
+import { saleDateInfo } from "@/lib/auctions/sale-date";
+import { EligibilityBadge } from "@/components/public/EligibilityBadge";
 import type { PublicVehicle } from "@/types/vehicle";
 
 export function PublicVehicleDetail({
@@ -90,6 +93,18 @@ export function PublicVehicleDetail({
               </p>
             ) : null}
             <h1 className="mt-1 break-words text-3xl font-bold tracking-tight">{title}</h1>
+            {(() => {
+              const sale = saleDateInfo(vehicle.auction?.saleDate);
+              return sale && !sale.past ? (
+                <p className={`mt-2 text-sm font-semibold ${sale.urgent ? "text-[#b3400f]" : "text-[#3a3d42]"}`}>
+                  {sale.label}
+                  {sale.urgent ? " · ¡No lo dejes pasar!" : ""}
+                </p>
+              ) : null;
+            })()}
+            <div className="mt-3">
+              <EligibilityBadge vehicle={vehicle} variant="detail" />
+            </div>
             {price.label ? (
               <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a8d91]">
                 {price.label}
@@ -104,6 +119,7 @@ export function PublicVehicleDetail({
             </p>
             <div className="mt-6 flex flex-col gap-3">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-sm font-semibold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar por WhatsApp</a>
+              <Link href={importCalculatorHref(vehicle)} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#08090b] px-4 text-center text-sm font-semibold text-white transition hover:bg-[#191919]">Ver costo total estimado puesto en RD</Link>
               <Link href="/solicitar-vehiculo" className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-[#d8dbe0] bg-white px-4 text-center text-sm font-semibold text-[#08090b] transition hover:border-[#08090b]">Formulario de consulta</Link>
             </div>
             <div className="mt-6 rounded-xl border border-[#eef0f3] bg-[#f8f9fa] px-4 py-4">

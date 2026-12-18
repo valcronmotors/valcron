@@ -63,7 +63,6 @@ export const companyConfig = SITE;
 /** Customer-intent primary navigation (V6). */
 export const PUBLIC_NAV_PRIMARY = [
   { href: "/", label: "Inicio" },
-  { href: "/inventario", label: "Inventario" },
   { href: "/comprar", label: "Comprar" },
   { href: "/financiamiento", label: "Financiamiento" },
   { href: "/subastas", label: "Subastas" },
@@ -108,13 +107,13 @@ export const MEGA_NAV: readonly MegaNavItem[] = [
   {
     id: "vehiculos",
     label: "Vehículos",
-    href: "/inventario",
+    href: "/subastas",
     columns: [
       {
         title: "Catálogos",
         links: [
-          { href: "/inventario", label: "Inventario" },
-          { href: "/subastas", label: "Subastas" },
+          { href: "/subastas", label: "Subastas en EE. UU." },
+          { href: "/calculadoras/importacion", label: "Calculadora de importación" },
         ],
       },
     ],
@@ -176,13 +175,13 @@ export const HEADER_DIRECT_LINKS = [
 ] as const;
 
 export const FOOTER_INVENTORY = [
-  { href: "/inventario", label: "Vehículos disponibles" },
+  { href: "/subastas", label: "Oportunidades de subasta" },
   { href: "/solicitar-vehiculo", label: "Solicitar vehículo" },
   { href: "/comprar", label: "Cómo comprar" },
 ] as const;
 
 export const FOOTER_SERVICES = [
-  { href: "/inventario", label: "Compra de vehículos" },
+  { href: "/subastas", label: "Importación de vehículos" },
   { href: "/contacto", label: "Búsqueda personalizada" },
   { href: "/financiamiento", label: "Financiamiento" },
   { href: "/subastas", label: "Subastas" },
@@ -213,7 +212,6 @@ export const FOOTER_COMPANY = [
 
 export const FOOTER_EXPLORE = [
   { href: "/", label: "Inicio" },
-  { href: "/inventario", label: "Inventario" },
   { href: "/subastas", label: "Subastas" },
   { href: "/financiamiento", label: "Financiamiento" },
 ] as const;
@@ -410,7 +408,7 @@ export function autoDealerJsonLd() {
         publisher: { "@id": `${SITE.url}/#business` },
         potentialAction: {
           "@type": "SearchAction",
-          target: `${SITE.url}/inventario?q={search_term_string}`,
+          target: `${SITE.url}/subastas?q={search_term_string}`,
           "query-input": "required name=search_term_string",
         },
       },

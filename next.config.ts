@@ -30,13 +30,22 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Fase 1 (2026-12-18): el website es solo importación; el catálogo
+        // local /inventario se retira y su tráfico va a /subastas.
+        // /inventario/[id] lo resuelve la propia ruta con 301 según el tipo
+        // de ficha (subasta → /subastas/[id]; local → /subastas).
+        source: "/inventario",
+        destination: "/subastas",
+        statusCode: 301,
+      },
+      {
         source: "/vehiculo/veh_015",
-        destination: "/inventario",
+        destination: "/subastas",
         statusCode: 301,
       },
       {
         source: "/vehiculo/veh_028",
-        destination: "/inventario",
+        destination: "/subastas",
         statusCode: 301,
       },
       {

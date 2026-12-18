@@ -34,7 +34,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
         items: [
           "Uso: diario, familiar, comercial o proyecto.",
           "Presupuesto: no solo el vehículo, el total aproximado de llegada.",
-          "Plazo: si lo necesitas ya, prioriza [inventario local](/inventario).",
+          "Plazo: si lo necesitas ya, pregunta por disponibilidad inmediata por WhatsApp.",
         ],
       },
       { type: "h2", id: "paso-2", text: "2. Selecciona la unidad con criterio de importación" },
@@ -432,7 +432,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       {
         type: "callout",
         title: "Compra local vs importar",
-        text: "Localmente ves el auto ya. Importar añade tiempo y partidas. Ninguna es “mejor” en abstracto: depende de stock, plazo y tolerancia a incertidumbre. Compara con el [inventario](/inventario).",
+        text: "Localmente ves el auto ya. Importar añade tiempo y partidas. Ninguna es “mejor” en abstracto: depende de stock, plazo y tolerancia a incertidumbre. Compara con el [catálogo de subastas](/subastas).",
       },
     ],
     faq: [
@@ -452,7 +452,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       { kind: "blog", slug: "vehiculos-hibridos-republica-dominicana" },
       { kind: "guide", slug: "importar-vehiculo-estados-unidos-republica-dominicana" },
     ],
-    cta: { href: "/inventario", label: "Explorar vehículos" },
+    cta: { href: "/subastas", label: "Ver subastas" },
   },
   {
     kind: "guide",
@@ -531,7 +531,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       { kind: "guide", slug: "checklist-vehiculo-usado-antes-de-comprar" },
       { kind: "blog", slug: "clean-title-salvage-rebuilt-diferencias" },
     ],
-    cta: { href: "/inventario", label: "Ver inventario" },
+    cta: { href: "/subastas", label: "Ver subastas" },
   },
   {
     kind: "guide",
@@ -596,7 +596,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       },
       {
         type: "p",
-        text: "Si todavía estás en la etapa de entender el proceso general, la [guía completa para importar un vehículo desde Estados Unidos](/guias/importar-vehiculo-estados-unidos-republica-dominicana) y la [guía de costo total](/guias/calcular-costo-total-importar-vehiculo) son el complemento natural de esta página. Y si prefieres ver opciones ya disponibles en el país, revisa el [inventario local](/inventario).",
+        text: "Si todavía estás en la etapa de entender el proceso general, la [guía completa para importar un vehículo desde Estados Unidos](/guias/importar-vehiculo-estados-unidos-republica-dominicana) y la [guía de costo total](/guias/calcular-costo-total-importar-vehiculo) son el complemento natural de esta página. Y si prefieres ver las oportunidades ya publicadas, revisa el [catálogo de subastas](/subastas).",
       },
     ],
     faq: [

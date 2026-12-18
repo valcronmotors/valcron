@@ -1,142 +1,23 @@
-import type { Metadata } from "next";
-import type { PublicVehicle } from "@/types/vehicle";
-import { createAnonClient } from "@/utils/supabase/anon";
-import { notFound, permanentRedirect } from "next/navigation";
-import { PublicVehicleDetail } from "@/components/public/PublicVehicleDetail";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { permanentRedirect } from "next/navigation";
+import { isAuctionCatalogVehicle } from "@/lib/catalogs";
 import { loadPublicVehicleById } from "@/lib/public-inventory";
-import { SITE } from "@/lib/site";
-import { absoluteUrl, breadcrumbJsonLd, publicPageMetadata, vehicleJsonLd } from "@/lib/seo";
-import { getSimilarVehicles } from "@/lib/vehicles/adapter";
-import {
-  vehicleDisplayTitle,
-  vehicleSeoDescription,
-  type VinDerivedSpecs,
-} from "@/lib/vehicles/vehicle-formatters";
-import { isVehicleUuid, vehiclePath } from "@/lib/vehicles/vehicle-slugs";
-
+import { vehiclePath } from "@/lib/vehicles/vehicle-slugs";
 
 /**
- * Datos públicos derivados del VIN vía vPIC (NHTSA) para completar la tabla de
- * especificaciones cuando el registro no los trae (carrocería, cilindros, HP).
- * Cualquier fallo devuelve null y la ficha se muestra solo con datos del registro.
+ * Ruta retirada (Fase 1, 2026-12-18): el website es solo importación.
+ * - Fichas de subasta que vivían bajo /inventario/[id] → su nueva URL
+ *   /subastas/[id] (301, ningún enlace compartido se rompe).
+ * - Fichas de inventario local y cualquier otra → /subastas (301).
  */
-async function loadVinSpecs(vehicle: PublicVehicle): Promise<VinDerivedSpecs | null> {
-  const vin = vehicle.vin?.trim().toUpperCase() ?? "";
-  if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) return null;
-  try {
-    const response = await fetch(
-      `https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended/${encodeURIComponent(vin)}?format=json`,
-      { signal: AbortSignal.timeout(3500), next: { revalidate: 86400 } },
-    );
-    if (!response.ok) return null;
-    const payload = (await response.json()) as { Results?: Array<Record<string, unknown>> };
-    const result = payload.Results?.[0];
-    if (!result) return null;
-    const clean = (value: unknown) => {
-      if (typeof value !== "string") return null;
-      const trimmed = value.trim();
-      return !trimmed || trimmed === "Not Applicable" ? null : trimmed;
-    };
-    const horsepower = clean(result.EngineHP);
-    return {
-      bodyClass: clean(result.BodyClass),
-      cylinders: clean(result.EngineCylinders),
-      horsepower: horsepower ? `${horsepower} hp` : null,
-    };
-  } catch {
-    return null;
-  }
-}
-
-// RLS exposes only this approved boolean for an already-public auction vehicle.
-async function loadAuctionRunAndDrive(vehicle: PublicVehicle) {
-  if (!vehicle.published || vehicle.listingKind !== "auction") return false;
-  const { data, error } = await createAnonClient()
-    .from("auction_public_facts")
-    .select("run_and_drive")
-    .eq("vehicle_id", vehicle.id)
-    .limit(1)
-    .abortSignal(AbortSignal.timeout(5000))
-    .maybeSingle();
-  if (error) {
-    console.error("auction public run-and-drive lookup failed", error.code);
-    return false;
-  }
-  return data?.run_and_drive === true;
-}
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}): Promise<Metadata> {
-  const { id } = await params;
-  const result = await loadPublicVehicleById(id);
-  if (!result.data) {
-    return { title: "Vehículo" };
-  }
-  const title = vehicleDisplayTitle(result.data);
-  const image = result.data.images[0]?.url ?? result.data.fotosUrls[0];
-  const imageUrl = image ? (image.startsWith("http") ? image : absoluteUrl(image)) : undefined;
-  return {
-    ...publicPageMetadata({
-      title,
-      description: vehicleSeoDescription(result.data),
-      path: vehiclePath(result.data.slug),
-    }),
-    robots: { index: true, follow: true },
-    openGraph: {
-      title: `${title} | ${SITE.shortName}`,
-      description: vehicleSeoDescription(result.data),
-      url: absoluteUrl(vehiclePath(result.data.slug)),
-      locale: "es_DO",
-      siteName: SITE.shortName,
-      type: "website",
-      images: imageUrl ? [{ url: imageUrl, alt: title }] : undefined,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: vehicleSeoDescription(result.data),
-      images: imageUrl ? [imageUrl] : undefined,
-    },
-  };
-}
-
-export default async function InventarioDetallePage({
+export default async function InventarioDetalleRedirect({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
   const result = await loadPublicVehicleById(id);
-  if (!result.data) {
-    notFound();
-  }
-
-  if (isVehicleUuid(id) && result.data.slug !== id) {
+  if (result.data && isAuctionCatalogVehicle(result.data)) {
     permanentRedirect(vehiclePath(result.data.slug));
   }
-
-  const [similar, runAndDrive, vinSpecs] = await Promise.all([
-    getSimilarVehicles(result.data, 4),
-    loadAuctionRunAndDrive(result.data),
-    loadVinSpecs(result.data),
-  ]);
-  const title = vehicleDisplayTitle(result.data);
-
-  return (
-    <main>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Inicio", path: "/" },
-          { name: "Inventario", path: "/inventario" },
-          { name: title, path: vehiclePath(result.data.slug) },
-        ])}
-      />
-      <JsonLd data={vehicleJsonLd(result.data)} />
-      <PublicVehicleDetail vehicle={result.data} similar={similar.data} auctionRunAndDrive={runAndDrive} vinSpecs={vinSpecs} />
-    </main>
-  );
+  permanentRedirect("/subastas");
 }

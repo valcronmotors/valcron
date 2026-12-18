@@ -53,12 +53,12 @@ export function HomeFeaturedList({
             Ver todas las subastas
           </Link>
           <p className="mt-4 text-sm text-[#676a70]">
-            ¿Buscas un vehículo ya en el país?{" "}
+            ¿No ves el que buscas?{" "}
             <Link
-              href="/inventario"
+              href="/solicitar-vehiculo"
               className="font-semibold text-[#111111] underline-offset-4 hover:underline"
             >
-              Ver inventario local
+              Te lo importamos por encargo
             </Link>
           </p>
         </div>

@@ -89,7 +89,7 @@ export function HomeMobileActionBar() {
   const contactHref = useVehicleContactHref();
   return (
     <nav aria-label="Acciones rápidas" className="fixed inset-x-0 bottom-0 z-[60] grid grid-cols-2 gap-2 border-t border-[#e5e7eb] bg-white/95 px-3 pt-2 backdrop-blur-md lg:hidden" style={{ paddingBottom: "max(0.55rem, env(safe-area-inset-bottom))" }}>
-      <Link href="/inventario" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#08090b] px-3 text-sm font-semibold text-white"><ArrowRight className="h-4 w-4" aria-hidden="true" /> Ver vehículos</Link>
+      <Link href="/subastas" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#08090b] px-3 text-sm font-semibold text-white"><ArrowRight className="h-4 w-4" aria-hidden="true" /> Ver subastas</Link>
       <a href={contactHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#128c4b] px-3 text-sm font-semibold text-white"><WhatsAppIcon className="h-4 w-4" /> WhatsApp</a>
     </nav>
   );

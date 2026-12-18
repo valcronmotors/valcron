@@ -61,7 +61,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       { type: "h2", id: "siguiente-paso", text: "Siguiente paso" },
       {
         type: "p",
-        text: "Si ya tienes una unidad en mente, revísala con el mismo criterio de [evaluar un vehículo de subasta](/blog/evaluar-vehiculo-subasta-antes-de-ofertar). Si quieres ver stock ya en el país, entra al [inventario](/inventario). Para el flujo de importación con Valcron Motors, visita [Importación](/importacion).",
+        text: "Si ya tienes una unidad en mente, revísala con el mismo criterio de [evaluar un vehículo de subasta](/blog/evaluar-vehiculo-subasta-antes-de-ofertar). Si quieres ver las oportunidades ya publicadas, entra al [catálogo de subastas](/subastas). Para el flujo de importación con Valcron Motors, visita [Importación](/importacion).",
       },
     ],
     faq: [
@@ -298,7 +298,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       },
       {
         type: "p",
-        text: "Cuando quieras pasar de la teoría a una búsqueda concreta, usa [Subastas](/subastas) o el [inventario](/inventario) si prefieres unidades ya publicadas por Valcron Motors.",
+        text: "Cuando quieras pasar de la teoría a una búsqueda concreta, usa [Subastas](/subastas) o el [catálogo de subastas](/subastas) si prefieres unidades ya publicadas por Valcron Motors.",
       },
     ],
     faq: [
@@ -373,7 +373,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       },
       {
         type: "p",
-        text: "Para ver unidades publicadas, abre el [inventario](/inventario). Para el proceso de traer una unidad desde Estados Unidos, sigue la [guía de importación](/guias/importar-vehiculo-estados-unidos-republica-dominicana).",
+        text: "Para ver unidades publicadas, abre el [catálogo de subastas](/subastas). Para el proceso de traer una unidad desde Estados Unidos, sigue la [guía de importación](/guias/importar-vehiculo-estados-unidos-republica-dominicana).",
       },
     ],
     faq: [
@@ -393,7 +393,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       { kind: "blog", slug: "errores-comunes-importar-vehiculo-estados-unidos" },
       { kind: "guide", slug: "checklist-vehiculo-usado-antes-de-comprar" },
     ],
-    cta: { href: "/inventario", label: "Ver inventario" },
+    cta: { href: "/subastas", label: "Ver subastas" },
   },
   {
     kind: "blog",
@@ -429,7 +429,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       { type: "h2", id: "plazos", text: "3. Comprar con un plazo de película" },
       {
         type: "p",
-        text: "Yard, booking, tránsito y aduana no caminan al ritmo de un anuncio de Instagram. Si necesitas el vehículo la semana próxima, el camino correcto puede ser el [inventario local](/inventario), no una subasta.",
+        text: "Yard, booking, tránsito y aduana no caminan al ritmo de un anuncio de Instagram. Si necesitas el vehículo la semana próxima, el camino correcto puede ser preguntar por disponibilidad inmediata por WhatsApp, no una subasta.",
       },
       { type: "h2", id: "fotos", text: "4. No leer las fotos con malicia útil" },
       {

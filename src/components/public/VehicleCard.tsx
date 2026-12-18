@@ -13,6 +13,9 @@ import {
 } from "@/lib/vehicles/vehicle-formatters";
 import { publicListingBadge } from "@/lib/vehicles/vehicle-status";
 import { vehiclePath } from "@/lib/vehicles/vehicle-slugs";
+import { importCalculatorHref } from "@/lib/auctions/calculator-link";
+import { saleDateInfo } from "@/lib/auctions/sale-date";
+import { EligibilityBadge } from "@/components/public/EligibilityBadge";
 import type { PublicVehicle } from "@/types/vehicle";
 
 export function VehicleCard({
@@ -47,6 +50,8 @@ export function VehicleCard({
   const showBadge = Boolean(badge?.label);
   const whatsapp = buildVehicleWhatsAppUrl(vehicle);
   const primaryLabel = actionLabel ?? "Ver detalles";
+  const isAuction = vehicle.listingKind === "auction";
+  const sale = isAuction ? saleDateInfo(vehicle.auction?.saleDate) : null;
 
   return (
     <article
@@ -138,6 +143,25 @@ export function VehicleCard({
             Lote {vehicle.auction.lotNumber}
           </p>
         ) : null}
+        {sale && !sale.past ? (
+          <p
+            className={`mt-1.5 text-xs font-semibold ${
+              sale.urgent
+                ? "text-[#b3400f]"
+                : light
+                  ? "text-[#676a70]"
+                  : "text-white/70"
+            }`}
+          >
+            {sale.label}
+            {sale.urgent ? " · ¡No lo dejes pasar!" : ""}
+          </p>
+        ) : null}
+        {isAuction ? (
+          <div className="mt-2.5 flex justify-center">
+            <EligibilityBadge vehicle={vehicle} />
+          </div>
+        ) : null}
         {specs.length ? (
           <p
             className={`mt-2 text-[11px] leading-5 ${light ? "text-[#8a8d91]" : "text-[#a8abb0]"}`}
@@ -173,6 +197,18 @@ export function VehicleCard({
               ? "Cotiza por WhatsApp"
               : "Cotizar este vehículo"}
           </a>
+          {isAuction ? (
+            <Link
+              href={importCalculatorHref(vehicle)}
+              className={
+                light
+                  ? "inline-flex min-h-11 w-full items-center justify-center px-4 text-[13px] font-semibold text-[#a54d1c] underline-offset-4 transition hover:underline"
+                  : "inline-flex min-h-11 w-full items-center justify-center px-4 text-[13px] font-semibold text-white underline-offset-4 transition hover:underline"
+              }
+            >
+              Ver costo total estimado puesto en RD
+            </Link>
+          ) : null}
         </div>
       </div>
     </article>

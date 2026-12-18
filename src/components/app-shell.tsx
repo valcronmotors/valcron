@@ -7,7 +7,7 @@ import { signOut } from "@/app/actions/auth";
 const navItems = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/inventario", label: "Vehículos" },
-  { href: "/inventario", label: "Sitio público" },
+  { href: "/", label: "Sitio público" },
   { href: "/admin/configuracion/usuarios", label: "Usuarios" },
 ];
 

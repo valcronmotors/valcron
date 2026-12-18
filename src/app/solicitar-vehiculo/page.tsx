@@ -34,8 +34,8 @@ export default function SolicitarVehiculoPage() {
               <WhatsAppIcon className="h-4 w-4" />
               WhatsApp {SITE.whatsappDisplay}
             </a>
-            <Link href="/inventario" className="btn-secondary w-full sm:w-auto">
-              Ver inventario
+            <Link href="/subastas" className="btn-secondary w-full sm:w-auto">
+              Ver subastas
             </Link>
           </div>
         </PageContainer>

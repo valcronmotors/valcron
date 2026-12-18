@@ -15,10 +15,10 @@ export const metadata = publicPageMetadata({
 
 const SERVICES = [
   {
-    title: "Compra de vehículos",
-    copy: "Unidades en inventario, listas para evaluar.",
-    href: "/inventario",
-    cta: "Ver inventario",
+    title: "Importación desde subasta",
+    copy: "Oportunidades en EE. UU. listas para cotizar e importar.",
+    href: "/subastas",
+    cta: "Ver subastas",
     image: { src: EDITORIAL.compactSuv.src, alt: EDITORIAL.compactSuv.alt },
   },
   {

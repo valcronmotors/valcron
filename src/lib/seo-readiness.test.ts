@@ -5,7 +5,7 @@ import { publicPageMetadata } from "@/lib/seo";
 import { listingQualitySuggestions } from "@/lib/listing-quality";
 
 vi.mock("@/lib/vehicles/adapter", () => ({
-  getPublicSitemapVehicles: async () => ({ data: [{ slug: "2023-kia-sportage-example", updatedAt: "2026-10-11", images: [{ url: "/api/public/vehicle-images/example/cover.jpg" }] }] }),
+  getPublicSitemapVehicles: async () => ({ data: [{ slug: "2023-kia-sportage-example", listingKind: "auction", availability: "auction", updatedAt: "2026-10-11", images: [{ url: "/api/public/vehicle-images/example/cover.jpg" }] }] }),
 }));
 
 describe("search visibility and listing quality", () => {

@@ -7,6 +7,7 @@ import {
 import { formatDecimal } from "@/lib/money";
 import { SITE, whatsappHref } from "@/lib/site";
 import { availabilityLabel, sourceLabel } from "@/lib/vehicles/vehicle-status";
+import { vehiclePath } from "@/lib/vehicles/vehicle-slugs";
 import type { PublicVehicle, VehicleCurrency, VehiclePriceKind } from "@/types/vehicle";
 
 export const VIN_PUBLIC_POLICY = {
@@ -252,7 +253,7 @@ export function vehicleImageAlt(vehicle: PublicVehicle, index = 0) {
 }
 
 export function canonicalVehicleUrl(vehicle: PublicVehicle) {
-  return `${SITE.url}/inventario/${vehicle.slug}`;
+  return `${SITE.url}${vehiclePath(vehicle.slug)}`;
 }
 
 function presentText(value: string | number | null | undefined) {

@@ -51,7 +51,7 @@ export async function deleteAuctionOpportunity(opportunityId: string) {
   const { data, error } = await supabase.rpc("delete_auction_opportunity", { opportunity_id: opportunityId });
   if (error) return { error: publicActionError(error, "No se pudo eliminar la oportunidad.") };
   revalidateAuctions(opportunityId);
-  revalidatePath("/inventario");
+  revalidatePath("/subastas");
   revalidatePath("/admin/inventario");
   revalidatePath("/sitemap.xml");
   revalidatePath("/");
@@ -663,9 +663,9 @@ export async function publishAuctionOpportunity(opportunityId: string): Promise<
     })
     .eq("id", opportunityId);
   revalidateAuctions(opportunityId);
-  revalidatePath("/inventario");
   revalidatePath("/subastas");
-  revalidatePath(`/inventario/${vehicleId}`);
+  revalidatePath("/subastas");
+  revalidatePath(`/subastas/${vehicleId}`);
 
   const slug = buildVehicleSlug({
     id: updated.id,

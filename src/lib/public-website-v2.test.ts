@@ -88,7 +88,6 @@ describe("public website v2 navigation", () => {
   it("keeps the public header order and resources dropdown", () => {
     expect(PUBLIC_NAV_PRIMARY.map((item) => item.label)).toEqual([
       "Inicio",
-      "Inventario",
       "Comprar",
       "Financiamiento",
       "Subastas",
@@ -97,7 +96,6 @@ describe("public website v2 navigation", () => {
     ]);
     expect(PUBLIC_NAV.map((item) => item.label)).toEqual([
       "Inicio",
-      "Inventario",
       "Comprar",
       "Financiamiento",
       "Subastas",
@@ -113,7 +111,6 @@ describe("public website v2 navigation", () => {
     ]);
     expect(MOBILE_NAV.map((item) => item.label)).toEqual([
       "Inicio",
-      "Inventario",
       "Comprar",
       "Financiamiento",
       "Subastas",
@@ -142,7 +139,7 @@ describe("public website v2 navigation", () => {
     const vehiculos = MEGA_NAV.find((item) => item.id === "vehiculos");
     expect(
       vehiculos?.columns.flatMap((c) => c.links.map((l) => l.label)),
-    ).toEqual(["Inventario", "Subastas"]);
+    ).toEqual(["Subastas en EE. UU.", "Calculadora de importación"]);
 
     const comprar = MEGA_NAV.find((item) => item.id === "comprar");
     expect(
@@ -420,7 +417,7 @@ describe("public copy constraints", () => {
       /^Hola Valcron, quiero cotizar este vehículo: 2023 Toyota RAV4/,
     );
     expect(buildVehicleWhatsAppMessage(stock)).toContain(
-      "https://valcronmotors.com/inventario/",
+      "https://valcronmotors.com/subastas/",
     );
     expect(buildVehicleWhatsAppMessage(auction)).toMatch(
       /cotización para esta oportunidad de subasta/,

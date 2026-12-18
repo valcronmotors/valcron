@@ -777,6 +777,12 @@ function ImportCalculatorBody() {
     const year = Number(params.get("ano"));
     if (year) v.year = year;
     if (params.get("provider") === "iaai") v.provider = "iaai";
+    // Precarga desde una ficha/tarjeta de subasta (Fase 1, Función 1):
+    // la compra estimada del lote; la tabla de costos no cambia.
+    const purchase = Number(params.get("precio"));
+    if (Number.isFinite(purchase) && purchase > 0 && purchase <= 1e7) {
+      v.purchaseUsd = purchase;
+    }
     const desc = params.get("vehiculo");
     if (desc) {
       const make = Object.keys(IMPORT_VEHICLE_POOL).find((m) =>

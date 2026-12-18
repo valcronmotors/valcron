@@ -28,10 +28,10 @@ export default function ComprarPage() {
           <SectionHeader kicker="Opciones" title="Entiéndelo de un vistazo" />
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <CompactPathTile
-              title="Comprar una unidad disponible"
-              copy="Revisa el inventario publicado."
-              href="/inventario"
-              cta="Ver inventario"
+              title="Importar desde subasta"
+              copy="Revisa las oportunidades publicadas en EE. UU."
+              href="/subastas"
+              cta="Ver subastas"
               image={{ src: EDITORIAL.compactSuv.src, alt: EDITORIAL.compactSuv.alt }}
             />
             <CompactPathTile

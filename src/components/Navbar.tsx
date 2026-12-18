@@ -192,8 +192,8 @@ export function Navbar() {
                 <CurrencySwitch compact tone="light" />
               </div>
               <Link
-                href="/inventario"
-                aria-label="Buscar inventario"
+                href="/subastas"
+                aria-label="Buscar en subastas"
                 className="inline-flex h-11 w-11 items-center justify-center text-[#111111] lg:hidden"
               >
                 <Search
@@ -203,10 +203,10 @@ export function Navbar() {
                 />
               </Link>
               <Link
-                href="/inventario"
+                href="/subastas"
                 className="hidden h-10 items-center rounded-full bg-[#111111] px-4 text-sm font-semibold text-white transition-colors duration-180 hover:bg-[#3B3B3B] sm:inline-flex lg:h-11"
               >
-                Ver inventario
+                Ver subastas
               </Link>
               <button
                 ref={menuButtonRef}
@@ -342,11 +342,11 @@ export function Navbar() {
           </nav>
           <div className="grid gap-3 border-t border-[#E5E7EB] px-5 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <Link
-              href="/inventario"
+              href="/subastas"
               className="btn-primary h-12 w-full"
               onClick={() => setOpen(false)}
             >
-              Ver inventario
+              Ver subastas
             </Link>
             <a
               href={whatsappHref()}

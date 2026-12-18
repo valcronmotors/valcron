@@ -55,8 +55,8 @@ export default function NosotrosPage() {
                 ))}
               </ul>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/inventario" className="btn-primary">
-                  Ver inventario
+                <Link href="/subastas" className="btn-primary">
+                  Ver subastas
                 </Link>
                 <Link href="/solicitar-vehiculo" className="btn-secondary">
                   Solicitar vehículo

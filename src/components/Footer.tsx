@@ -12,7 +12,6 @@ const linkClass =
 
 const FOOTER_EXPLORE_V2 = [
   { href: "/", label: "Inicio" },
-  { href: "/inventario", label: "Inventario" },
   {
     href: "https://www.supercarros.com/Dealers/valcronmotorsgroup/",
     label: "Inventario en SuperCarros",

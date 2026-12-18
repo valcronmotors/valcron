@@ -6,5 +6,5 @@ export default async function VehiculoDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  redirect(`/inventario/${id}`);
+  redirect(`/subastas/${id}`);
 }

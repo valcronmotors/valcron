@@ -1,13 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Calculator } from "lucide-react";
 import { PageContainer } from "@/components/public/layout";
+import {
+  HomeImportSearch,
+  type ImportSearchOptions,
+} from "@/components/home/HomeImportSearch";
 
 /**
  * Exact user-supplied campaign artwork. The full 16:9 image stays visible
  * on mobile and desktop; never crop it or overlay duplicate marketing copy.
+ * Desde la Fase 1 (2026-12-18) el hero es de importación: titular de
+ * importación, buscador marca/modelo y botón a la calculadora.
  */
-export function HomeHero() {
+export function HomeHero({
+  searchOptions,
+}: {
+  searchOptions: ImportSearchOptions;
+}) {
   return (
     <section
       className="section-light overflow-hidden bg-[#f7f6f2]"
@@ -15,7 +25,8 @@ export function HomeHero() {
     >
       <PageContainer className="py-3 sm:py-6 lg:py-9">
         <h1 className="sr-only">
-          Tu próximo vehículo. A tu manera. Valcron Motors
+          Importa tu vehículo desde Estados Unidos a República Dominicana —
+          Valcron Motors
         </h1>
         <div className="mx-auto w-full max-w-[90rem] overflow-hidden rounded-xl bg-[#f2f0ed] shadow-[0_14px_40px_-32px_rgba(0,0,0,.25)] sm:rounded-[1.75rem]">
           <Image
@@ -28,20 +39,24 @@ export function HomeHero() {
             className="block h-auto w-full object-contain"
           />
         </div>
-        <div className="mx-auto mt-4 grid w-full max-w-[42rem] grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4">
-          <Link
-            href="/inventario"
-            className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-center text-[11px] leading-none font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
-          >
-            Inventario Local
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </Link>
+        <p className="mx-auto mt-4 max-w-[42rem] text-center font-display text-xl font-bold tracking-tight text-[#111111] sm:mt-6 sm:text-2xl">
+          Importa tu vehículo desde EE. UU. a República Dominicana
+        </p>
+        <HomeImportSearch options={searchOptions} />
+        <div className="mx-auto mt-4 grid w-full max-w-[42rem] grid-cols-2 gap-2.5 sm:gap-4">
           <Link
             href="/subastas"
             className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-center text-[11px] leading-none font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
           >
-            Inventario de Subasta
+            Ver subastas
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+          <Link
+            href="/calculadoras/importacion"
+            className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-center text-[11px] leading-none font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
+          >
+            Calcula cuánto te sale puesto en RD
+            <Calculator className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
         </div>
       </PageContainer>
