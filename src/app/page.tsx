@@ -90,10 +90,10 @@ export default async function Home() {
       <JsonLd data={autoDealerJsonLd()} />
       <main>
         <HomeHero searchOptions={searchOptions} stats={heroStats} />
-        <HomeCredentials />
-        <HomeBenefits />
         <HomeFeaturedList vehicles={auctions.data} error={auctions.error} />
         <HomeBrandCarousel />
+        <HomeCredentials />
+        <HomeBenefits />
         <HomeImport />
         <HomeModelSpotlight />
         <HomeFinalCta />
