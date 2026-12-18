@@ -5,9 +5,8 @@ import { GOOGLE_BUSINESS_PROFILE } from "@/lib/valcron-trust";
 import { whatsappHref } from "@/lib/site";
 
 const CREDENTIALS = [
-  "Licencia de Distribuidor Importador DGII",
+  "Licencia de Distribuidor Importador",
   "Miembro ADECI",
-  "RNC 133628988",
 ] as const;
 
 /**

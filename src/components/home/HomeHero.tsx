@@ -46,16 +46,16 @@ export function HomeHero({
         <div className="mx-auto mt-4 grid w-full max-w-[42rem] grid-cols-2 gap-2.5 sm:gap-4">
           <Link
             href="/subastas"
-            className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-center text-[11px] leading-none font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
+            className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-center text-sm leading-none font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
           >
-            Ver subastas
+            Inventario
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
           <Link
             href="/calculadoras/importacion"
-            className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-center text-[11px] leading-none font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
+            className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-center text-sm leading-none font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
           >
-            Calcula cuánto te sale puesto en RD
+            Calculadora
             <Calculator className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
         </div>
