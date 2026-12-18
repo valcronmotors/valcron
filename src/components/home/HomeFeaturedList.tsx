@@ -68,10 +68,6 @@ export function HomeFeaturedList({
           <h2 className="font-display text-3xl font-bold tracking-tight text-[#111111] md:text-4xl">
             Inventario destacado
           </h2>
-          <p className="mt-2 text-sm text-[#676a70] md:text-base">
-            Oportunidades de subasta seleccionadas por Valcron, con su precio
-            de subasta. El costo total puesto en RD lo calculas en cada ficha.
-          </p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
