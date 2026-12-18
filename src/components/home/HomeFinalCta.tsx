@@ -24,15 +24,13 @@ export function HomeFinalCta() {
             </p>
           </div>
           <div className="mt-7 flex justify-center md:mt-0">
-            <div className="w-40 overflow-hidden rounded-[1.5rem] bg-white p-2 shadow-lg sm:w-48">
-              <Image
-                src="/branding/mascota-valcron.jpg"
-                alt="Mascota de Valcron Motors Group"
-                width={1752}
-                height={2336}
-                className="h-auto w-full rounded-[1.1rem]"
-              />
-            </div>
+            <Image
+              src="/branding/mascota-valcron.png"
+              alt="Mascota de Valcron Motors Group"
+              width={1000}
+              height={1333}
+              className="h-auto w-44 sm:w-52"
+            />
           </div>
           <div className="mt-7 flex flex-col items-start gap-3 md:mt-0 md:items-end">
             <a
