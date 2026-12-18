@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageContainer, Section } from "@/components/public/layout";
@@ -7,7 +8,7 @@ export function HomeFinalCta() {
   return (
     <Section className="section-light bg-white" tight>
       <PageContainer wide>
-        <div className="relative overflow-hidden rounded-[2rem] bg-[#f47735] px-6 py-10 sm:px-10 md:grid md:grid-cols-[1.3fr_1fr] md:items-center md:gap-10 lg:px-14 lg:py-14">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#f47735] px-6 py-10 sm:px-10 md:grid md:grid-cols-[1.2fr_auto_1fr] md:items-center md:gap-10 lg:px-14 lg:py-14">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.17em] text-[#482008]">
               Más opciones. Más cerca de ti.
@@ -21,6 +22,17 @@ export function HomeFinalCta() {
               Cuéntanos el modelo y tu presupuesto. Empecemos por lo que tú
               necesitas.
             </p>
+          </div>
+          <div className="mt-7 flex justify-center md:mt-0">
+            <div className="w-40 overflow-hidden rounded-[1.5rem] bg-white p-2 shadow-lg sm:w-48">
+              <Image
+                src="/branding/mascota-valcron.jpg"
+                alt="Mascota de Valcron Motors Group"
+                width={1752}
+                height={2336}
+                className="h-auto w-full rounded-[1.1rem]"
+              />
+            </div>
           </div>
           <div className="mt-7 flex flex-col items-start gap-3 md:mt-0 md:items-end">
             <a
