@@ -8,7 +8,7 @@ export function HomeFinalCta() {
   return (
     <Section className="section-light bg-white" tight>
       <PageContainer wide>
-        <div className="relative overflow-hidden rounded-[2rem] bg-[#f47735] px-6 py-10 sm:px-10 md:grid md:grid-cols-[1.2fr_auto_1fr] md:items-center md:gap-10 lg:px-14 lg:py-14">
+        <div className="relative overflow-hidden rounded-[2rem] border border-black/5 bg-[#f4f4f6] px-6 py-10 sm:px-10 md:grid md:grid-cols-[1.2fr_auto_1fr] md:items-center md:gap-10 lg:px-14 lg:py-14">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.17em] text-[#482008]">
               Más opciones. Más cerca de ti.
@@ -24,10 +24,6 @@ export function HomeFinalCta() {
             </p>
           </div>
           <div className="relative mt-7 flex items-center justify-center md:mt-0">
-            <div
-              aria-hidden="true"
-              className="absolute h-60 w-60 rounded-full bg-[radial-gradient(circle,#f4f4f6_0%,#e8e8eb_58%,rgba(232,232,235,0)_75%)] sm:h-72 sm:w-72"
-            />
             <Image
               src="/branding/mascota-valcron.png"
               alt="Mascota de Valcron Motors Group"
