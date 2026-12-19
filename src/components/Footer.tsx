@@ -93,17 +93,6 @@ export function Footer({
                     {SITE.whatsappDisplay}
                   </a>
                 </p>
-                <p>
-                  WhatsApp{" "}
-                  <a
-                    className="font-medium text-white hover:text-[var(--brand-orange,#e85d04)]"
-                    href={SITE.whatsappSecondaryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {SITE.whatsappSecondaryDisplay}
-                  </a>
-                </p>
               </div>
             </address>
             {showCompactMap ? (

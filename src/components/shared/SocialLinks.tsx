@@ -125,7 +125,7 @@ export function FooterSocialIcons({ className = "" }: { className?: string }) {
         <InstagramIcon className={iconClass} gradientId={gradientId} />
       </a>
       <a
-        href="https://www.tiktok.com/@valcronmotors"
+        href="https://www.tiktok.com/@valcronmotorsgroup"
         target="_blank"
         rel="noopener noreferrer"
         className={footerSocialClass}

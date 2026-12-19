@@ -157,15 +157,13 @@ describe("public website v2 navigation", () => {
     expect(SITE.address.full).not.toMatch(/Brisa Oriental/i);
   });
 
-  it("keeps both official WhatsApp numbers and links configured for the footer", () => {
+  it("keeps the single official WhatsApp number and links configured for the footer", () => {
     expect(SITE.whatsappDisplay).toBe("(829) 321-1271");
     expect(SITE.whatsappUrl).toBe("https://wa.me/18293211271");
     expect(SITE.whatsappInternational).toBe("+18293211271");
-    expect(SITE.whatsappSecondaryDisplay).toBe("(849) 257-2225");
-    expect(SITE.whatsappSecondaryUrl).toBe("https://wa.me/18492572225");
-    expect(SITE.whatsappSecondaryInternational).toBe("+18492572225");
     expect(JSON.stringify(SITE)).not.toMatch(/809.?623.?9381|18096239381/);
-    expect(SITE.tiktokUrl).toBe("https://www.tiktok.com/@valcronmotors");
+    expect(JSON.stringify(SITE)).not.toMatch(/257-2225|18492572225/);
+    expect(SITE.tiktokUrl).toBe("https://www.tiktok.com/@valcronmotorsgroup");
     for (const faq of HOME_FAQS) {
       expect(`${faq.q} ${faq.a}`).not.toMatch(/809.?623.?9381/);
     }

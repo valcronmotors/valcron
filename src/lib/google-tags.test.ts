@@ -56,7 +56,7 @@ describe("Google Ads WhatsApp conversion", () => {
     expect(fixture.addEventListener).toHaveBeenCalledWith("click", expect.any(Function), { capture: true, passive: true });
   });
 
-  it.each(["https://wa.me/18293211271", "https://wa.me/18492572225", "https://api.whatsapp.com/send?phone=18293211271"])("tracks %s without interfering with navigation", (href) => {
+  it.each(["https://wa.me/18293211271", "https://wa.me/18293211271?text=Hola", "https://api.whatsapp.com/send?phone=18293211271"])("tracks %s without interfering with navigation", (href) => {
     const fixture = browserFixture();
     const event = fixture.click(href);
     expect(fixture.conversions()).toEqual([["event", "conversion", { send_to: WHATSAPP_CONVERSION_DESTINATION }]]);
