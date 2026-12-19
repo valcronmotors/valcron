@@ -26,7 +26,7 @@ export function HomeFinalCta() {
           <div className="relative mt-7 flex items-center justify-center md:mt-0">
             <div
               aria-hidden="true"
-              className="absolute h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.45)_0%,rgba(255,255,255,0.12)_55%,rgba(255,255,255,0)_72%)] sm:h-72 sm:w-72"
+              className="absolute h-60 w-60 rounded-full bg-[radial-gradient(circle,#f4f4f6_0%,#e8e8eb_58%,rgba(232,232,235,0)_75%)] sm:h-72 sm:w-72"
             />
             <Image
               src="/branding/mascota-valcron.png"
