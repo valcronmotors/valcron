@@ -138,7 +138,7 @@ export default async function ImportacionPage() {
               <p className="mt-2 text-sm leading-relaxed text-[#676a70]">
                 El proceso paso a paso: selección en subasta, compra estimada y
                 fees, grúa, flete marítimo, aduana, primera placa y entrega — y
-                la gestión por tramos de Valcron.
+                la gestión única de US$1,000 de Valcron.
               </p>
               <span className="mt-3 inline-block font-semibold text-[#2b6cff] underline underline-offset-4">
                 Leer la guía

@@ -58,6 +58,13 @@ export const importCostConfig = {
   repairFeeUsd: 400,
   customFeeUsd: 100,
   dealerServiceDop: 30000,
+  // Valores propios SOLO de la calculadora pública (orden de Gabriel, 2026-12-20):
+  // flete fijo, gestión fija y grúa manual. No sustituyen dealerTiers (alimenta /dealers).
+  calculator: {
+    freightUsd: 975,
+    managementUsd: 1000,
+    inlandUsd: 0,
+  },
   sweetSpot: { min: 25000, max: 45000 },
   // Orientación presupuestaria por motor, NO una clasificación DGII de emisiones.
   co2Suggestion: {

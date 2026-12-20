@@ -280,7 +280,6 @@ function CandidateCard({
         <h5 className="font-bold">2. Gastos variables</h5>
         {numeric("repairUsd", "Reparación estimada (US$)")}
         {numeric("inlandUsd", "Grúa USA (US$)")}
-        {numeric("freightUsd", "Flete marítimo (US$)")}
         <Field label="Método de envío">
           <select
             className={inputClass}
@@ -296,11 +295,6 @@ function CandidateCard({
             <option value="roro">RoRo</option>
           </select>
         </Field>
-        <p className="text-xs text-[#676a70]">
-          {v.shippingMethod === "container"
-            ? "Descarga + HIT: US$140.00 · solo en contenedor."
-            : "RoRo: sin cargo de Descarga + HIT."}
-        </p>
         {numeric("fx", "Tasa RD$/US$", 0.01)}
         <label className="flex min-h-12 items-center gap-3 rounded-xl border border-[#e4e6ea] p-3 text-sm">
           <input
@@ -324,6 +318,7 @@ function CandidateCard({
           {preview?.lines
             .filter((l) =>
               [
+                "freight",
                 "usa-management",
                 "repair-fee",
                 "custom-fee",
@@ -341,8 +336,11 @@ function CandidateCard({
               </div>
             )) ?? (
             <>
+              <div>Flete marítimo: {usd(config.calculator.freightUsd)} fijo.</div>
               <div>
-                Gestión de compra USA: tramos US$1,000 / 1,500 / 2,000 / 3,000.
+                Gestión de compra USA (Valcron):{" "}
+                {usd(config.calculator.managementUsd)} fijo para todos los
+                vehículos.
               </div>
               <div>
                 Repair Fee:{" "}
@@ -361,8 +359,8 @@ function CandidateCard({
         </dl>
         {preview && !result ? (
           <p className="mt-2 text-xs text-[#676a70]">
-            Tramo provisional con los costos disponibles; se actualiza al
-            seleccionar los impuestos.
+            Costos disponibles; el total se cierra al seleccionar los
+            impuestos.
           </p>
         ) : null}
       </section>
@@ -695,11 +693,7 @@ function CandidateCard({
               </div>
             ))}
           </dl>
-          {!result ? (
-            <p className="mt-3 text-xs text-[#676a70]">
-              El tramo de gestión USA es provisional mientras falte el impuesto.
-            </p>
-          ) : result.officialTax ? (
+          {!result ? null : result.officialTax ? (
             <p className="mt-3 text-xs leading-relaxed text-[#676a70]">
               {OFFICIAL_TAX_NOTICE} No se suma nuevamente la fórmula DGA/DGII.
             </p>

@@ -21,16 +21,15 @@ const example: ImportCandidate = {
 describe("Calculadora única Valcron", () => {
   it("balances the approved full USD and DOP quotation without duplicate CIF charges", () => {
     const r = estimateImport(example)!;
-    expect(r.cif).toBe(11350);
-    expect(r.insurance).toBe(200);
+    expect(r.cif).toBe(11150);
     expect(r.tariff).toBe(0);
-    expect(r.itbis).toBe(2043);
-    expect(r.plate).toBeCloseTo(1929.5);
-    expect(r.co2).toBe(113.5);
+    expect(r.itbis).toBe(2007);
+    expect(r.plate).toBeCloseTo(1895.5);
+    expect(r.co2).toBe(111.5);
     expect(r.fees.total).toBe(1409);
-    expect(r.subtotal).toBeCloseTo(17300.778654826507, 6);
+    expect(r.subtotal).toBeCloseTo(16638.778654826507, 6);
     expect(r.dealerFee).toBe(1000);
-    expect(r.totalUsd).toBeCloseTo(18894.118566025325, 6);
+    expect(r.totalUsd).toBeCloseTo(18232.118566025325, 6);
     expect(r.totalDop).toBeCloseTo(r.totalUsd * 60.81, 6);
     expect(r.lines.reduce((sum, l) => sum + l.usd, 0)).toBeCloseTo(
       r.totalUsd,
@@ -42,14 +41,24 @@ describe("Calculadora única Valcron", () => {
       ),
     ).toBe(false);
   });
-  it("charges unloading/HIT only for container shipping, including grouped totals", () => {
+  it("charges no marine insurance and no unloading/HIT for any shipping method", () => {
     const a = estimateImport(example)!;
     const b = estimateImport({ ...example, shippingMethod: "roro" })!;
-    expect(a.unloading).toBe(140);
-    expect(b.unloading).toBe(0);
+    expect(a.lines.some((l) => l.key === "insurance")).toBe(false);
+    expect(a.lines.some((l) => l.key === "unloading")).toBe(false);
+    expect(b.lines.some((l) => l.key === "insurance")).toBe(false);
     expect(b.lines.some((l) => l.key === "unloading")).toBe(false);
-    expect(a.totalUsd - b.totalUsd).toBeCloseTo(140);
+    expect(a.totalUsd).toBeCloseTo(b.totalUsd);
     expect(b.lines.reduce((sum, l) => sum + l.usd, 0)).toBeCloseTo(b.totalUsd);
+  });
+  it("charges the fixed US$1,000 Valcron management for any vehicle value", () => {
+    expect(estimateImport(example)!.dealerFee).toBe(1000);
+    expect(estimateImport({ ...example, purchaseUsd: 60000 })!.dealerFee).toBe(
+      1000,
+    );
+    expect(estimateImport({ ...example, purchaseUsd: 90000 })!.dealerFee).toBe(
+      1000,
+    );
   });
   it("uses table FOB for taxes while keeping actual purchase cost in the total", () => {
     const r = estimateImport({
@@ -59,14 +68,14 @@ describe("Calculadora única Valcron", () => {
       country: "JAPAN",
     })!;
     expect(r.fob).toBe(20000);
-    expect(r.cif).toBe(21350);
-    expect(r.tariff).toBe(4270);
-    expect(r.itbis).toBeCloseTo(4611.6);
+    expect(r.cif).toBe(21150);
+    expect(r.tariff).toBe(4230);
+    expect(r.itbis).toBeCloseTo(4568.4);
     expect(r.lines[0].usd).toBe(10000);
     expect(
       estimateImport({ ...example, valuation: "table", tableFobUsd: null })!
         .cif,
-    ).toBe(11350);
+    ).toBe(11150);
   });
   it("handles auction boundaries including cents and IAAI internet cap", () => {
     for (const [price, buyer] of [

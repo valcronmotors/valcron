@@ -539,7 +539,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
     title: "Importación por encargo: cómo funciona el servicio paso a paso",
     seoTitle: "Importación por encargo en República Dominicana",
     description:
-      "Cómo funciona la importación por encargo con Valcron Motors: tú eliges el vehículo y eres su dueño; nosotros gestionamos subasta, transporte, aduana y primera placa. Pasos, costos y gestión por tramos.",
+      "Cómo funciona la importación por encargo con Valcron Motors: tú eliges el vehículo y eres su dueño; nosotros gestionamos subasta, transporte, aduana y primera placa. Pasos, costos y gestión única de US$1,000.",
     publishedAt: "2026-12-02",
     updatedAt: "2026-12-02",
     category: "Importación",
@@ -552,12 +552,12 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
     blocks: [
       {
         type: "p",
-        text: "La importación por encargo es la forma de traer un vehículo de Estados Unidos eligiendo tú la unidad exacta —año, versión, color, millaje y condición— en vez de limitarte al stock que haya en el país. En Valcron Motors este servicio funciona con una regla clara desde el primer día: el vehículo es tuyo y los costos son tuyos; nosotros cobramos la gestión. No vendemos el vehículo de subasta como si fuera nuestro: lo compramos a tu nombre, lo movemos, lo despachamos y te lo entregamos con su primera placa, cobrando una tarifa de gestión definida por tramos. Esta guía explica cada paso, qué pagas en cada etapa y qué significan los precios que ves publicados en este sitio.",
+        text: "La importación por encargo es la forma de traer un vehículo de Estados Unidos eligiendo tú la unidad exacta —año, versión, color, millaje y condición— en vez de limitarte al stock que haya en el país. En Valcron Motors este servicio funciona con una regla clara desde el primer día: el vehículo es tuyo y los costos son tuyos; nosotros cobramos la gestión. No vendemos el vehículo de subasta como si fuera nuestro: lo compramos a tu nombre, lo movemos, lo despachamos y te lo entregamos con su primera placa, cobrando una tarifa de gestión única de US$1,000 por toda la gestión. Esta guía explica cada paso, qué pagas en cada etapa y qué significan los precios que ves publicados en este sitio.",
       },
       { type: "h2", id: "modelo-servicio", text: "Un servicio de gestión, no una venta disfrazada" },
       {
         type: "p",
-        text: "La diferencia importa. En una venta tradicional, el dealer pone el precio final y asume el riesgo de la unidad. En la importación por encargo, tú apruebas la unidad y el presupuesto antes de que se mueva un solo dólar: la compra en subasta, los cargos de la plataforma, el transporte y los tributos se pagan por lo que realmente cuestan, con sus documentos. Nuestra remuneración es la gestión, publicada por tramos según el valor del vehículo puesto en República Dominicana: US$1,000 para vehículos de hasta US$25,000; US$1,500 entre US$25,000 y US$40,000; US$2,000 entre US$40,000 y US$70,000; y US$3,000 por encima de US$70,000. A eso se suma el servicio de dealer en República Dominicana, de RD$30,000, y solo cuando el caso lo requiere: el Repair Fee de US$400, que aplica únicamente cuando hay reparación y cambio de título de salvage a rebuilt, y el Custom Fee de US$100 para trámites especiales. Nada de esto se esconde en el precio del vehículo.",
+        text: "La diferencia importa. En una venta tradicional, el dealer pone el precio final y asume el riesgo de la unidad. En la importación por encargo, tú apruebas la unidad y el presupuesto antes de que se mueva un solo dólar: la compra en subasta, los cargos de la plataforma, el transporte y los tributos se pagan por lo que realmente cuestan, con sus documentos. Nuestra remuneración es la gestión: US$1,000 fijos por toda la gestión, para cualquier vehículo, sin importar su valor. A eso se suma el servicio de dealer en República Dominicana, de RD$30,000, y solo cuando el caso lo requiere: el Repair Fee de US$400, que aplica únicamente cuando hay reparación y cambio de título de salvage a rebuilt, y el Custom Fee de US$100 para trámites especiales. Nada de esto se esconde en el precio del vehículo.",
       },
       { type: "h2", id: "paso-1", text: "Paso 1: eliges el vehículo en subasta" },
       {
@@ -608,12 +608,12 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       {
         question: "¿Quién es el dueño del vehículo durante el proceso?",
         answer:
-          "Tú. Valcron presta un servicio de gestión: la compra se hace para ti y los costos del vehículo son tuyos; nuestra tarifa es la gestión por tramos.",
+          "Tú. Valcron presta un servicio de gestión: la compra se hace para ti y los costos del vehículo son tuyos; nuestra tarifa es la gestión única de US$1,000.",
       },
       {
         question: "¿Cuánto cuesta la gestión de Valcron?",
         answer:
-          "Según el valor del vehículo puesto en RD: US$1,000 hasta US$25,000; US$1,500 de 25 a 40 mil; US$2,000 de 40 a 70 mil; US$3,000 sobre US$70,000. Más RD$30,000 de servicio de dealer en RD. El Repair Fee (US$400) solo aplica con reparación y cambio de título salvage a rebuilt, y el Custom Fee (US$100) solo en trámites especiales.",
+          "US$1,000 fijos por toda la gestión, para cualquier vehículo, sin importar su valor. Más RD$30,000 de servicio de dealer en RD. El Repair Fee (US$400) solo aplica con reparación y cambio de título salvage a rebuilt, y el Custom Fee (US$100) solo en trámites especiales.",
       },
       {
         question: "¿Puedo traer un vehículo que no sea de subasta?",

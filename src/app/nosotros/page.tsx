@@ -103,9 +103,9 @@ export default function NosotrosPage() {
                 <strong className="text-[#08090b]">servicio de gestión</strong>. El
                 cliente es el dueño del vehículo desde la compra en subasta y paga los
                 costos reales de su unidad —compra, fees, transporte, flete e impuestos—
-                con sus documentos. Valcron cobra la gestión por tramos según el valor
-                del vehículo puesto en el país, más el servicio de dealer en República
-                Dominicana. Sin costos escondidos dentro del precio del carro y sin
+                con sus documentos. Valcron cobra una gestión única de US$1,000 por
+                toda la gestión, para cualquier vehículo, más el servicio de dealer
+                en República Dominicana. Sin costos escondidos dentro del precio del carro y sin
                 presentar plataformas como Copart o IAAI como socios: son las fuentes
                 donde se compra, y lo decimos así.
               </p>

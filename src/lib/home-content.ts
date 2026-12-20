@@ -37,7 +37,7 @@ export const PAGE_FAQS = [
   ...HOME_FAQS,
   {
     q: "¿Cómo funciona la importación por encargo?",
-    a: "Es un servicio de gestión: tú eliges el vehículo en subasta en EE. UU. (Copart o IAAI) y eres su dueño desde la compra. Valcron gestiona la compra, la grúa, el flete marítimo, el despacho en aduana (DGA) y la primera placa, y cobra una gestión por tramos. El paso a paso completo está en nuestra guía de importación por encargo.",
+    a: "Es un servicio de gestión: tú eliges el vehículo en subasta en EE. UU. (Copart o IAAI) y eres su dueño desde la compra. Valcron gestiona la compra, la grúa, el flete marítimo, el despacho en aduana (DGA) y la primera placa, y cobra una gestión única de US$1,000 por toda la gestión. El paso a paso completo está en nuestra guía de importación por encargo.",
   },
   {
     q: "¿Qué incluye el precio publicado de un vehículo de subasta?",
@@ -45,7 +45,7 @@ export const PAGE_FAQS = [
   },
   {
     q: "¿Cuánto cuesta la gestión de Valcron en un encargo?",
-    a: "Por tramos según el valor del vehículo puesto en RD: US$1,000 hasta US$25,000; US$1,500 de 25 a 40 mil; US$2,000 de 40 a 70 mil; US$3,000 sobre US$70,000. Además, el servicio de dealer en RD es de RD$30,000. El Repair Fee de US$400 solo aplica cuando hay reparación y cambio de título salvage a rebuilt, y el Custom Fee de US$100 solo en trámites especiales.",
+    a: "US$1,000 fijos por toda la gestión, para cualquier vehículo, sin importar su valor. Además, el servicio de dealer en RD es de RD$30,000. El Repair Fee de US$400 solo aplica cuando hay reparación y cambio de título salvage a rebuilt, y el Custom Fee de US$100 solo en trámites especiales.",
   },
   {
     q: "¿Qué vehículos se pueden importar por encargo?",

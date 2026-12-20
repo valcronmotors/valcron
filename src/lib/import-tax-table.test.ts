@@ -105,12 +105,13 @@ describe("CSV-backed tax table", () => {
     const r = estimateImport(candidate(honda))!;
     expect(r.fees.total).toBe(1409);
     expect(r.lines.some((l) => l.key === "autohall")).toBe(false);
-    expect(r.insurance).toBe(230);
-    expect(r.subtotal).toBe(21387);
+    expect(r.lines.some((l) => l.key === "insurance")).toBe(false);
+    expect(r.lines.some((l) => l.key === "unloading")).toBe(false);
+    expect(r.subtotal).toBe(20767);
     expect(r.dealerFee).toBe(1000);
     expect(r.repairFee).toBe(0);
-    expect(r.totalUsd).toBeCloseTo(22980.3399111988, 6);
-    expect(r.totalDop).toBeCloseTo(1397434.47, 2);
+    expect(r.totalUsd).toBeCloseTo(22360.3399111988, 6);
+    expect(r.totalDop).toBeCloseTo(r.totalUsd * 60.81, 2);
     expect(r.lines.filter((l) => l.key === "usa-management")).toHaveLength(1);
   });
   it("does not silently use formulas or keep a stale row after changing identity", () => {
@@ -131,15 +132,15 @@ describe("CSV-backed tax table", () => {
           estimateImport({ ...v, repairUsd, rebuiltManagement })!.repairFee,
         ).toBe(repairUsd > 0 && rebuiltManagement ? 400 : 0);
   });
-  it("uses 2% PURCHASE insurance even if manual reference FOB differs", () => {
+  it("builds the CIF without marine insurance even if manual reference FOB differs", () => {
     const r = estimateImport({
       ...candidate(honda),
       taxMode: "manual",
       valuation: "table",
       tableFobUsd: 20000,
     })!;
-    expect(r.insurance).toBe(230);
-    expect(r.cif).toBe(21380);
+    expect(r.cif).toBe(21150);
+    expect(r.lines.some((l) => l.key === "insurance")).toBe(false);
   });
   it("preselects NHTSA aliases without guessing a specification and includes pickup data", () => {
     expect(

@@ -52,8 +52,8 @@ export function newImportCandidate(id: string): ImportCandidate {
     taxRow: null,
     rebuiltManagement: false,
     co2Percent: c.defaults.co2Percent,
-    inlandUsd: c.defaults.inlandUsd,
-    freightUsd: c.defaults.freightUsd,
+    inlandUsd: c.calculator.inlandUsd,
+    freightUsd: c.calculator.freightUsd,
     repairUsd: c.defaults.repairUsd,
     fx: c.defaults.fx,
     series: "",
@@ -142,8 +142,8 @@ export function previewImportCosts(v: ImportCandidate) {
       ? (v.tableFobUsd ?? v.purchaseUsd)
       : v.purchaseUsd;
   if (!Number.isFinite(fob) || fob <= 0 || fob > 1e7) return null;
-  const insurance = v.purchaseUsd * c.insuranceRate;
-  const cif = fob + v.freightUsd + insurance;
+  // Sin seguro marítimo en la calculadora (orden de Gabriel, 2026-12-20).
+  const cif = fob + v.freightUsd;
   const manual = v.taxMode === "manual" && identified;
   const tariff = manual && !isUsa(v.country) ? cif * c.tariffRate : 0;
   const itbis = manual ? (cif + tariff) * c.itbisRate : 0;
@@ -159,17 +159,16 @@ export function previewImportCosts(v: ImportCandidate) {
   const taxAmount =
     identified && officialTax ? v.taxRow!.taxUsd : manual ? dga + dgii : null;
   const fees = auctionFeesForPrice(v.purchaseUsd, v.provider);
-  const unloading = v.shippingMethod === "container" ? c.unloadingUsd : 0;
+  // Sin cargo de Descarga + HIT en la calculadora (orden de Gabriel, 2026-12-20).
   const subtotal =
     v.purchaseUsd +
     fees.total +
     v.inlandUsd +
     v.freightUsd +
-    insurance +
-    unloading +
     (taxAmount ?? 0) +
     v.repairUsd;
-  const dealerFee = c.dealerTiers.find(([limit]) => subtotal <= limit)![1];
+  // Gestión de Valcron fija en la calculadora; dealerTiers sigue alimentando /dealers.
+  const dealerFee = c.calculator.managementUsd;
   const repairFee = v.repairUsd > 0 && v.rebuiltManagement ? c.repairFeeUsd : 0;
   const honorarios =
     dealerFee + repairFee + c.customFeeUsd + c.dealerServiceDop / v.fx;
@@ -180,14 +179,6 @@ export function previewImportCosts(v: ImportCandidate) {
     { key: "auction", label: "Fee de subasta", usd: fees.total },
     { key: "inland", label: "Grúa USA", usd: v.inlandUsd },
     { key: "freight", label: "Flete marítimo", usd: v.freightUsd },
-    {
-      key: "insurance",
-      label: "Seguro marítimo (2% de la compra)",
-      usd: insurance,
-    },
-    ...(v.shippingMethod === "container"
-      ? [{ key: "unloading", label: "Descarga + HIT", usd: unloading }]
-      : []),
     ...(taxAmount !== null
       ? officialTax
         ? [
@@ -236,7 +227,6 @@ export function previewImportCosts(v: ImportCandidate) {
     officialTax,
     taxAmount,
     fob,
-    insurance,
     cif,
     tariff,
     itbis,
@@ -244,7 +234,6 @@ export function previewImportCosts(v: ImportCandidate) {
     co2,
     marbeteDop,
     fees,
-    unloading,
     subtotal,
     dealerFee,
     repairFee,
@@ -274,11 +263,8 @@ export function clientQuoteLines(v: ImportCandidate) {
     { key: "inland", label: "Transporte terrestre en USA", usd: v.inlandUsd },
     {
       key: "freight",
-      label:
-        v.shippingMethod === "container"
-          ? "Flete marítimo, seguro y descarga"
-          : "Flete marítimo y seguro",
-      usd: v.freightUsd + r.insurance + r.unloading,
+      label: "Flete marítimo",
+      usd: v.freightUsd,
     },
     ...r.lines.filter((l) =>
       ["official-tax", "dga", "dgii", "repair"].includes(l.key),

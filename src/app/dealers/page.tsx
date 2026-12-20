@@ -4,14 +4,13 @@ import { PageHero } from "@/components/public/PageHero";
 import { PaymentStages } from "@/components/public/PaymentStages";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { PAGE_HERO_ALTS, PAGE_HERO_IMAGES } from "@/lib/hero-media";
-import { importCostConfig } from "@/lib/import-cost-config";
 import { publicPageMetadata } from "@/lib/seo";
 import { SITE, whatsappHref } from "@/lib/site";
 
 export const metadata = publicPageMetadata({
   title: "Importa para tu dealer",
   description:
-    "Dealers de República Dominicana: importen desde Copart e IAAI con la gestión de Valcron Motors y quédense con el margen del importador. Gestión por tramos publicada.",
+    "Dealers de República Dominicana: importen desde Copart e IAAI con la gestión de Valcron Motors y quédense con el margen del importador. Gestión única de US$1,000 por toda la gestión.",
   path: "/dealers",
 });
 
@@ -38,15 +37,6 @@ const STEPS = [
   },
 ] as const;
 
-function tierLabel(index: number): string {
-  const tiers = importCostConfig.dealerTiers;
-  const cap = tiers[index][0];
-  if (!Number.isFinite(cap)) return "Más de US$70,000";
-  if (index === 0) return `Hasta US$${cap.toLocaleString("en-US")}`;
-  const prev = tiers[index - 1][0];
-  return `De US$${(prev + 1).toLocaleString("en-US")} a US$${cap.toLocaleString("en-US")}`;
-}
-
 export default function DealersPage() {
   return (
     <main>
@@ -63,7 +53,7 @@ export default function DealersPage() {
           <SectionHeader
             kicker="El ángulo de ganancias"
             title="El margen del importador, para tu dealer"
-            subtitle="En el modelo tradicional, el importador compra barato en subasta y te revende con su margen encima. Con Valcron compras tú en la subasta: pagas el vehículo y los costos reales, más una gestión fija por tramos. La diferencia entre tu costo puesto en RD y tu precio de venta es tu ganancia completa."
+            subtitle="En el modelo tradicional, el importador compra barato en subasta y te revende con su margen encima. Con Valcron compras tú en la subasta: pagas el vehículo y los costos reales, más una gestión única de US$1,000. La diferencia entre tu costo puesto en RD y tu precio de venta es tu ganancia completa."
           />
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             <div className="rounded-2xl border border-[#e4e6ea] bg-[#f8f9fa] p-5">
@@ -73,9 +63,9 @@ export default function DealersPage() {
               </p>
             </div>
             <div className="rounded-2xl border border-[#e4e6ea] bg-[#f8f9fa] p-5">
-              <h3 className="font-display text-lg font-bold text-[#08090b]">Gestión fija por tramos</h3>
+              <h3 className="font-display text-lg font-bold text-[#08090b]">Gestión única de US$1,000</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#3a3d42]">
-                Sabes cuánto cuesta la gestión antes de pujar, según el valor del vehículo puesto en RD. Sin sorpresas posteriores.
+                Sabes cuánto cuesta la gestión antes de pujar: US$1,000 por toda la gestión, para cualquier vehículo. Sin sorpresas posteriores.
               </p>
             </div>
             <div className="rounded-2xl border border-[#e4e6ea] bg-[#f8f9fa] p-5">
@@ -116,29 +106,16 @@ export default function DealersPage() {
       <Section className="section-light bg-white">
         <PageContainer>
           <SectionHeader
-            kicker="Gestión por tramos"
+            kicker="Gestión única"
             title="Cuánto cuesta la gestión de Valcron"
-            subtitle="Tarifa de gestión por unidad, según el valor del vehículo puesto en República Dominicana. No incluye el costo del vehículo, los fees de subasta, el transporte ni los impuestos: esos se pagan por lo que realmente cuestan, con sus documentos."
+            subtitle="Una sola tarifa por unidad, sin importar el valor del vehículo. No incluye el costo del vehículo, los fees de subasta, el transporte ni los impuestos: esos se pagan por lo que realmente cuestan, con sus documentos."
           />
-          <div className="mt-8 overflow-hidden rounded-2xl border border-[#e4e6ea]">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="bg-[#08090b] text-white">
-                  <th scope="col" className="px-5 py-3.5 font-semibold">Valor del vehículo puesto en RD</th>
-                  <th scope="col" className="px-5 py-3.5 font-semibold">Gestión Valcron</th>
-                </tr>
-              </thead>
-              <tbody>
-                {importCostConfig.dealerTiers.map((tier, index) => (
-                  <tr key={tierLabel(index)} className={index % 2 ? "bg-[#f8f9fa]" : "bg-white"}>
-                    <td className="px-5 py-3.5 text-[#3a3d42]">{tierLabel(index)}</td>
-                    <td className="px-5 py-3.5 font-display text-base font-bold text-[#08090b]">
-                      US${tier[1].toLocaleString("en-US")}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-8 rounded-2xl border border-[#e4e6ea] bg-[#f8f9fa] p-6 text-center sm:p-8">
+            <p className="font-display text-4xl font-bold text-[#08090b]">US$1,000</p>
+            <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[#3a3d42]">
+              Por toda la gestión de importación de cada unidad, para cualquier
+              vehículo y cualquier valor. Sin tramos y sin sorpresas.
+            </p>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-[#676a70]">
             Usa la{" "}
