@@ -9,7 +9,6 @@ import { HomeCredentials } from "@/components/home/HomeCredentials";
 import { HomeBrandCarousel } from "@/components/home/HomeBrandCarousel";
 import { HomeBenefits } from "@/components/home/HomeBenefits";
 import { PaymentStagesSection } from "@/components/public/PaymentStages";
-import { HomeVideos } from "@/components/home/HomeVideos";
 import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
 import { auctionPriceLabel } from "@/lib/auction-price";
 import { HomeModelSpotlight } from "@/components/home/HomeModelSpotlight";
@@ -99,7 +98,6 @@ export default async function Home() {
         <HomeBenefits />
         <HomeImport />
         <PaymentStagesSection />
-        <HomeVideos />
         <HomeModelSpotlight />
         <HomeFinalCta />
         <HomeTrust />
