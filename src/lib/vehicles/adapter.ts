@@ -33,6 +33,7 @@ import { buildVehicleSlug, isVehicleUuid, matchesVehicleSlug } from "@/lib/vehic
 import type { PublicVehicle, VehicleListResult, VehicleQuery } from "@/types/vehicle";
 import type { VehiclePhotoRow, VehicleRow } from "@/lib/website-schema";
 import { createAnonClient, tryCreateAnonClient } from "@/utils/supabase/anon";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 const CATALOG_STATUSES = ["available", "reserved"] as const;
 const DETAIL_STATUSES = ["available", "reserved", "sold"] as const;
@@ -74,6 +75,55 @@ async function attachCoverPhotos(rows: VehicleRow[]): Promise<VehicleRow[]> {
   }));
 }
 
+/**
+ * Fecha pública de subasta: vive en auction_opportunities.auction_metadata
+ * (RLS solo para admins) y se expone al sitio vía auction_public_facts, el
+ * mismo canal público que run_and_drive. Sin este paso, `auction.saleDate`
+ * nunca llega al render y el SaleCountdown no aparece en tarjetas ni fichas.
+ */
+async function attachAuctionSaleDates(
+  supabase: SupabaseClient,
+  vehicles: PublicVehicle[],
+): Promise<PublicVehicle[]> {
+  const ids = vehicles
+    .filter((vehicle) => vehicle.listingKind === "auction")
+    .map((vehicle) => vehicle.id);
+  if (!ids.length) {
+    return vehicles;
+  }
+
+  const { data, error } = await supabase
+    .from("auction_public_facts")
+    .select("vehicle_id, auction_date")
+    .in("vehicle_id", ids);
+
+  if (error) {
+    console.error("public auction sale date load failed", error.message);
+    return vehicles;
+  }
+
+  const dates = new Map<string, string>();
+  for (const row of (data ?? []) as { vehicle_id: string; auction_date: string | null }[]) {
+    if (row.auction_date) {
+      dates.set(row.vehicle_id, row.auction_date);
+    }
+  }
+  if (!dates.size) {
+    return vehicles;
+  }
+
+  return vehicles.map((vehicle) => {
+    const saleDate = dates.get(vehicle.id);
+    if (!saleDate) {
+      return vehicle;
+    }
+    return {
+      ...vehicle,
+      auction: { ...(vehicle.auction ?? {}), saleDate },
+    };
+  });
+}
+
 async function loadCatalogRows(): Promise<{ data: PublicVehicle[]; error: string | null }> {
   const supabase = tryCreateAnonClient();
   if (!supabase) {
@@ -100,8 +150,9 @@ async function loadCatalogRows(): Promise<{ data: PublicVehicle[]; error: string
   }
 
   const withCovers = await attachCoverPhotos(asVehicleRows(data));
+  const vehicles = withCovers.filter(isPublicCatalogListing).map(normalizeVehicle);
   return {
-    data: withCovers.filter(isPublicCatalogListing).map(normalizeVehicle),
+    data: await attachAuctionSaleDates(supabase, vehicles),
     error: null,
   };
 }
@@ -193,7 +244,8 @@ async function loadVehicleRowById(id: string) {
     return { data: null, error: null };
   }
 
-  return { data: normalizeVehicle(row), error: null };
+  const [vehicle] = await attachAuctionSaleDates(supabase, [normalizeVehicle(row)]);
+  return { data: vehicle ?? null, error: null };
 }
 
 async function loadDetailIndex(): Promise<{ data: PublicVehicle[]; error: string | null }> {
@@ -274,8 +326,9 @@ export async function getSimilarVehicles(vehicle: PublicVehicle, limit = 4) {
   const withCovers = await attachCoverPhotos(
     asVehicleRows(data).filter((row) => isPublicCatalogListing(row)),
   );
+  const similar = similarVehicles(vehicle, withCovers.map(normalizeVehicle), limit);
   return {
-    data: similarVehicles(vehicle, withCovers.map(normalizeVehicle), limit),
+    data: await attachAuctionSaleDates(supabase, similar),
     error: null,
   };
 }

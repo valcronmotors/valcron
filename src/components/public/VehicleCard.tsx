@@ -74,21 +74,38 @@ export function VehicleCard({
           sizes="(min-width: 1600px) 20vw, (min-width: 1280px) 24vw, (min-width: 1024px) 31vw, (min-width: 768px) 45vw, 96vw"
           className="object-cover object-center"
         />
-        {showBadge ? (
-          <span
-            className={`absolute left-3 top-3 rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] ${
-              light
-                ? "bg-white/95 text-[#111111] shadow-sm ring-1 ring-black/5"
-                : "bg-black/55 text-white"
-            }`}
-          >
-            {badge.label}
-          </span>
-        ) : null}
-        {isAuction && (vehicle.pricing.auctionPriceUsd ?? 0) > 0 ? (
-          <span className="absolute right-3 top-3 rounded-md bg-[#ec752f] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-white shadow-sm">
-            Precio en subasta
-          </span>
+        {showBadge ||
+        (isAuction && (vehicle.pricing.auctionPriceUsd ?? 0) > 0) ||
+        sale ? (
+          <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+            <div className="flex min-w-0 flex-col items-start gap-1.5">
+              {showBadge ? (
+                <span
+                  className={`rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] ${
+                    light
+                      ? "bg-white/95 text-[#111111] shadow-sm ring-1 ring-black/5"
+                      : "bg-black/55 text-white"
+                  }`}
+                >
+                  {badge.label}
+                </span>
+              ) : null}
+            </div>
+            <div className="flex min-w-0 flex-col items-end gap-1.5">
+              {isAuction && (vehicle.pricing.auctionPriceUsd ?? 0) > 0 ? (
+                <span className="rounded-md bg-[#ec752f] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-white shadow-sm">
+                  Precio en subasta
+                </span>
+              ) : null}
+              {sale ? (
+                <SaleCountdown
+                  saleDate={vehicle.auction?.saleDate}
+                  className="rounded-md bg-black/60 px-2.5 py-1 text-right text-[11px] font-semibold leading-snug text-white shadow-sm backdrop-blur-sm"
+                  urgentClassName=""
+                />
+              ) : null}
+            </div>
+          </div>
         ) : null}
       </div>
 
@@ -148,14 +165,6 @@ export function VehicleCard({
           <p className={`mt-2 text-xs font-semibold ${light ? "text-[#676a70]" : "text-white/70"}`}>
             Lote {vehicle.auction.lotNumber}
           </p>
-        ) : null}
-        {sale ? (
-          <SaleCountdown
-            saleDate={vehicle.auction?.saleDate}
-            className={`mt-1.5 text-xs font-semibold ${
-              light ? "text-[#676a70]" : "text-white/70"
-            }`}
-          />
         ) : null}
         {isAuction ? (
           <div className="mt-2.5 flex justify-center">
