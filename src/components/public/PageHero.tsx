@@ -16,7 +16,7 @@ export function PageHero({
 }: {
   kicker: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   image?: string;
   imageAlt?: string;
   tone?: "light" | "dark";
@@ -31,9 +31,11 @@ export function PageHero({
               {kicker}
             </p>
             <h1 className="display-xl mt-4 text-balance text-[#08090b]">{title}</h1>
-            <p className="mt-4 max-w-[32rem] text-[length:var(--text-body-lg)] leading-[1.5] text-[#676a70]">
-              {subtitle}
-            </p>
+            {subtitle ? (
+              <p className="mt-4 max-w-[32rem] text-[length:var(--text-body-lg)] leading-[1.5] text-[#676a70]">
+                {subtitle}
+              </p>
+            ) : null}
           </div>
         </PageContainer>
       </section>
@@ -60,9 +62,11 @@ export function PageHero({
         <div className="max-w-[40rem]">
           <p className="kicker">{kicker}</p>
           <h1 className="display-xl mt-4 text-balance text-white">{title}</h1>
-          <p className="mt-4 max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.55] text-white/75">
-            {subtitle}
-          </p>
+          {subtitle ? (
+            <p className="mt-4 max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.55] text-white/75">
+              {subtitle}
+            </p>
+          ) : null}
         </div>
       </PageContainer>
     </section>

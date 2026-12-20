@@ -3,35 +3,22 @@
 import { useEffect, useState } from "react";
 import { parseSaleDate, saleDateInfo } from "@/lib/auctions/sale-date";
 
-const DAY_KEY = new Intl.DateTimeFormat("en-CA", {
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-  timeZone: "America/New_York",
-});
-const TIME = new Intl.DateTimeFormat("es-DO", {
-  hour: "numeric",
-  minute: "2-digit",
-  hour12: true,
-  timeZone: "America/New_York",
-});
-
 function countdownText(target: Date, now: Date): string | null {
   const diffMs = target.getTime() - now.getTime();
   if (diffMs <= 0) return null;
   const totalMinutes = Math.floor(diffMs / 60000);
-  const days = Math.floor(totalMinutes / 1440);
-  const hours = Math.floor((totalMinutes % 1440) / 60);
+  const totalHours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
-  if (days > 0) return `Faltan ${days} d · ${hours} h · ${minutes} min`;
-  if (hours > 0) return `Faltan ${hours} h · ${minutes} min`;
+  if (totalHours > 0) return `Faltan ${totalHours} h · ${minutes} min`;
   return `Faltan ${minutes} min`;
 }
 
 /**
- * Fecha de subasta + cuenta regresiva en vivo (tarjetas y fichas).
- * Nunca muestra una cuenta en negativo: si la subasta es hoy y la hora ya
- * pasó, muestra «Subasta en curso hoy»; si el día ya pasó, la fecha sin cuenta.
+ * Cuenta regresiva a la subasta (tarjetas y fichas). Muestra SOLO el tiempo
+ * restante: «Faltan {horas totales} h · {minutos} min» — las horas son el total
+ * restante y pueden pasar de 24 — o «Faltan {min} min» si falta menos de una
+ * hora. Sin línea de fecha/hora de subasta y sin cuenta en negativo: si la
+ * subasta ya pasó, no muestra nada.
  */
 export function SaleCountdown({
   saleDate,
@@ -53,46 +40,19 @@ export function SaleCountdown({
   const date = parseSaleDate(saleDate);
   if (!date) return null;
 
-  // Antes de hidratar se muestra la etiqueta del servidor (sin cuenta) para
-  // no desalinear el HTML inicial.
-  const info = saleDateInfo(saleDate, now ?? new Date(0));
-  if (!info) return null;
+  // Antes de hidratar se calcula con la hora del render (el HTML inicial ya
+  // trae la cuenta); al montar, el reloj la mantiene al día cada 30 s.
+  const current = now ?? new Date();
+  const countdown = countdownText(date, current);
+  if (!countdown) return null;
 
-  if (!now) {
-    const serverInfo = saleDateInfo(saleDate);
-    if (!serverInfo) return null;
-    return (
-      <p className={`${className} ${serverInfo.urgent ? urgentClassName : ""}`}>
-        {serverInfo.label}
-        {serverInfo.urgent ? " · ¡No lo dejes pasar!" : ""}
-      </p>
-    );
-  }
-
-  const isToday = DAY_KEY.format(date) === DAY_KEY.format(now);
-  const diffMs = date.getTime() - now.getTime();
-
-  if (diffMs <= 0) {
-    return (
-      <p className={`${className} ${isToday ? urgentClassName : ""}`}>
-        {isToday
-          ? `Subasta en curso hoy · ${TIME.format(date).replace(/\s+/g, " ")}`
-          : info.label}
-      </p>
-    );
-  }
-
-  const countdown = countdownText(date, now);
+  const info = saleDateInfo(saleDate, current);
   return (
-    <p className={`${className} ${info.urgent ? urgentClassName : ""}`}>
-      {info.label}
-      {countdown ? (
-        <>
-          {" · "}
-          <span className="tabular-nums">{countdown}</span>
-        </>
-      ) : null}
-      {info.urgent ? " · ¡No lo dejes pasar!" : ""}
+    <p
+      className={`${className} ${info?.urgent ? urgentClassName : ""}`}
+      suppressHydrationWarning
+    >
+      <span className="tabular-nums">{countdown}</span>
     </p>
   );
 }
