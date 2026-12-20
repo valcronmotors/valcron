@@ -157,7 +157,7 @@ export function PublicVehicleDetail({
             <h2 className="font-display text-2xl font-bold tracking-tight text-[#08090b]">
               Descripción
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#3a3d42]">{description}</p>
+            <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-[#3a3d42]">{description}</p>
           </section>
         ) : null}
       </div>
@@ -348,7 +348,7 @@ export function PublicVehicleDetail({
             <h2 className="font-display text-2xl font-bold tracking-tight text-[#08090b]">
               Descripción
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#3a3d42]">{description}</p>
+            <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-[#3a3d42]">{description}</p>
           </section>
         ) : null}
 
