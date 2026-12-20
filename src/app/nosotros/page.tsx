@@ -10,7 +10,7 @@ import { publicPageMetadata } from "@/lib/seo";
 export const metadata = publicPageMetadata({
   title: "Nosotros | Dealer importador en Santo Domingo Este",
   description:
-    "Valcron Motors Group SRL: dealer importador en Santo Domingo Este con Licencia de Distribuidor Importador DGII vigente hasta 2031. Importación por encargo como servicio e inventario local.",
+    "Valcron Motors Group SRL: dealer importador en Santo Domingo Este con Licencia de Distribuidor Importador DGII vigente. Importación por encargo como servicio e inventario local.",
   path: "/nosotros",
 });
 
@@ -78,10 +78,9 @@ export default function NosotrosPage() {
               <p>
                 <strong className="text-[#08090b]">Valcron Motors Group SRL</strong> es un
                 dealer de vehículos establecido en Santo Domingo Este, República
-                Dominicana, registrado con el RNC 133628988. Operamos con{" "}
+                Dominicana. Operamos con{" "}
                 <strong className="text-[#08090b]">
-                  Licencia de Distribuidor Importador otorgada por la DGII, vigente hasta
-                  2031
+                  Licencia de Distribuidor Importador otorgada por la DGII, vigente
                 </strong>
                 , lo que nos habilita para importar vehículos y gestionarlos dentro del
                 marco formal: registro de vehículos, despacho y primera placa a nombre del

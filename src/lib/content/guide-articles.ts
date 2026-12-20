@@ -592,7 +592,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       {
         type: "callout",
         title: "Respaldo formal",
-        text: "Valcron Motors Group SRL es un dealer importador registrado (RNC 133628988) con Licencia de Distribuidor Importador de la DGII vigente hasta 2031. La importación por encargo se formaliza con contrato de gestión: primero se entrega el Dealer Fee para reservar la gestión y, adjudicada la subasta, el cliente cubre la compra, los fees y la grúa en los plazos acordados. Escríbenos por WhatsApp al (829) 321-1271 para cotizar tu caso.",
+        text: "Valcron Motors Group SRL es un dealer importador registrado con Licencia de Distribuidor Importador de la DGII vigente. La importación por encargo se formaliza con contrato de gestión: primero se entrega el Dealer Fee para reservar la gestión y, adjudicada la subasta, el cliente cubre la compra, los fees y la grúa en los plazos acordados. Escríbenos por WhatsApp al (829) 321-1271 para cotizar tu caso.",
       },
       {
         type: "p",

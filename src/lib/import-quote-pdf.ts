@@ -80,7 +80,7 @@ export async function createImportQuotePdf(
     );
     pdf.text(address, 15, 53);
     pdf.text(
-      "RNC: 1-33-62898-8 · Tel: (829) 321-1271",
+      "Tel: (829) 321-1271",
       15,
       53 + address.length * 4 + 3,
     );

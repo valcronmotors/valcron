@@ -87,14 +87,14 @@ export default function HomeTeam() {
             <figure
               key={photo.src}
               data-slide
-              className="w-full shrink-0 snap-start overflow-hidden rounded-3xl sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)]"
+              className="w-[58%] shrink-0 snap-start overflow-hidden rounded-3xl sm:w-[calc(33.333%-0.67rem)] lg:w-[calc(20%-0.8rem)]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={photo.src}
                 alt={photo.alt}
                 loading="lazy"
-                className="aspect-[3/4] w-full object-cover"
+                className="aspect-[4/5] max-h-[300px] w-full object-cover"
               />
             </figure>
           ))}

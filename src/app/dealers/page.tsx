@@ -173,7 +173,7 @@ export default function DealersPage() {
               <li>
                 <strong className="font-semibold text-[#08090b]">Licencia DGII vigente</strong>
                 <br />
-                Licencia de Distribuidor Importador de la DGII vigente hasta 2031.
+                Licencia de Distribuidor Importador de la DGII vigente.
               </li>
               <li>
                 <strong className="font-semibold text-[#08090b]">Miembro de ADECI</strong>
@@ -183,7 +183,7 @@ export default function DealersPage() {
               <li>
                 <strong className="font-semibold text-[#08090b]">Empresa registrada</strong>
                 <br />
-                {SITE.legalName} · RNC 133628988 · Santo Domingo Este.
+                {SITE.legalName} · Santo Domingo Este.
               </li>
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
