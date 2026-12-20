@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { HomeFeaturedList } from "@/components/home/HomeFeaturedList";
 import { HomeFinalCta } from "@/components/home/HomeFinalCta";
 import { HomeTrust } from "@/components/home/HomeTrust";
+import HomeTeam from "@/components/public/HomeTeam";
 import { HomeImport } from "@/components/home/HomeImport";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeCredentials } from "@/components/home/HomeCredentials";
@@ -100,6 +101,7 @@ export default async function Home() {
         <HomeModelSpotlight />
         <HomeFinalCta />
         <HomeTrust />
+        <HomeTeam />
       </main>
     </>
   );
