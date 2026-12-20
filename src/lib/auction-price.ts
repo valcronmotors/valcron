@@ -5,11 +5,11 @@ import { formatDecimal } from "@/lib/money";
  * Precio público de subasta (orden de Gabriel, 2026-12-13):
  * SOLO el precio de subasta (la compra estimada), sin fees de subasta y
  * sin ganancia. Sustituye la fórmula del 2026-11-27 (compra estimada +
- * fees de subasta + US$1,500 de ganancia).
+ * fees de subasta + US$1,000 de ganancia).
  * El flete, los impuestos, la primera placa y la gestión de importación
  * se cotizan aparte por WhatsApp.
  */
-export const AUCTION_PROFIT_USD = 1500;
+export const AUCTION_PROFIT_USD = 1000;
 
 export const AUCTION_PRICE_NOTE =
   "Flete, impuestos, primera placa y gestión de importación. Se cotizan por WhatsApp.";

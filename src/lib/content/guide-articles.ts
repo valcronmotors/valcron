@@ -567,7 +567,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       { type: "h2", id: "paso-2", text: "Paso 2: compra estimada, fees y aprobación" },
       {
         type: "p",
-        text: "Con la unidad elegida se arma el estimado: precio de compra esperado en la subasta más los fees propios de la plataforma (comisión del comprador, cargos de gestión y de internet de la subasta). Los precios que ves publicados en el catálogo de subastas de este sitio se construyen exactamente así: compra estimada + fees de subasta + US$1,500. Ese número es el punto de partida del encargo, y es importante entender lo que no incluye: no incluye el flete, los impuestos de importación, la primera placa ni la gestión completa del caso, que se cotizan aparte —normalmente por WhatsApp— según la unidad y la ruta. Antes de la subasta tú apruebas el techo de oferta; si el lote se pasa de ese techo, no se compra. Sin sorpresas posteriores: cada cargo de esta etapa queda documentado con la liquidación de la plataforma.",
+        text: "Con la unidad elegida se arma el estimado: precio de compra esperado en la subasta más los fees propios de la plataforma (comisión del comprador, cargos de gestión y de internet de la subasta). Los precios que ves publicados en el catálogo de subastas de este sitio se construyen exactamente así: compra estimada + fees de subasta + US$1,000. Ese número es el punto de partida del encargo, y es importante entender lo que no incluye: no incluye el flete, los impuestos de importación, la primera placa ni la gestión completa del caso, que se cotizan aparte —normalmente por WhatsApp— según la unidad y la ruta. Antes de la subasta tú apruebas el techo de oferta; si el lote se pasa de ese techo, no se compra. Sin sorpresas posteriores: cada cargo de esta etapa queda documentado con la liquidación de la plataforma.",
       },
       { type: "h2", id: "paso-3", text: "Paso 3: grúa y movimiento dentro de Estados Unidos" },
       {
@@ -603,7 +603,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       {
         question: "¿El precio publicado de un vehículo de subasta es el precio final puesto en RD?",
         answer:
-          "No. El precio publicado es compra estimada + fees de subasta + US$1,500. El flete, los impuestos, la primera placa y la gestión se cotizan aparte según el caso.",
+          "No. El precio publicado es compra estimada + fees de subasta + US$1,000. El flete, los impuestos, la primera placa y la gestión se cotizan aparte según el caso.",
       },
       {
         question: "¿Quién es el dueño del vehículo durante el proceso?",

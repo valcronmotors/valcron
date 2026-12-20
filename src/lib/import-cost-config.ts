@@ -49,11 +49,13 @@ export const importCostConfig = {
   plateRate: 0.17,
   marbete: { cutoffYear: 2022, newerDop: 4000, olderDop: 2000 },
   unloadingUsd: 140,
+  // Gestión única de US$1,000 para cualquier vehículo (orden de Gabriel,
+  // 2026-12-20: «solo es 1 mil por la gestión que aplicamos», en todos lados).
   dealerTiers: [
     [25000, 1000],
-    [40000, 1500],
-    [70000, 2000],
-    [Infinity, 3000],
+    [40000, 1000],
+    [70000, 1000],
+    [Infinity, 1000],
   ] as readonly (readonly [number, number])[],
   repairFeeUsd: 400,
   customFeeUsd: 100,

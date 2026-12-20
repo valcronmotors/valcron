@@ -41,7 +41,7 @@ export const PAGE_FAQS = [
   },
   {
     q: "¿Qué incluye el precio publicado de un vehículo de subasta?",
-    a: "El precio publicado es la compra estimada en subasta más los fees de la subasta más US$1,500. No incluye flete, impuestos de importación, primera placa ni gestión: esos se cotizan aparte, por WhatsApp, según la unidad y la ruta.",
+    a: "El precio publicado es la compra estimada en subasta más los fees de la subasta más US$1,000. No incluye flete, impuestos de importación, primera placa ni gestión: esos se cotizan aparte, por WhatsApp, según la unidad y la ruta.",
   },
   {
     q: "¿Cuánto cuesta la gestión de Valcron en un encargo?",
