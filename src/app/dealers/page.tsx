@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { PageContainer, Section, SectionHeader } from "@/components/public/layout";
 import { PageHero } from "@/components/public/PageHero";
 import { PaymentStages } from "@/components/public/PaymentStages";
+import { VisualMedia } from "@/components/public/VisualStory";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { PAGE_HERO_ALTS, PAGE_HERO_IMAGES } from "@/lib/hero-media";
 import { publicPageMetadata } from "@/lib/seo";
@@ -34,6 +36,65 @@ const STEPS = [
   {
     title: "Entrega lista para vender",
     text: "Recibes la unidad en Santo Domingo Este con su expediente completo, lista para tu piso de ventas.",
+  },
+] as const;
+
+const DEALER_PROGRAM = [
+  {
+    title: "Compra a su nombre desde la subasta",
+    text: "La factura de Copart/IAAI y el Bill of Lading salen a nombre de su dealer, no de Valcron.",
+    image: {
+      src: "/marketing/planificacion-documentos.jpg",
+      alt: "Documentos de compra de un vehículo en subasta a nombre del dealer",
+    },
+  },
+  {
+    title: "Seguimiento en vivo de su unidad",
+    text: "Estado por etapa: ganada → muelle en Miami → en tránsito → aduana RD → entregada.",
+    image: {
+      src: "/marketing/logistica-maritima-puerto.jpg",
+      alt: "Puerto con logística marítima de vehículos en tránsito hacia República Dominicana",
+    },
+  },
+  {
+    title: "Puja asistida con tope acordado",
+    text: "El día de la subasta se puja hasta el monto que él fije, con confirmación por WhatsApp antes de pasar el tope.",
+    image: {
+      src: "/marketing/consulta-compra-vehiculo.jpg",
+      alt: "Consulta de compra de un vehículo en subasta con tope de puja acordado",
+    },
+  },
+  {
+    title: "Venta final con financiamiento",
+    text: "Al vender su unidad, Valcron le gestiona el financiamiento del cliente final con las financieras afiliadas.",
+    image: {
+      src: "/marketing/sedan-familiar-compra.jpg",
+      alt: "Cliente final comprando su vehículo con financiamiento",
+    },
+  },
+  {
+    title: "Seguro para su cliente",
+    text: "Ley, Full y Propiedad con Atlántica Seguros al momento de la entrega. Valcron es agente autorizado.",
+    image: {
+      src: "/marketing/suv-contemporaneo-servicios.jpg",
+      alt: "SUV listo para entregar a su cliente con seguro contratado",
+    },
+  },
+  {
+    title: "Material listo para sus redes",
+    text: "Las fotos y la ficha del vehículo para anunciarlo desde que gana la subasta.",
+    image: {
+      src: "/marketing/detalle-faro-vehiculo.jpg",
+      alt: "Detalle fotográfico de un vehículo listo para anunciar en redes",
+    },
+  },
+  {
+    title: "Condiciones por volumen",
+    text: "El dealer que mueva varias unidades al mes negocia su condición directo por WhatsApp.",
+    image: {
+      src: "/marketing/patio-vehiculos-inspeccion.jpg",
+      alt: "Patio con varias unidades de vehículos de un dealer",
+    },
   },
 ] as const;
 
@@ -100,6 +161,104 @@ export default function DealersPage() {
               </li>
             ))}
           </ol>
+        </PageContainer>
+      </Section>
+
+      <Section className="bg-[#0b0d10]">
+        <PageContainer>
+          <SectionHeader
+            tone="dark"
+            kicker="Programa para dealers"
+            title="Los vehículos llegan a RD a nombre de tu dealer"
+            subtitle="Aduana, título y placa salen a nombre de tu dealer: la unidad es tu inventario desde que entra al país. Valcron solo gestiona la importación; la propiedad y el margen son tuyos."
+          />
+          <div className="mt-8">
+            <VisualMedia
+              asset={{
+                src: "/marketing/contenedores-transporte-maritimo.jpg",
+                alt: "Contenedores de transporte marítimo con vehículos importados hacia República Dominicana",
+              }}
+              aspect="16/7"
+              sizes="(max-width: 768px) 92vw, 90vw"
+            />
+          </div>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {DEALER_PROGRAM.map((benefit) => (
+              <article
+                key={benefit.title}
+                className="overflow-hidden border border-white/10 bg-white/[0.04]"
+                style={{ borderRadius: "var(--radius-card)" }}
+              >
+                <VisualMedia
+                  asset={benefit.image}
+                  aspect="16/10"
+                  sizes="(max-width: 768px) 92vw, (max-width: 1280px) 44vw, 420px"
+                />
+                <div className="p-4 sm:p-5">
+                  <h3 className="font-display text-lg font-bold tracking-tight text-white">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/70">{benefit.text}</p>
+                </div>
+              </article>
+            ))}
+            <article
+              className="flex flex-col justify-center border border-[#ec752f]/40 bg-[#ec752f]/10 p-5 sm:p-6"
+              style={{ borderRadius: "var(--radius-card)" }}
+            >
+              <h3 className="font-display text-lg font-bold tracking-tight text-white">
+                Todo el proceso, una sola gestión
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-white/70">
+                De la puja en EE. UU. a la entrega en tu piso de ventas, con el expediente a nombre de
+                tu dealer en cada paso.
+              </p>
+            </article>
+          </div>
+
+          <div className="relative mt-10 overflow-hidden rounded-[2rem] border border-black/5 bg-[#f4f4f6] px-6 py-10 sm:px-10 md:grid md:grid-cols-[1.2fr_auto_1fr] md:items-center md:gap-10 lg:px-14 lg:py-12">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.17em] text-[#482008]">
+                Programa para dealers
+              </p>
+              <h3 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-[#23150e] sm:text-4xl">
+                Importa a nombre
+                <br />
+                de tu dealer
+              </h3>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#482008]">
+                Escríbenos por WhatsApp y armamos la primera unidad de tu dealer: lote, tope de puja
+                y costo total estimado antes de ofertar.
+              </p>
+            </div>
+            <div className="relative mt-7 flex flex-col items-center justify-center md:mt-0">
+              <Image
+                src="/branding/mascota-valcron.png"
+                alt="V-Max, el personaje de Valcron Motors Group"
+                width={1000}
+                height={1333}
+                className="relative h-auto w-44 sm:w-52"
+              />
+              <p className="mt-3 font-display text-2xl font-bold tracking-tight text-[#23150e]">
+                V-Max
+              </p>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#482008]">
+                Tu guía de importación en Valcron
+              </p>
+            </div>
+            <div className="mt-7 flex flex-col items-start gap-3 md:mt-0 md:items-end">
+              <a
+                href={whatsappHref("Quiero información del programa para dealers")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-whatsapp"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                Hablar del programa para dealers
+              </a>
+              <p className="text-xs text-[#482008]">WhatsApp {SITE.whatsappDisplay}</p>
+            </div>
+          </div>
         </PageContainer>
       </Section>
 
