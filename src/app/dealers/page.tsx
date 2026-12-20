@@ -44,7 +44,7 @@ const DEALER_PROGRAM = [
     title: "Compra a su nombre desde la subasta",
     text: "La factura de Copart/IAAI y el Bill of Lading salen a nombre de su dealer, no de Valcron.",
     image: {
-      src: "/marketing/planificacion-documentos.jpg",
+      src: "/marketing/firma-compra-nombre.jpg",
       alt: "Documentos de compra de un vehículo en subasta a nombre del dealer",
     },
   },
@@ -52,7 +52,7 @@ const DEALER_PROGRAM = [
     title: "Seguimiento en vivo de su unidad",
     text: "Estado por etapa: ganada → muelle en Miami → en tránsito → aduana RD → entregada.",
     image: {
-      src: "/marketing/logistica-maritima-puerto.jpg",
+      src: "/marketing/puerto-atardecer-seguimiento.jpg",
       alt: "Puerto con logística marítima de vehículos en tránsito hacia República Dominicana",
     },
   },
@@ -60,23 +60,23 @@ const DEALER_PROGRAM = [
     title: "Puja asistida con tope acordado",
     text: "El día de la subasta se puja hasta el monto que él fije, con confirmación por WhatsApp antes de pasar el tope.",
     image: {
-      src: "/marketing/consulta-compra-vehiculo.jpg",
-      alt: "Consulta de compra de un vehículo en subasta con tope de puja acordado",
+      src: "/marketing/puja-en-linea-laptop.jpg",
+      alt: "Compra en línea de un vehículo en subasta con tarjeta, fotografía ilustrativa de la puja asistida",
     },
   },
   {
     title: "Venta final con financiamiento",
     text: "Al vender su unidad, Valcron le gestiona el financiamiento del cliente final con las financieras afiliadas.",
     image: {
-      src: "/marketing/sedan-familiar-compra.jpg",
-      alt: "Cliente final comprando su vehículo con financiamiento",
+      src: "/marketing/entrega-pareja-showroom.jpg",
+      alt: "Pareja recibiendo las llaves de su vehículo en un showroom, fotografía ilustrativa de la venta final",
     },
   },
   {
     title: "Seguro para su cliente",
     text: "Ley, Full y Propiedad con Atlántica Seguros al momento de la entrega. Valcron es agente autorizado.",
     image: {
-      src: "/marketing/suv-contemporaneo-servicios.jpg",
+      src: "/marketing/showroom-tucson-moderno.jpg",
       alt: "SUV listo para entregar a su cliente con seguro contratado",
     },
   },
@@ -84,15 +84,15 @@ const DEALER_PROGRAM = [
     title: "Material listo para sus redes",
     text: "Las fotos y la ficha del vehículo para anunciarlo desde que gana la subasta.",
     image: {
-      src: "/marketing/detalle-faro-vehiculo.jpg",
-      alt: "Detalle fotográfico de un vehículo listo para anunciar en redes",
+      src: "/marketing/grabando-contenido-auto.jpg",
+      alt: "Grabación con celular del contenido de un vehículo listo para anunciar en redes",
     },
   },
   {
     title: "Condiciones por volumen",
     text: "El dealer que mueva varias unidades al mes negocia su condición directo por WhatsApp.",
     image: {
-      src: "/marketing/patio-vehiculos-inspeccion.jpg",
+      src: "/marketing/patio-dealer-volumen.jpg",
       alt: "Patio con varias unidades de vehículos de un dealer",
     },
   },
@@ -175,7 +175,7 @@ export default function DealersPage() {
           <div className="mt-8">
             <VisualMedia
               asset={{
-                src: "/marketing/contenedores-transporte-maritimo.jpg",
+                src: "/marketing/puerto-contenedores-banner.jpg",
                 alt: "Contenedores de transporte marítimo con vehículos importados hacia República Dominicana",
               }}
               aspect="16/7"

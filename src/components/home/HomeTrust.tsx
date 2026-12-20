@@ -8,8 +8,8 @@ export function HomeTrust() {
     <PageContainer>
       <div className="flex flex-col gap-5 rounded-2xl border border-[#e4e6ea] bg-[#f8f7f5] p-6 sm:flex-row sm:items-center sm:justify-between">
         <Image
-          src="/marketing/suv-entorno-abierto.jpg"
-          alt="SUV en un entorno abierto, fotografía ilustrativa de una entrega"
+          src="/marketing/showroom-suv-rojo.jpg"
+          alt="SUV rojo en un showroom moderno, fotografía ilustrativa de una entrega"
           width={800}
           height={533}
           sizes="(max-width: 640px) 90vw, 260px"

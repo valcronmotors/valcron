@@ -42,3 +42,30 @@ Vehicle galleries, auction listing photos, and Supabase Storage uploads are not 
 | `banner-suv-tropical.jpg` | [Pexels 33145484](https://www.pexels.com/photo/white-suv-parked-on-a-sunny-day-33145484/) by Ayyeee Ayyeee | [Pexels License](https://www.pexels.com/license/) | White Mazda SUV in a tropical setting. Used for OG/social and editorial — not Valcron premises. |
 | `consulta-compra-vehiculo.jpg` | [Pexels 7144259](https://www.pexels.com/photo/dealer-consulting-client-about-car-in-salon-7144259/) by Antoni Shkraba | [Pexels License](https://www.pexels.com/license/) | Stock consultation beside a vehicle. Not Valcron employees, customers, or a financing approval. |
 | `portavehiculos-logistica.jpg` | [Pexels 34539243](https://www.pexels.com/photo/car-transport-truck-on-road-in-heathwood-34539243/) by Elite Transport Solutions | [Pexels License](https://www.pexels.com/license/) | Vehicle carrier loaded with cars. Not a Valcron shipment. |
+
+## Home / Dealers refresh (2026-12-20)
+
+New modern photography for the Home sections (Beneficios, Proceso, Pagos por etapas, reseñas) and the /dealers program banner and cards. All files are from Pexels under the [Pexels License](https://www.pexels.com/license/) — free for commercial use, no attribution required. Downloaded from images.pexels.com and cropped/optimized locally. They are illustrative only: not Valcron inventory, staff, premises, customers, or shipments.
+
+| File | Source | Subject |
+| --- | --- | --- |
+| `subasta-martillo.jpg` | [Pexels 5668473](https://www.pexels.com/photo/5668473/) | Auction gavel on its base. Home · Beneficios «Precio de subasta». |
+| `costo-total-calculadora.jpg` | [Pexels 5466810](https://www.pexels.com/photo/5466810/) | Calculator, US$100 bills, notebook and laptop on a desk. Home · Beneficios «Tu costo total». |
+| `transporte-portavehiculos.jpg` | [Pexels 29566910](https://www.pexels.com/photo/29566910/) | Car being loaded onto a vehicle carrier. Home · Beneficios «Del patio de subasta a tu puerta». |
+| `showroom-suv-premium.jpg` | [Pexels 18311312](https://www.pexels.com/photo/18311312/) | White premium SUV in a bright modern showroom. Home · Beneficios «Dealer autorizado en RD». |
+| `patio-aereo-vehiculos.jpg` | [Pexels 4204153](https://www.pexels.com/photo/4204153/) | Top-down aerial view of thousands of parked vehicles. Home · Proceso «Búsqueda y evaluación». |
+| `patio-suv-subasta.jpg` | [Pexels 29566896](https://www.pexels.com/photo/29566896/) | Aerial rows of SUVs in a large vehicle lot. Home · Proceso «Compra en Copart o IAAI». |
+| `buque-carga-puerto.jpg` | [Pexels 1544372](https://www.pexels.com/photo/1544372/) | Container ship being loaded by a port crane. Home · Proceso «Transporte y flete». |
+| `entrega-llaves-cliente.jpg` | [Pexels 4173191](https://www.pexels.com/photo/4173191/) | Sales advisor handing car keys to a customer in a showroom. Home · Proceso «Llegada y entrega en RD». |
+| `suv-lazo-entrega.jpg` | [Pexels 38164944](https://www.pexels.com/photo/38164944/) | New SUV with a large red delivery bow in a showroom. Home · Pagos Etapa 1. |
+| `puerto-anochecer-buque.jpg` | [Pexels 4940273](https://www.pexels.com/photo/4940273/) | Container ship at a port at dusk. Home · Pagos Etapa 2. |
+| `firma-contrato-entrega.jpg` | [Pexels 8428076](https://www.pexels.com/photo/8428076/) | Signing documents at an office desk. Home · Pagos Etapa 3. |
+| `showroom-suv-rojo.jpg` | [Pexels 40084320](https://www.pexels.com/photo/40084320/) | Red SUV in a modern showroom. Home · tarjeta de reseñas (Trust). |
+| `puerto-contenedores-banner.jpg` | [Pexels 13025947](https://www.pexels.com/photo/13025947/) | Container terminal with cranes under a bright blue sky. /dealers · banner «Programa para dealers». |
+| `firma-compra-nombre.jpg` | [Pexels 955393](https://www.pexels.com/photo/955393/) | Close-up of a hand signing a purchase document. /dealers · «Compra a su nombre». |
+| `puerto-atardecer-seguimiento.jpg` | [Pexels 2326876](https://www.pexels.com/photo/2326876/) | Port with gantry cranes at sunset. /dealers · «Seguimiento en vivo». |
+| `puja-en-linea-laptop.jpg` | [Pexels 7620569](https://www.pexels.com/photo/7620569/) | Person buying online on a laptop with a payment card. /dealers · «Puja asistida». |
+| `entrega-pareja-showroom.jpg` | [Pexels 7144234](https://www.pexels.com/photo/7144234/) | Couple holding a car key in front of their SUV in a showroom. /dealers · «Venta final con financiamiento». |
+| `showroom-tucson-moderno.jpg` | [Pexels 19981247](https://www.pexels.com/photo/19981247/) | Hyundai Tucson in a futuristic showroom display. /dealers · «Seguro para su cliente». |
+| `grabando-contenido-auto.jpg` | [Pexels 18285525](https://www.pexels.com/photo/18285525/) | Hand filming a car with a smartphone. /dealers · «Material listo para sus redes». |
+| `patio-dealer-volumen.jpg` | [Pexels 17183439](https://www.pexels.com/photo/17183439/) | Row of new SUVs at a dealership lot (cropped to the vehicles). /dealers · «Condiciones por volumen». |

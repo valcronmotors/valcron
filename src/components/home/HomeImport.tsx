@@ -6,26 +6,26 @@ const steps = [
   {
     title: "Búsqueda y evaluación",
     text: "Modelo, lote y presupuesto.",
-    image: "/marketing/seleccion-vehiculos.jpg",
-    alt: "Grupo de vehículos, fotografía ilustrativa de búsqueda de opciones",
+    image: "/marketing/patio-aereo-vehiculos.jpg",
+    alt: "Vista aérea de miles de vehículos en un patio, fotografía ilustrativa de búsqueda de opciones",
   },
   {
     title: "Compra en Copart o IAAI",
     text: "Compramos la opción que apruebes.",
-    image: "/marketing/crossover-compacto-inventario.jpg",
-    alt: "Crossover compacto de inventario, fotografía ilustrativa de compra en subasta",
+    image: "/marketing/patio-suv-subasta.jpg",
+    alt: "Filas de SUV en un patio de subasta, fotografía ilustrativa de compra en subasta",
   },
   {
     title: "Transporte y flete",
     text: "Traslado en EE. UU. y embarque a RD.",
-    image: "/marketing/contenedores-transporte-maritimo.jpg",
-    alt: "Contenedores de transporte marítimo, fotografía ilustrativa del flete",
+    image: "/marketing/buque-carga-puerto.jpg",
+    alt: "Buque cargando contenedores en un puerto, fotografía ilustrativa del flete",
   },
   {
     title: "Llegada y entrega en RD",
     text: "Aduana, primera placa y entrega.",
-    image: "/marketing/carretera-destino.jpg",
-    alt: "Carretera hacia el destino final, fotografía ilustrativa de la entrega",
+    image: "/marketing/entrega-llaves-cliente.jpg",
+    alt: "Entrega de llaves a un cliente en un showroom, fotografía ilustrativa de la entrega",
   },
 ];
 
