@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const TEAM_PHOTOS = Array.from({ length: 8 }, (_, i) => ({
@@ -87,14 +88,14 @@ export default function HomeTeam() {
             <figure
               key={photo.src}
               data-slide
-              className="w-[28%] shrink-0 snap-start overflow-hidden rounded-2xl sm:w-[calc(25%-0.75rem)] lg:w-[calc(16.666%-0.84rem)]"
+              className="relative h-36 w-[28%] shrink-0 snap-start overflow-hidden rounded-2xl sm:h-40 sm:w-[calc(25%-0.75rem)] lg:h-[180px] lg:w-[calc(16.666%-0.84rem)]"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={photo.src}
                 alt={photo.alt}
-                loading="lazy"
-                className="h-36 w-full object-cover sm:h-40 lg:h-[180px]"
+                fill
+                sizes="(min-width: 1024px) 17vw, (min-width: 640px) 25vw, 28vw"
+                className="object-cover"
               />
             </figure>
           ))}

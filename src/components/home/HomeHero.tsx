@@ -33,7 +33,7 @@ export function HomeHero({
         </h1>
         <div className="mx-auto w-full max-w-[90rem] overflow-hidden rounded-xl bg-[#f2f0ed] shadow-[0_14px_40px_-32px_rgba(0,0,0,.25)] sm:rounded-[1.75rem]">
           <Image
-            src="/marketing/home-hero-crv-hybrid-2025.png"
+            src="/marketing/home-hero-crv-hybrid-2025.jpg"
             alt="Valcron Motors Santo Domingo Este: Tu próximo vehículo. A tu manera. Honda CR-V Hybrid 2025 blanca sobre fondo naranja."
             width={1536}
             height={864}

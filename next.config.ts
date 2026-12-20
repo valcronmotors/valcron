@@ -14,6 +14,19 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Activos estáticos de /public (fotos, videos, logos, fuentes): se
+        // reemplazan por deploy con nombre nuevo o quedan fijos; caché
+        // larga e inmutable para que el tráfico de campaña no los re-pida.
+        source:
+          "/:dir(videos|marketing|branding|images|brands|partners|fonts)/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=2592000, immutable",
+          },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
@@ -82,7 +95,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 3600,
+    minimumCacheTTL: 86400,
     remotePatterns: [
       {
         protocol: "https",
