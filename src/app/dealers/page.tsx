@@ -259,6 +259,31 @@ export default function DealersPage() {
               <p className="text-xs text-[#482008]">WhatsApp {SITE.whatsappDisplay}</p>
             </div>
           </div>
+
+          <div className="mt-10 grid items-center gap-8 md:grid-cols-[1fr_auto]">
+            <div className="max-w-md">
+              <p className="text-xs font-semibold uppercase tracking-[0.17em] text-[#ec752f]">
+                Conoce al equipo
+              </p>
+              <h3 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
+                Ismael te lo explica
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/70">
+                Nuestro administrador se presenta y te cuenta cómo trabajamos con los dealers que
+                importan con Valcron.
+              </p>
+            </div>
+            <video
+              className="mx-auto aspect-[9/16] max-h-[440px] w-auto max-w-full rounded-2xl border border-white/10 bg-black object-contain"
+              src="/videos/ismael-presentacion.mp4"
+              poster="/videos/ismael-presentacion.jpg"
+              width={720}
+              height={1280}
+              controls
+              preload="none"
+              playsInline
+            />
+          </div>
         </PageContainer>
       </Section>
 
