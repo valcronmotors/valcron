@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { PageContainer, Section, SectionHeader } from "@/components/public/layout";
 
 /**
@@ -9,14 +10,20 @@ import { PageContainer, Section, SectionHeader } from "@/components/public/layou
  */
 export const PAYMENT_STAGES = [
   {
+    image: "/marketing/suv-urbano-compra-vehiculos.jpg",
+    alt: "SUV urbano, fotografía ilustrativa de la compra del vehículo",
     title: "Etapa 1 · Autorización y compra en subasta (EE. UU.)",
     text: "Tú apruebas el monto máximo: sin tu aprobación, no se puja. Al ganar la subasta pagas el vehículo —el precio con que se gana— más los fees de la plataforma (Copart o IAAI). Recibes la liquidación oficial de la subasta como respaldo.",
   },
   {
+    image: "/marketing/logistica-maritima-puerto.jpg",
+    alt: "Puerto y logística marítima, fotografía ilustrativa del flete",
     title: "Etapa 2 · Transporte y flete",
     text: "Pagas la grúa y el traslado dentro de EE. UU. hasta el puerto, y el flete marítimo a República Dominicana con su seguro. Es el costo de mover el vehículo, sin cargos ocultos.",
   },
   {
+    image: "/marketing/planificacion-escritorio.jpg",
+    alt: "Documentos y planificación en escritorio, fotografía ilustrativa de la gestión",
     title: "Etapa 3 · Llegada a RD: impuestos, placa y gestión",
     text: "Al llegar el vehículo pagas los impuestos que liquida la DGA (gravamen según origen, ITBIS, primera placa y marbete) y el servicio de importación de Valcron Motors. Con eso el vehículo queda nacionalizado y listo para entregar con su primera placa.",
   },
@@ -25,9 +32,11 @@ export const PAYMENT_STAGES = [
 export function PaymentStages({
   variant = "full",
   tone = "light",
+  withImages = false,
 }: {
   variant?: "full" | "compact";
   tone?: "light" | "dark";
+  withImages?: boolean;
 }) {
   const dark = tone === "dark";
   if (variant === "compact") {
@@ -46,6 +55,16 @@ export function PaymentStages({
                 : "border-[#e4e6ea] bg-white"
             }`}
           >
+            {withImages ? (
+              <Image
+                src={stage.image}
+                alt={stage.alt}
+                width={800}
+                height={500}
+                sizes="(max-width: 640px) 90vw, 30vw"
+                className="mb-3 aspect-[16/10] w-full rounded-xl object-cover"
+              />
+            ) : null}
             <p
               className={`text-xs font-bold uppercase tracking-[0.12em] ${
                 dark ? "text-white/60" : "text-[#8a8d91]"
@@ -114,7 +133,7 @@ export function PaymentStagesSection() {
           subtitle="Sin pagos a ciegas: cada etapa se paga cuando toca y cubre exactamente lo que dice."
         />
         <div className="mt-8">
-          <PaymentStages variant="compact" />
+          <PaymentStages variant="compact" withImages />
         </div>
       </PageContainer>
     </Section>

@@ -7,7 +7,15 @@ export function HomeTrust() {
   return <section className="section-light border-y border-[#e8eaed] bg-white py-8" aria-label="Reseñas reales de Valcron">
     <PageContainer>
       <div className="flex flex-col gap-5 rounded-2xl border border-[#e4e6ea] bg-[#f8f7f5] p-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <Image
+          src="/marketing/suv-entorno-abierto.jpg"
+          alt="SUV en un entorno abierto, fotografía ilustrativa de una entrega"
+          width={800}
+          height={533}
+          sizes="(max-width: 640px) 90vw, 260px"
+          className="aspect-[3/2] w-full rounded-xl object-cover sm:w-60 sm:shrink-0 lg:w-72"
+        />
+        <div className="sm:flex-1">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#676a70]">Conoce la experiencia Valcron</p>
           <h2 className="mt-2 text-2xl font-bold text-[#08090b]">Opiniones reales en Google</h2>
           <p className="mt-2 text-sm text-[#676a70]">{profile.name} · Santo Domingo Este</p>

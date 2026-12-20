@@ -1,11 +1,32 @@
+import Image from "next/image";
 import Link from "next/link";
 import { PageContainer, Section } from "@/components/public/layout";
 
 const steps = [
-  ["Búsqueda y evaluación", "Modelo, lote y presupuesto."],
-  ["Compra en Copart o IAAI", "Compramos la opción que apruebes."],
-  ["Transporte y flete", "Traslado en EE. UU. y embarque a RD."],
-  ["Llegada y entrega en RD", "Aduana, primera placa y entrega."],
+  {
+    title: "Búsqueda y evaluación",
+    text: "Modelo, lote y presupuesto.",
+    image: "/marketing/seleccion-vehiculos.jpg",
+    alt: "Grupo de vehículos, fotografía ilustrativa de búsqueda de opciones",
+  },
+  {
+    title: "Compra en Copart o IAAI",
+    text: "Compramos la opción que apruebes.",
+    image: "/marketing/crossover-compacto-inventario.jpg",
+    alt: "Crossover compacto de inventario, fotografía ilustrativa de compra en subasta",
+  },
+  {
+    title: "Transporte y flete",
+    text: "Traslado en EE. UU. y embarque a RD.",
+    image: "/marketing/contenedores-transporte-maritimo.jpg",
+    alt: "Contenedores de transporte marítimo, fotografía ilustrativa del flete",
+  },
+  {
+    title: "Llegada y entrega en RD",
+    text: "Aduana, primera placa y entrega.",
+    image: "/marketing/carretera-destino.jpg",
+    alt: "Carretera hacia el destino final, fotografía ilustrativa de la entrega",
+  },
 ];
 
 export function HomeImport() {
@@ -25,15 +46,23 @@ export function HomeImport() {
           Elige tu vehículo. Coordinamos el proceso hasta RD.
         </p>
         <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map(([title, text], i) => (
+          {steps.map((step, i) => (
             <li
-              key={title}
+              key={step.title}
               className="rounded-2xl border border-[#e4e6ea] bg-white p-5"
             >
+              <Image
+                src={step.image}
+                alt={step.alt}
+                width={800}
+                height={500}
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 25vw"
+                className="mb-4 aspect-[16/10] w-full rounded-xl object-cover"
+              />
               <span className="text-sm font-bold text-[#ec752f]">0{i + 1}</span>
-              <h3 className="mt-3 font-semibold text-[#08090b]">{title}</h3>
+              <h3 className="mt-3 font-semibold text-[#08090b]">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#676a70]">
-                {text}
+                {step.text}
               </p>
             </li>
           ))}

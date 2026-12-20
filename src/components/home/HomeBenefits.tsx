@@ -1,24 +1,33 @@
+import Image from "next/image";
 import { Calculator, Gavel, ShieldCheck, Ship } from "lucide-react";
 import { PageContainer, Section } from "@/components/public/layout";
 
 const BENEFITS = [
   {
     icon: Gavel,
+    image: "/marketing/patio-vehiculos-inspeccion.jpg",
+    alt: "Patio de vehículos para revisión de opciones de subasta",
     title: "Precio de subasta, sin sobreprecio",
     text: "Compras en Copart o IAAI al precio de la subasta, sin el margen de un vehículo ya importado.",
   },
   {
     icon: Calculator,
+    image: "/marketing/planificacion-documentos.jpg",
+    alt: "Documentación y planificación de costos de importación",
     title: "Tu costo total, antes de decidir",
     text: "Cada ficha trae la calculadora para estimar cuánto te sale el vehículo puesto en RD, con su primera placa.",
   },
   {
     icon: Ship,
+    image: "/marketing/portavehiculos-logistica.jpg",
+    alt: "Camión portavehículos transportando unidades importadas",
     title: "Del patio de subasta a tu puerta",
     text: "Compra, flete, aduana y primera placa coordinados por Valcron hasta la entrega en República Dominicana.",
   },
   {
     icon: ShieldCheck,
+    image: "/marketing/consulta-compra-vehiculo.jpg",
+    alt: "Consulta de compra de vehículo con un asesor",
     title: "Dealer autorizado en RD",
     text: "Licencia de Distribuidor Importador y miembro de ADECI, con oficina en Santo Domingo Este.",
   },
@@ -48,6 +57,14 @@ export function HomeBenefits() {
               key={benefit.title}
               className="rounded-2xl border border-[#e4e6ea] bg-white p-5"
             >
+              <Image
+                src={benefit.image}
+                alt={benefit.alt}
+                width={800}
+                height={500}
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 25vw"
+                className="mb-4 aspect-[16/10] w-full rounded-xl object-cover"
+              />
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#fff1e6] text-[#c75b16]">
                 <benefit.icon className="h-5 w-5" aria-hidden="true" />
               </span>
