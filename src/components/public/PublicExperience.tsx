@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { AttributionCapture } from "@/components/public/AttributionCapture";
 import { usesMarketingChrome } from "@/lib/site";
 
 const PublicChrome = dynamic(
@@ -17,5 +18,10 @@ export function PublicExperience({ children }: { children: ReactNode }) {
     return <>{children}</>;
   }
 
-  return <PublicChrome>{children}</PublicChrome>;
+  return (
+    <PublicChrome>
+      <AttributionCapture />
+      {children}
+    </PublicChrome>
+  );
 }

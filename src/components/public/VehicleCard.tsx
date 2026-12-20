@@ -16,6 +16,7 @@ import { vehiclePath } from "@/lib/vehicles/vehicle-slugs";
 import { importCalculatorHref } from "@/lib/auctions/calculator-link";
 import { saleDateInfo } from "@/lib/auctions/sale-date";
 import { EligibilityBadge } from "@/components/public/EligibilityBadge";
+import { SaleCountdown } from "@/components/public/SaleCountdown";
 import type { PublicVehicle } from "@/types/vehicle";
 
 export function VehicleCard({
@@ -148,19 +149,13 @@ export function VehicleCard({
             Lote {vehicle.auction.lotNumber}
           </p>
         ) : null}
-        {sale && !sale.past ? (
-          <p
+        {sale ? (
+          <SaleCountdown
+            saleDate={vehicle.auction?.saleDate}
             className={`mt-1.5 text-xs font-semibold ${
-              sale.urgent
-                ? "text-[#b3400f]"
-                : light
-                  ? "text-[#676a70]"
-                  : "text-white/70"
+              light ? "text-[#676a70]" : "text-white/70"
             }`}
-          >
-            {sale.label}
-            {sale.urgent ? " · ¡No lo dejes pasar!" : ""}
-          </p>
+          />
         ) : null}
         {isAuction ? (
           <div className="mt-2.5 flex justify-center">

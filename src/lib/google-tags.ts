@@ -49,6 +49,9 @@ export const GOOGLE_TAG_BOOTSTRAP = `
     if (trackedLinks.has(key)) return;
     trackedLinks.add(key);
     window.gtag('event', 'conversion', { send_to: '${WHATSAPP_CONVERSION_DESTINATION}' });
+    // Medición por vehículo de origen: el enlace wa.me lleva el mensaje con
+    // el vehículo; se registra junto a la página donde ocurrió el clic.
+    window.dataLayer.push({ event: 'whatsapp_click', page_path: window.location.pathname, whatsapp_url: url.href });
   }
   window.__valcronTrackWhatsApp = trackWhatsAppUrl;
   function trackWhatsApp(event) {

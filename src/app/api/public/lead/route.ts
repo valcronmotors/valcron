@@ -6,7 +6,7 @@ import {
   inquiryIpGuard,
   isInquiryHoneypot,
 } from "@/lib/inquiry-abuse";
-import { validatePublicInquiry } from "@/lib/inquiries";
+import { attributionLines, validatePublicInquiry } from "@/lib/inquiries";
 import { publicJson, publicOptions } from "@/lib/public-catalog";
 import { isPubliclyVisible, type VehicleRow } from "@/lib/website-schema";
 import { createClient } from "@/utils/supabase/server";
@@ -80,7 +80,11 @@ export async function POST(request: Request) {
   // Anonymous clients may insert inquiries, but must never read customer data.
   // The abuse guards above handle repeat submissions without a forbidden SELECT.
   const vin = String(body.vin ?? "").trim().toUpperCase();
-  const message = [parsed.data.message, vin ? `VIN consultado: ${vin}` : null]
+  const message = [
+    parsed.data.message,
+    vin ? `VIN consultado: ${vin}` : null,
+    ...attributionLines(body.attribution),
+  ]
     .filter(Boolean)
     .join("\n");
 

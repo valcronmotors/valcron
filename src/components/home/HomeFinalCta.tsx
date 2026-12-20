@@ -23,14 +23,20 @@ export function HomeFinalCta() {
               necesitas.
             </p>
           </div>
-          <div className="relative mt-7 flex items-center justify-center md:mt-0">
+          <div className="relative mt-7 flex flex-col items-center justify-center md:mt-0">
             <Image
               src="/branding/mascota-valcron.png"
-              alt="Mascota de Valcron Motors Group"
+              alt="V-Max, el personaje de Valcron Motors Group"
               width={1000}
               height={1333}
               className="relative h-auto w-44 sm:w-52"
             />
+            <p className="mt-3 font-display text-2xl font-bold tracking-tight text-[#23150e]">
+              V-Max
+            </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#482008]">
+              Tu guía de importación en Valcron
+            </p>
           </div>
           <div className="mt-7 flex flex-col items-start gap-3 md:mt-0 md:items-end">
             <a

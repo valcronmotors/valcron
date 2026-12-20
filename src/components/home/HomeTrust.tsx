@@ -16,7 +16,7 @@ export function HomeTrust() {
         </div>
         <a href={profile.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#08090b] px-5 text-sm font-semibold text-white">Ver reseñas en Google <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
       </div>
-      {REAL_DELIVERY_PHOTOS.length > 0 ? <div className="mt-6 grid gap-4 sm:grid-cols-3">{REAL_DELIVERY_PHOTOS.map(photo => <figure key={photo.src}><Image src={photo.src} alt={photo.alt} width={720} height={540} sizes="(max-width:640px) 90vw, 30vw" className="aspect-[4/3] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-sm text-[#676a70]">{photo.caption}</figcaption></figure>)}</div> : null}
+      {REAL_DELIVERY_PHOTOS.length > 0 ? <div className="mt-8"><h3 className="font-display text-xl font-bold text-[#08090b]">Entregadas</h3><p className="mt-1 text-sm text-[#676a70]">Vehículos importados y entregados a sus dueños en República Dominicana.</p><div className="mt-4 grid gap-4 sm:grid-cols-3">{REAL_DELIVERY_PHOTOS.map(photo => <figure key={photo.src}><Image src={photo.src} alt={photo.alt} width={720} height={540} sizes="(max-width:640px) 90vw, 30vw" className="aspect-[4/3] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-sm text-[#676a70]">{photo.caption}</figcaption></figure>)}</div></div> : null}
     </PageContainer>
   </section>;
 }

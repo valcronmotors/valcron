@@ -138,6 +138,8 @@ export const MEGA_NAV: readonly MegaNavItem[] = [
         title: "Servicios Valcron",
         links: [
           { href: "/importacion", label: "Importación" },
+          { href: "/dealers", label: "Para dealers" },
+          { href: "/importacion-china-japon", label: "Importación China y Japón" },
           { href: "/servicios", label: "Ver servicios" },
         ],
       },
@@ -181,6 +183,8 @@ export const FOOTER_SERVICES = [
   { href: "/financiamiento", label: "Financiamiento" },
   { href: "/subastas", label: "Subastas" },
   { href: "/importacion", label: "Importación" },
+  { href: "/dealers", label: "Para dealers" },
+  { href: "/importacion-china-japon", label: "Importación China y Japón" },
   { href: "/contacto?asunto=trade-in", label: "Trade-in" },
 ] as const;
 

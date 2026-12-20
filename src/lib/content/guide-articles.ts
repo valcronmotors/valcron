@@ -537,7 +537,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
     kind: "guide",
     slug: "importacion-por-encargo",
     title: "Importación por encargo: cómo funciona el servicio paso a paso",
-    seoTitle: "Importación por encargo en República Dominicana | Valcron Motors",
+    seoTitle: "Importación por encargo en República Dominicana",
     description:
       "Cómo funciona la importación por encargo con Valcron Motors: tú eliges el vehículo y eres su dueño; nosotros gestionamos subasta, transporte, aduana y primera placa. Pasos, costos y gestión por tramos.",
     publishedAt: "2026-12-02",

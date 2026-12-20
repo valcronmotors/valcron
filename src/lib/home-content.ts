@@ -63,10 +63,6 @@ export const PAGE_FAQS = [
     q: "¿Los vehículos híbridos tienen algún beneficio al importar?",
     a: "Sí. La Ley 103-13 reduce un 50 % los derechos e impuestos de los híbridos, y se aplica dos veces: en la liquidación de aduana al importar y en la primera placa en la DGII. Hay que clasificar el vehículo como híbrido y presentar la constancia del fabricante; en nuestra guía de híbridos y Ley 103-13 explicamos el proceso.",
   },
-  {
-    q: "¿Dónde están ubicados?",
-    a: "En Av Principal 20, Santo Domingo Este, República Dominicana. Atiende por WhatsApp al (829) 321-1271 o desde www.valcronmotors.com.",
-  },
 ] as const;
 
 export const HOME_ARTICLES = [

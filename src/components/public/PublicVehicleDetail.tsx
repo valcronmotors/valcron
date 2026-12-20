@@ -27,8 +27,9 @@ import {
   auctionPublicPriceDisclaimer,
 } from "@/lib/public-price-mode";
 import { importCalculatorHref } from "@/lib/auctions/calculator-link";
-import { saleDateInfo } from "@/lib/auctions/sale-date";
 import { EligibilityBadge } from "@/components/public/EligibilityBadge";
+import { PaymentStages } from "@/components/public/PaymentStages";
+import { SaleCountdown } from "@/components/public/SaleCountdown";
 import type { PublicVehicle } from "@/types/vehicle";
 
 export function PublicVehicleDetail({
@@ -93,15 +94,10 @@ export function PublicVehicleDetail({
               </p>
             ) : null}
             <h1 className="mt-1 break-words text-3xl font-bold tracking-tight">{title}</h1>
-            {(() => {
-              const sale = saleDateInfo(vehicle.auction?.saleDate);
-              return sale && !sale.past ? (
-                <p className={`mt-2 text-sm font-semibold ${sale.urgent ? "text-[#b3400f]" : "text-[#3a3d42]"}`}>
-                  {sale.label}
-                  {sale.urgent ? " · ¡No lo dejes pasar!" : ""}
-                </p>
-              ) : null;
-            })()}
+            <SaleCountdown
+              saleDate={vehicle.auction?.saleDate}
+              className="mt-2 text-sm font-semibold text-[#3a3d42]"
+            />
             <div className="mt-3">
               <EligibilityBadge vehicle={vehicle} variant="detail" />
             </div>
@@ -160,6 +156,18 @@ export function PublicVehicleDetail({
             <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-[#3a3d42]">{description}</p>
           </section>
         ) : null}
+
+        <section className="mt-12 max-w-3xl">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[#08090b]">
+            Así pagas tu importación, por etapas
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#676a70]">
+            Sin pagos a ciegas: cada etapa se paga cuando toca y cubre exactamente lo que dice.
+          </p>
+          <div className="mt-5">
+            <PaymentStages variant="full" />
+          </div>
+        </section>
       </div>
     </article>
   );
@@ -247,7 +255,7 @@ export function PublicVehicleDetail({
                 <p className="mt-3 text-sm leading-relaxed text-[#676a70]">{priceNote}</p>
               ) : null}
               {canFinance ? <div className="mt-5"><FinanceSimulator key={vehicle.id} priceUsd={financeAmount} downPaymentDop={vehicle.pricing.downPaymentDop} vehicleTitle={title} fixedPrice /></div> : null}
-              {auctionListing ? <Link href={`/calculadoras/importacion?${new URLSearchParams({ vehiculo: title, ano: String(year), provider: vehicle.source === "iaai" ? "iaai" : "copart" })}`} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#a54d1c] underline underline-offset-4">¿Cuánto me sale puesto en RD?</Link> : null}
+              {auctionListing ? <Link href={importCalculatorHref(vehicle)} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#a54d1c] underline underline-offset-4">¿Cuánto me sale puesto en RD?</Link> : null}
             </div>
 
             {highlightSpecs.length ? (

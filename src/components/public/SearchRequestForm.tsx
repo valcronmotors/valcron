@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { attributionPayload } from "@/lib/attribution";
 import { SITE } from "@/lib/site";
 
 const fieldClass = "field-input";
@@ -52,6 +53,7 @@ export function SearchRequestForm() {
           nombre,
           telefono,
           mensaje,
+          attribution: attributionPayload(),
           empresa: formData.get("empresa"),
         }),
       });

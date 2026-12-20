@@ -24,9 +24,9 @@ const CARDS = [
     copy: "Partidas de referencia para una llegada estimada.",
   },
   {
-    href: "/calculadoras/subasta",
+    href: "/calculadoras/importacion",
     title: "Subasta USA",
-    copy: "Contexto antes de solicitar una búsqueda.",
+    copy: "Estima el costo total de una unidad de subasta puesta en RD.",
   },
 ];
 
@@ -50,7 +50,7 @@ export default function CalculadorasPage() {
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {CARDS.map((card) => (
               <Link
-                key={card.href}
+                key={card.title}
                 href={card.href}
                 className="group flex flex-col border border-[#e4e6ea] bg-white p-6 transition-colors duration-180 hover:border-[#08090b]/20 md:p-8"
                 style={{ borderRadius: "var(--radius-card)" }}

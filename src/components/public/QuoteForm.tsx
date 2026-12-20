@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { attributionPayload } from "@/lib/attribution";
 import { SITE } from "@/lib/site";
 
 const fieldClass = "field-input";
@@ -73,6 +74,7 @@ export function QuoteForm({
           email,
           vin: formData.get("vin"),
           vehiculoId: vehicleId,
+          attribution: attributionPayload(),
           mensaje,
           empresa: formData.get("empresa"),
         }),

@@ -21,7 +21,18 @@ const FOOTER_EXPLORE_V2 = [
 
 const FOOTER_SERVICES_V2 = [
   { href: "/importacion", label: "Importación" },
+  { href: "/dealers", label: "Para dealers" },
+  { href: "/importacion-china-japon", label: "Importación China y Japón" },
   { href: "/financiamiento", label: "Financiamiento" },
+] as const;
+
+const FOOTER_AUCTIONS = [
+  { href: "https://www.copart.com", label: "Copart" },
+  { href: "https://www.iaai.com", label: "IAAI" },
+  { href: "https://www.adesa.com", label: "Adesa" },
+  { href: "https://www.manheim.com", label: "Manheim" },
+  { href: "https://www.acvauctions.com", label: "ACV" },
+  { href: "https://www.openlane.com", label: "OpenLane" },
 ] as const;
 
 const FOOTER_COMPANY_V2 = [
@@ -105,6 +116,31 @@ export function Footer({
 
         <div className="mt-8 border-t border-white/10 pt-5">
           <FooterPartners />
+        </div>
+
+        <div className="mt-6 border-t border-white/10 pt-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+            <h2 className={headingClass + " mb-0 shrink-0"}>
+              Subastas con las que trabajamos
+            </h2>
+            <ul className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[0.875rem] text-[#d4d7de] sm:justify-end">
+              {FOOTER_AUCTIONS.map((auction, index) => (
+                <li key={auction.href} className="flex items-center gap-2">
+                  {index > 0 ? (
+                    <span aria-hidden="true" className="text-[#5c626e]">·</span>
+                  ) : null}
+                  <a
+                    href={auction.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors duration-200 hover:text-white"
+                  >
+                    {auction.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 

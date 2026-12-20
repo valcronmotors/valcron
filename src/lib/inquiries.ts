@@ -73,6 +73,33 @@ export function validatePublicInquiry(input: PublicInquiryInput): {
   };
 }
 
+const ATTRIBUTION_KEYS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+  "referrer",
+  "landing",
+] as const;
+
+/**
+ * Líneas de atribución de fuente (UTM / referrer / página de llegada) que
+ * el cliente adjunta al lead. Se validan por lista blanca y se guardan
+ * dentro del mensaje de la solicitud, como ya se hace con el VIN, para que
+ * el admin vea el origen de cada lead sin cambiar el esquema.
+ */
+export function attributionLines(raw: unknown): string[] {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return [];
+  const record = raw as Record<string, unknown>;
+  const parts: string[] = [];
+  for (const key of ATTRIBUTION_KEYS) {
+    const value = text(record[key], key === "referrer" ? 300 : 120);
+    if (value) parts.push(`${key}=${value}`);
+  }
+  return parts.length ? [`Fuente del lead: ${parts.join(" · ")}`] : [];
+}
+
 export function canPublicReadInquiry() {
   return false;
 }
