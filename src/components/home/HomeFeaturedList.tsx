@@ -14,6 +14,10 @@ import {
   vehicleImageAlt,
 } from "@/lib/vehicles/vehicle-formatters";
 import { vehiclePath } from "@/lib/vehicles/vehicle-slugs";
+import {
+  formatQuoteUsd,
+  parseQuoteBreakdown,
+} from "@/lib/vehicles/quote-breakdown";
 import type { PublicVehicle } from "@/types/vehicle";
 
 /**
@@ -112,6 +116,8 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
   const meta = [mileage, lot ? `Lote ${lot}` : null].filter(Boolean).join(" · ");
   const sale = saleDateInfo(vehicle.auction?.saleDate);
   const hasPrice = Boolean(price.primary) && (vehicle.pricing.auctionPriceUsd ?? 0) > 0;
+  // Conversión (2026-12-21): total puesto en RD en grande, puja en pequeño.
+  const quote = parseQuoteBreakdown(vehicle.description);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8eaed] bg-white shadow-[0_8px_28px_rgba(8,9,11,0.05)]">
@@ -126,7 +132,7 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
           sizes="(min-width: 1024px) 45vw, (min-width: 640px) 50vw, 96vw"
           className="object-cover object-center transition duration-300 group-hover:scale-[1.03]"
         />
-        {hasPrice ? (
+        {hasPrice && !quote ? (
           <span className="absolute right-3 top-3 rounded-md bg-[#ec752f] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-white shadow-sm">
             Precio en subasta
           </span>
@@ -136,7 +142,19 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
         <h3 className="font-display text-lg font-bold tracking-tight text-[#111111]">
           {title || "Vehículo"}
         </h3>
-        {hasPrice ? (
+        {quote ? (
+          <>
+            <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#128c4b]">
+              Total puesto en RD
+            </p>
+            <p className="mt-0.5 font-display text-[1.55rem] font-bold leading-none tracking-tight text-[#111111]">
+              {formatQuoteUsd(quote.totalUsd)}
+            </p>
+            {hasPrice ? (
+              <p className="mt-1 text-xs text-[#8a8d91]">Puja actual: {price.primary}</p>
+            ) : null}
+          </>
+        ) : hasPrice ? (
           <p className="mt-1 font-display text-[1.55rem] font-bold leading-none tracking-tight text-[#111111]">
             {price.primary}
           </p>

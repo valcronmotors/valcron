@@ -15,6 +15,10 @@ import { publicListingBadge } from "@/lib/vehicles/vehicle-status";
 import { vehiclePath } from "@/lib/vehicles/vehicle-slugs";
 import { importCalculatorHref } from "@/lib/auctions/calculator-link";
 import { saleDateInfo } from "@/lib/auctions/sale-date";
+import {
+  formatQuoteUsd,
+  parseQuoteBreakdown,
+} from "@/lib/vehicles/quote-breakdown";
 import { EligibilityBadge } from "@/components/public/EligibilityBadge";
 import { SaleCountdown } from "@/components/public/SaleCountdown";
 import type { PublicVehicle } from "@/types/vehicle";
@@ -53,6 +57,16 @@ export function VehicleCard({
   const primaryLabel = actionLabel ?? "Ver detalles";
   const isAuction = vehicle.listingKind === "auction";
   const sale = isAuction ? saleDateInfo(vehicle.auction?.saleDate) : null;
+  // Conversión (2026-12-21): la tarjeta lidera con el TOTAL puesto en RD del
+  // desglose guardado en la descripción; la puja queda en pequeño. Sin
+  // desglose válido se mantiene el precio de subasta de siempre.
+  const quote = isAuction ? parseQuoteBreakdown(vehicle.description) : null;
+  const primaryPrice = quote ? formatQuoteUsd(quote.totalUsd) : price.primary;
+  const secondaryPrice = quote
+    ? price.primary
+      ? `Puja actual: ${price.primary}`
+      : undefined
+    : price.secondary;
 
   return (
     <article
@@ -92,7 +106,7 @@ export function VehicleCard({
               ) : null}
             </div>
             <div className="flex min-w-0 flex-col items-end gap-1.5">
-              {isAuction && (vehicle.pricing.auctionPriceUsd ?? 0) > 0 ? (
+              {isAuction && !quote && (vehicle.pricing.auctionPriceUsd ?? 0) > 0 ? (
                 <span className="rounded-md bg-[#ec752f] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-white shadow-sm">
                   Precio en subasta
                 </span>
@@ -142,20 +156,29 @@ export function VehicleCard({
           </p>
         ) : null}
 
-        {price.primary ? (
+        {primaryPrice ? (
           <div className="mt-2.5">
+            {quote ? (
+              <p
+                className={`text-[10px] font-bold uppercase tracking-[0.12em] ${
+                  light ? "text-[#128c4b]" : "text-emerald-300"
+                }`}
+              >
+                Total puesto en RD
+              </p>
+            ) : null}
             <p
               className={`font-display font-bold tracking-tight ${
                 compact ? "text-[1.35rem] sm:text-2xl" : "text-2xl"
-              }`}
+              } ${quote ? "mt-0.5" : ""}`}
             >
-              {price.primary}
+              {primaryPrice}
             </p>
-            {price.secondary ? (
+            {secondaryPrice ? (
               <p
                 className={`mt-0.5 text-xs ${light ? "text-[#8a8d91]" : "text-white/55"}`}
               >
-                {price.secondary}
+                {secondaryPrice}
               </p>
             ) : null}
           </div>

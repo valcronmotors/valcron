@@ -138,6 +138,7 @@ export default function SubastasPage({
       <PageHero
         kicker="Oportunidades de subasta"
         title="Vehículos en subasta en EE. UU."
+        compact
       />
 
       <Section className="section-light bg-[#f7f8fa]" tight>

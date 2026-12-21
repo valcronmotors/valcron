@@ -38,6 +38,7 @@ import { decodeImportVin } from "@/lib/import-vin";
 import { formatDecimal } from "@/lib/money";
 import { trackGaEvent } from "@/lib/ga-events";
 import { whatsappHref } from "@/lib/site";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 
 const inputClass =
   "mt-1 min-h-12 w-full min-w-0 rounded-xl border border-[#d8dbe0] bg-white px-3 py-2 text-base text-[#08090b] focus:border-[#ec752f] focus:outline-none focus:ring-2 focus:ring-[#ec752f]/20 disabled:bg-[#f3f4f5]";
@@ -728,6 +729,17 @@ function CandidateCard({
         </p>
       ) : null}
       <div className="mt-4 grid gap-2">
+        {/* Conversión (2026-12-21): WhatsApp VERDE primero, inmediatamente
+            después del total; el PDF queda como acción secundaria. */}
+        <a
+          href={whatsappHref(message)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0e703c]"
+        >
+          <WhatsAppIcon className="h-4 w-4 shrink-0" />
+          Cotizar por WhatsApp
+        </a>
         <button
           type="button"
           disabled={!result || !client.trim() || pdfBusy}
@@ -751,14 +763,6 @@ function CandidateCard({
         >
           {pdfBusy ? "Preparando PDF…" : "Descargar cotización PDF"}
         </button>
-        <a
-          href={whatsappHref(message)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="home-orange-button flex min-h-12 items-center justify-center rounded-xl px-4 text-sm font-semibold"
-        >
-          Cotizar por WhatsApp
-        </a>
       </div>
       {pdfError ? (
         <p role="alert" className="mt-2 text-sm text-red-800">

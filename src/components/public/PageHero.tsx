@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { PageContainer } from "@/components/public/layout";
 
 /**
@@ -13,6 +14,8 @@ export function PageHero({
   imageAlt = "",
   tone = "light",
   className = "",
+  cta,
+  compact = false,
 }: {
   kicker: string;
   title: string;
@@ -21,11 +24,21 @@ export function PageHero({
   imageAlt?: string;
   tone?: "light" | "dark";
   className?: string;
+  /** Acción principal visible en la primera pantalla, bajo el subtítulo. */
+  cta?: ReactNode;
+  /** Hero reducido: el contenido (p. ej. el listado de vehículos) se ve antes. */
+  compact?: boolean;
 }) {
   if (tone === "light" || !image) {
     return (
       <section className={`relative bg-white ${className}`}>
-        <PageContainer className="pb-8 pt-10 md:pb-10 md:pt-12 lg:pb-12 lg:pt-14">
+        <PageContainer
+          className={
+            compact
+              ? "pb-4 pt-6 md:pb-5 md:pt-8"
+              : "pb-8 pt-10 md:pb-10 md:pt-12 lg:pb-12 lg:pt-14"
+          }
+        >
           <div className="max-w-[36rem] lg:max-w-[46rem]">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a8d91]">
               {kicker}
@@ -36,6 +49,7 @@ export function PageHero({
                 {subtitle}
               </p>
             ) : null}
+            {cta ? <div className="mt-6 flex flex-wrap gap-3">{cta}</div> : null}
           </div>
         </PageContainer>
       </section>
@@ -67,6 +81,7 @@ export function PageHero({
               {subtitle}
             </p>
           ) : null}
+          {cta ? <div className="mt-6 flex flex-wrap gap-3">{cta}</div> : null}
         </div>
       </PageContainer>
     </section>

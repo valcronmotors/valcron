@@ -431,10 +431,10 @@ export function VehicleCatalog({
         )}
         {catalogKind === "auction" ? (
           <p className="text-center text-xs leading-relaxed text-[#676a70]">
-            Los precios publicados corresponden a la compra en subasta; el
-            flete, los impuestos, la primera placa y la gestión de importación
-            se cotizan aparte por WhatsApp. Cotización final según el lote y
-            el día de la subasta. Sin estimado, consulta por WhatsApp.
+            Cada tarjeta muestra el total estimado puesto en RD; el desglose
+            completo está en la ficha de cada vehículo. La puja actual puede
+            cambiar el día de la subasta y la cotización final se confirma por
+            WhatsApp según el lote.
           </p>
         ) : null}
         {catalogKind === "local" ? (

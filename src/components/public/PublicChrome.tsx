@@ -23,7 +23,9 @@ export function PublicChrome({ children }: { children: ReactNode }) {
   return (
     <CurrencyProvider>
       <VehicleContactProvider>
-      <div className="public-site flex min-h-full flex-1 flex-col bg-[#f5f6f7] pb-20 text-[#08090b] lg:pb-0">
+      {/* pb con safe-area: la barra móvil fija (Ver subastas | WhatsApp) y el
+          FAB no deben tapar el final del contenido en ninguna página. */}
+      <div className="public-site flex min-h-full flex-1 flex-col bg-[#f5f6f7] pb-[calc(6.5rem+env(safe-area-inset-bottom))] text-[#08090b] lg:pb-0">
         <Navbar />
         <div className="flex min-h-0 flex-1 flex-col overflow-x-clip">{children}</div>
         <Footer />

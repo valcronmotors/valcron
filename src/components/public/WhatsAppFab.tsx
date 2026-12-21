@@ -18,8 +18,11 @@ export function WhatsAppFab() {
         <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-white">WhatsApp</span>
         <span className="mt-0.5 block text-xs text-[#d4d4d4]">{SITE.whatsappDisplay}</span>
       </span>
-      <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25d366] text-white shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition duration-200 group-hover:scale-[1.03] group-hover:bg-[#1ebe5d] motion-reduce:transform-none sm:h-14 sm:w-14">
+      {/* Conversión (2026-12-21): pastilla con TEXTO «WhatsApp» siempre
+          visible — el círculo solo con icono no se entendía como contacto. */}
+      <span className="relative inline-flex items-center gap-2 rounded-full bg-[#25d366] py-3 pl-4 pr-5 text-white shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition duration-200 group-hover:scale-[1.03] group-hover:bg-[#1ebe5d] motion-reduce:transform-none">
         <WhatsAppIcon className="h-5 w-5 sm:h-6 sm:w-6" />
+        <span className="text-sm font-bold leading-none">WhatsApp</span>
       </span>
     </a>
   );

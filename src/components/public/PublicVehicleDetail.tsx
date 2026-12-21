@@ -27,6 +27,10 @@ import {
   auctionPublicPriceDisclaimer,
 } from "@/lib/public-price-mode";
 import { importCalculatorHref } from "@/lib/auctions/calculator-link";
+import {
+  formatQuoteUsd,
+  parseQuoteBreakdown,
+} from "@/lib/vehicles/quote-breakdown";
 import { EligibilityBadge } from "@/components/public/EligibilityBadge";
 import { PaymentStages } from "@/components/public/PaymentStages";
 import { SaleCountdown } from "@/components/public/SaleCountdown";
@@ -80,6 +84,10 @@ export function PublicVehicleDetail({
   ].filter((item): item is { label: string; value: string } => Boolean(item.value));
 
   const auctionFacts = auctionDetailFacts(vehicle.mileage, vehicle.mileageUnit, auctionRunAndDrive);
+  // Conversión (2026-12-21): la ficha lidera con el desglose y el TOTAL
+  // puesto en RD guardados en la descripción; el WhatsApp va justo debajo
+  // del total. Sin desglose válido se mantiene el precio de subasta.
+  const quote = auctionListing ? parseQuoteBreakdown(description) : null;
 
   if (auctionListing) return (
     <article className="section-light bg-[#f5f6f7] py-6 text-[#08090b] lg:py-12">
@@ -101,18 +109,62 @@ export function PublicVehicleDetail({
             <div className="mt-3">
               <EligibilityBadge vehicle={vehicle} variant="detail" />
             </div>
-            {price.label ? (
-              <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a8d91]">
-                {price.label}
-              </p>
-            ) : null}
-            <p className={`${price.label ? "mt-1" : "mt-6"} text-3xl font-bold tracking-tight`}>{price.primary}</p>
-            {auctionFacts ? <p className="mt-2 text-xs text-[#676a70]">{auctionFacts}</p> : null}
-            <p className="mt-3 text-xs leading-relaxed text-[#676a70]">
-              {hasAuctionPrice
-                ? AUCTION_PRICE_NOTE
-                : "Precio estimado. La cotización final se confirma por WhatsApp según el lote y el día de la subasta."}
-            </p>
+            {quote ? (
+              <>
+                <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-[#128c4b]">
+                  Total estimado puesto en RD
+                </p>
+                <p className="mt-1 text-3xl font-bold tracking-tight">
+                  {formatQuoteUsd(quote.totalUsd)}
+                </p>
+                {hasAuctionPrice ? (
+                  <p className="mt-1 text-sm text-[#676a70]">
+                    Puja actual: {price.primary}
+                  </p>
+                ) : null}
+                {auctionFacts ? <p className="mt-2 text-xs text-[#676a70]">{auctionFacts}</p> : null}
+                {quote.lines.length ? (
+                  <dl className="mt-4 divide-y divide-[#eef0f3] border-y border-[#eef0f3]">
+                    {quote.lines.map((line) => (
+                      <div key={line.key} className="flex items-baseline justify-between gap-3 py-2 text-sm">
+                        <dt className="text-[#676a70]">{line.label}</dt>
+                        <dd className="font-semibold text-[#08090b]">{formatQuoteUsd(line.amountUsd)}</dd>
+                      </div>
+                    ))}
+                    <div className="flex items-baseline justify-between gap-3 py-2 text-sm">
+                      <dt className="font-bold text-[#08090b]">Total puesto en RD</dt>
+                      <dd className="font-bold text-[#08090b]">{formatQuoteUsd(quote.totalUsd)}</dd>
+                    </div>
+                  </dl>
+                ) : null}
+                {quote.marketUsd ? (
+                  <p className="mt-3 text-xs leading-relaxed text-[#676a70]">
+                    Valor de mercado estimado en RD: {formatQuoteUsd(quote.marketUsd)}
+                    {quote.benefitUsd ? (
+                      <> · Beneficio estimado: {formatQuoteUsd(quote.benefitUsd)}</>
+                    ) : null}
+                  </p>
+                ) : null}
+                <p className="mt-2 text-xs leading-relaxed text-[#676a70]">
+                  Total estimado con el desglose de esta ficha. La cotización final se confirma por WhatsApp según el lote y el día de la subasta.
+                </p>
+              </>
+            ) : (
+              <>
+                {price.label ? (
+                  <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a8d91]">
+                    {price.label}
+                  </p>
+                ) : null}
+                <p className={`${price.label ? "mt-1" : "mt-6"} text-3xl font-bold tracking-tight`}>{price.primary}</p>
+                {auctionFacts ? <p className="mt-2 text-xs text-[#676a70]">{auctionFacts}</p> : null}
+                <p className="mt-3 text-xs leading-relaxed text-[#676a70]">
+                  {hasAuctionPrice
+                    ? AUCTION_PRICE_NOTE
+                    : "Precio estimado. La cotización final se confirma por WhatsApp según el lote y el día de la subasta."}
+                </p>
+              </>
+            )}
             <div className="mt-6 flex flex-col gap-3">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-sm font-semibold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar por WhatsApp</a>
               <Link href={importCalculatorHref(vehicle)} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#08090b] px-4 text-center text-sm font-semibold text-white transition hover:bg-[#191919]">Ver costo total estimado puesto en RD</Link>

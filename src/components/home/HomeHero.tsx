@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calculator } from "lucide-react";
 import { PageContainer } from "@/components/public/layout";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
+import { whatsappHref } from "@/lib/site";
 import {
   HomeImportSearch,
   type ImportSearchOptions,
@@ -18,8 +20,8 @@ export function HomeHero({
   stats,
 }: {
   searchOptions: ImportSearchOptions;
-  /** Inventario en vivo: conteo de oportunidades y menor precio de subasta. */
-  stats?: { count: number; minPriceLabel: string | null };
+  /** Inventario en vivo: conteo de oportunidades publicadas. */
+  stats?: { count: number };
 }) {
   return (
     <section
@@ -46,6 +48,17 @@ export function HomeHero({
           Importa tu vehículo desde EE. UU. a República Dominicana
         </p>
         <HomeImportSearch options={searchOptions} />
+        <a
+          href={whatsappHref(
+            "Hola Valcron, quiero cotizar la importación de un vehículo.",
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-auto mt-4 flex min-h-12 w-full max-w-[42rem] items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-sm font-bold text-white transition hover:bg-[#0e703c] sm:min-h-14 sm:text-base"
+        >
+          <WhatsAppIcon className="h-5 w-5 shrink-0" />
+          Cotizar por WhatsApp
+        </a>
         <div className="mx-auto mt-4 grid w-full max-w-[42rem] grid-cols-2 gap-2.5 sm:gap-4">
           <Link
             href="/subastas"
@@ -69,11 +82,9 @@ export function HomeHero({
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#128c4b]" />
             </span>
             {stats.count} oportunidades en subasta ahora
-            {stats.minPriceLabel ? (
-              <span className="font-bold text-[#b3540e]">
-                · desde {stats.minPriceLabel}
-              </span>
-            ) : null}
+            <span className="font-bold text-[#b3540e]">
+              · total puesto en RD en cada ficha
+            </span>
           </p>
         ) : null}
       </PageContainer>

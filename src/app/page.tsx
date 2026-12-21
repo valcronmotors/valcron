@@ -10,7 +10,6 @@ import { HomeBrandCarousel } from "@/components/home/HomeBrandCarousel";
 import { HomeBenefits } from "@/components/home/HomeBenefits";
 import { PaymentStagesSection } from "@/components/public/PaymentStages";
 import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
-import { auctionPriceLabel } from "@/lib/auction-price";
 import { HomeModelSpotlight } from "@/components/home/HomeModelSpotlight";
 import type { ImportSearchOptions } from "@/components/home/HomeImportSearch";
 import { loadAuctionCatalogVehicles } from "@/lib/public-inventory";
@@ -77,14 +76,10 @@ export default async function Home() {
   const auctions = await loadAuctionCatalogVehicles();
   const searchOptions = buildSearchOptions(auctions.data);
   const liveAuctions = filterAuctionCatalogVehicles(auctions.data);
-  const pricedAuctions = liveAuctions
-    .map((vehicle) => vehicle.pricing.auctionPriceUsd ?? 0)
-    .filter((price) => price > 0);
+  // Sin «desde US$…»: el menor precio de subasta (una puja de US$1) no es un
+  // precio de compra y destruía la confianza (auditoría 2026-12-21).
   const heroStats = {
     count: liveAuctions.length,
-    minPriceLabel: pricedAuctions.length
-      ? auctionPriceLabel(Math.min(...pricedAuctions))
-      : null,
   };
 
   return (

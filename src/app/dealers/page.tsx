@@ -107,6 +107,17 @@ export default function DealersPage() {
         subtitle="Compra en las subastas de EE. UU. al precio de subasta y quédate con el margen que hoy se lleva el importador. Valcron gestiona todo el proceso; el vehículo y el margen son tuyos."
         image={PAGE_HERO_IMAGES.importacion}
         imageAlt={PAGE_HERO_ALTS.importacion}
+        cta={
+          <a
+            href={whatsappHref("Quiero importar para mi dealer")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-6 text-sm font-bold text-white transition hover:bg-[#0e703c]"
+          >
+            <WhatsAppIcon className="h-5 w-5 shrink-0" />
+            Cotizar por WhatsApp
+          </a>
+        }
       />
 
       <Section className="section-light bg-white">
