@@ -54,7 +54,6 @@ export function FeaturedInventory({
                 vehicle={vehicle}
                 tone="light"
                 compact
-                actionLabel="Ver detalles"
               />
             ))}
           </VehicleCarousel>

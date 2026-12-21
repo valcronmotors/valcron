@@ -2,12 +2,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageContainer, Section } from "@/components/public/layout";
 import { VehiclePhoto } from "@/components/shared/VehiclePhoto";
-import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { EligibilityBadge } from "@/components/public/EligibilityBadge";
 import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
 import { saleDateInfo } from "@/lib/auctions/sale-date";
 import {
-  buildVehicleWhatsAppUrl,
   displayVehiclePrice,
   formatMileage,
   formatPublicVehicleModel,
@@ -50,7 +48,7 @@ function compareFeatured(a: PublicVehicle, b: PublicVehicle): number {
 /**
  * Home — Inventario destacado: 12 vehículos de subasta ordenados por señal
  * (subasta próxima, precio, millaje), tarjeta con foto grande, sello
- * «PRECIO EN SUBASTA», precio, millaje y doble salida: ficha y WhatsApp.
+ * «PRECIO EN SUBASTA», precio, millaje y un solo botón a la ficha.
  */
 export function HomeFeaturedList({
   vehicles,
@@ -124,7 +122,7 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
       <Link
         href={href}
         className="relative block aspect-[4/3] overflow-hidden bg-[#f3f4f6]"
-        aria-label={`Ver detalles de ${title || "este vehículo"}`}
+        aria-label={`Ver costo total de ${title || "este vehículo"}`}
       >
         <VehiclePhoto
           src={cover}
@@ -140,7 +138,9 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
       </Link>
       <div className="flex flex-1 flex-col px-5 py-4">
         <h3 className="font-display text-lg font-bold tracking-tight text-[#111111]">
-          {title || "Vehículo"}
+          <Link href={href} className="transition hover:opacity-75">
+            {title || "Vehículo"}
+          </Link>
         </h3>
         {quote ? (
           <>
@@ -179,24 +179,16 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
         <div className="mt-2">
           <EligibilityBadge vehicle={vehicle} />
         </div>
-        <div className="mt-auto grid grid-cols-[1fr_auto] gap-2 pt-4">
+        {/* Simplificación 2026-12-21: un solo botón por tarjeta, como en
+            /subastas; la foto ya enlaza a la ficha. */}
+        <div className="mt-auto pt-4">
           <Link
             href={href}
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#08090b] px-4 text-sm font-semibold text-white transition hover:bg-[#191919]"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#08090b] px-4 text-sm font-semibold text-white transition hover:bg-[#191919]"
           >
-            Ver detalles
+            Ver costo total
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <a
-            href={buildVehicleWhatsAppUrl(vehicle)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#128c4b] px-4 text-sm font-semibold text-white transition hover:bg-[#0e703c]"
-            aria-label={`Cotizar ${title || "este vehículo"} por WhatsApp`}
-          >
-            <WhatsAppIcon className="h-4 w-4" />
-            Cotizar
-          </a>
         </div>
       </div>
     </article>

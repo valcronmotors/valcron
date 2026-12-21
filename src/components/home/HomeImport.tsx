@@ -36,6 +36,17 @@ export function HomeImport() {
       id="importacion-por-encargo"
     >
       <PageContainer>
+        <HomeImportContent />
+      </PageContainer>
+    </Section>
+  );
+}
+
+/** Contenido sin el envoltorio de sección, para reusarlo en el acordeón
+ *  final de la home (simplificación 2026-12-21). */
+export function HomeImportContent() {
+  return (
+    <>
         <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#a54d1c]">
           De la búsqueda a tu entrega
         </p>
@@ -84,7 +95,6 @@ export function HomeImport() {
         <p className="mt-3 text-xs text-[#676a70]">
           Alcance, disponibilidad y costos sujetos a cotización final.
         </p>
-      </PageContainer>
-    </Section>
+    </>
   );
 }

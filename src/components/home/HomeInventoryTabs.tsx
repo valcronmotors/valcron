@@ -60,7 +60,7 @@ export function HomeInventoryTabs({
               <div className="-mx-[var(--page-gutter)] px-[var(--page-gutter)] xl:mx-0 xl:px-0">
                 <VehicleCarousel speedSeconds={64} autoplay={active === "auction"}>
                   {items.map((vehicle) => (
-                    <VehicleCard key={vehicle.id} vehicle={vehicle} tone="light" compact actionLabel="Ver detalles" />
+                    <VehicleCard key={vehicle.id} vehicle={vehicle} tone="light" compact />
                   ))}
                 </VehicleCarousel>
               </div>

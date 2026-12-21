@@ -3,12 +3,14 @@ import { HomeFeaturedList } from "@/components/home/HomeFeaturedList";
 import { HomeFinalCta } from "@/components/home/HomeFinalCta";
 import { HomeTrust } from "@/components/home/HomeTrust";
 import HomeTeam from "@/components/public/HomeTeam";
-import { HomeImport } from "@/components/home/HomeImport";
+import { HomeImportContent } from "@/components/home/HomeImport";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeCredentials } from "@/components/home/HomeCredentials";
 import { HomeBrandCarousel } from "@/components/home/HomeBrandCarousel";
 import { HomeBenefits } from "@/components/home/HomeBenefits";
-import { PaymentStagesSection } from "@/components/public/PaymentStages";
+import { PaymentStages } from "@/components/public/PaymentStages";
+import { InfoAccordion } from "@/components/public/InfoAccordion";
+import { PageContainer, Section, SectionHeader } from "@/components/public/layout";
 import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
 import { HomeModelSpotlight } from "@/components/home/HomeModelSpotlight";
 import type { ImportSearchOptions } from "@/components/home/HomeImportSearch";
@@ -91,12 +93,45 @@ export default async function Home() {
         <HomeFeaturedList vehicles={auctions.data} error={auctions.error} />
         <HomeCredentials />
         <HomeBenefits />
-        <HomeImport />
-        <PaymentStagesSection />
         <HomeModelSpotlight />
         <HomeFinalCta />
         <HomeTrust />
         <HomeTeam />
+        {/* Simplificación 2026-12-21: las secciones largas de proceso van
+            en un acordeón colapsado al final de la home; arriba mandan el
+            hero, las ventajas cortas y los vehículos destacados. */}
+        <Section className="section-light bg-[#f7f8fa]" tight>
+          <PageContainer>
+            <SectionHeader
+              kicker="Más información"
+              title="Cómo importar con Valcron"
+              subtitle="El proceso completo y los pagos por etapas, para cuando los quieras leer."
+            />
+            <div className="mt-8">
+              <InfoAccordion
+                items={[
+                  {
+                    title: "Importación por encargo, paso a paso",
+                    content: <HomeImportContent />,
+                  },
+                  {
+                    title: "Así pagas tu importación, por etapas",
+                    content: (
+                      <>
+                        <p className="text-sm leading-relaxed text-[#676a70]">
+                          Sin pagos a ciegas: cada etapa se paga cuando toca y cubre exactamente lo que dice.
+                        </p>
+                        <div className="mt-5">
+                          <PaymentStages variant="compact" withImages />
+                        </div>
+                      </>
+                    ),
+                  },
+                ]}
+              />
+            </div>
+          </PageContainer>
+        </Section>
       </main>
     </>
   );

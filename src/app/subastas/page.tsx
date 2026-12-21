@@ -4,6 +4,7 @@ import { PageContainer, Section, SectionHeader } from "@/components/public/layou
 import { PageHero } from "@/components/public/PageHero";
 import { CatalogSkeleton } from "@/components/public/InventorySkeleton";
 import { VehicleCatalog, type CatalogFilters } from "@/components/public/VehicleCatalog";
+import { InfoAccordion } from "@/components/public/InfoAccordion";
 import { VisualStepSequence } from "@/components/public/VisualStory";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { EDITORIAL } from "@/lib/editorial-media";
@@ -151,50 +152,65 @@ export default function SubastasPage({
         </PageContainer>
       </Section>
 
+      {/* Simplificación 2026-12-21: los bloques largos van en un acordeón
+          colapsado al final; el listado de vehículos manda en la página. */}
       <Section className="section-light bg-white" tight>
         <PageContainer>
           <SectionHeader
-            kicker="Proceso visual"
-            title="De la búsqueda al cierre"
-            subtitle="Así te acompañamos, paso a paso."
+            kicker="Más información"
+            title="Proceso y plataformas"
+            subtitle="El detalle, para cuando lo quieras leer."
           />
-          <VisualStepSequence steps={STEPS} tone="light" />
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/solicitar-vehiculo" className="btn-primary">
-              Solicitar vehículo
-            </Link>
-            <a
-              href={whatsappHref("Hola, quiero información sobre oportunidades de subasta.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              WhatsApp
-            </a>
-          </div>
-        </PageContainer>
-      </Section>
-
-      <Section className="section-light bg-[#f7f8fa]" tight>
-        <PageContainer>
-          <SectionHeader
-            kicker="Plataformas"
-            title="Copart e IAA como referencia"
-            subtitle={`${SITE.shortName} no es socio, partner ni afiliado de esas compañías.`}
-          />
-          <div className="mt-8 grid gap-3 md:grid-cols-2">
-            {PLATFORMS.map((item) => (
-              <article
-                key={item.name}
-                className="border border-[#e4e6ea] bg-white p-5 md:p-6"
-                style={{ borderRadius: "var(--radius-card)" }}
-              >
-                <p className="kicker !text-[#676a70]">Plataforma</p>
-                <h3 className="mt-2 font-display text-xl font-semibold text-[#08090b]">{item.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#676a70]">{item.copy}</p>
-              </article>
-            ))}
+          <div className="mt-8">
+            <InfoAccordion
+              items={[
+                {
+                  title: "¿Cómo funciona la compra en subasta?",
+                  content: (
+                    <>
+                      <VisualStepSequence steps={STEPS} tone="light" />
+                      <div className="mt-8 flex flex-wrap gap-3">
+                        <Link href="/solicitar-vehiculo" className="btn-primary">
+                          Solicitar vehículo
+                        </Link>
+                        <a
+                          href={whatsappHref("Hola, quiero información sobre oportunidades de subasta.")}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-whatsapp"
+                        >
+                          <WhatsAppIcon className="h-4 w-4" />
+                          Cotizar por WhatsApp
+                        </a>
+                      </div>
+                    </>
+                  ),
+                },
+                {
+                  title: "Copart e IAA como referencia",
+                  content: (
+                    <>
+                      <p className="text-sm leading-relaxed text-[#676a70]">
+                        {SITE.shortName} no es socio, partner ni afiliado de esas compañías.
+                      </p>
+                      <div className="mt-5 grid gap-3 md:grid-cols-2">
+                        {PLATFORMS.map((item) => (
+                          <article
+                            key={item.name}
+                            className="border border-[#e4e6ea] bg-white p-5 md:p-6"
+                            style={{ borderRadius: "var(--radius-card)" }}
+                          >
+                            <p className="kicker !text-[#676a70]">Plataforma</p>
+                            <h3 className="mt-2 font-display text-xl font-semibold text-[#08090b]">{item.name}</h3>
+                            <p className="mt-2 text-sm leading-relaxed text-[#676a70]">{item.copy}</p>
+                          </article>
+                        ))}
+                      </div>
+                    </>
+                  ),
+                },
+              ]}
+            />
           </div>
         </PageContainer>
       </Section>

@@ -424,7 +424,6 @@ export function VehicleCatalog({
                 key={vehicle.id}
                 vehicle={vehicle}
                 tone="light"
-                actionLabel="Ver detalles"
               />
             ))}
           </div>

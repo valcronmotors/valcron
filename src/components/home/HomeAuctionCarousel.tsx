@@ -49,7 +49,6 @@ export function HomeAuctionCarousel({
                     vehicle={vehicle}
                     tone="light"
                     compact
-                    actionLabel="Ver oportunidad"
                   />
                 ))}
               </VehicleCarousel>

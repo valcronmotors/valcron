@@ -3,9 +3,7 @@
 import Link from "next/link";
 import { useDisplayCurrency } from "@/components/public/CurrencyProvider";
 import { VehiclePhoto } from "@/components/shared/VehiclePhoto";
-import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import {
-  buildVehicleWhatsAppUrl,
   displayVehiclePrice,
   formatMileage,
   formatPublicVehicleModel,
@@ -13,7 +11,6 @@ import {
 } from "@/lib/vehicles/vehicle-formatters";
 import { publicListingBadge } from "@/lib/vehicles/vehicle-status";
 import { vehiclePath } from "@/lib/vehicles/vehicle-slugs";
-import { importCalculatorHref } from "@/lib/auctions/calculator-link";
 import { saleDateInfo } from "@/lib/auctions/sale-date";
 import {
   formatQuoteUsd,
@@ -27,12 +24,10 @@ export function VehicleCard({
   vehicle,
   tone = "light",
   compact = false,
-  actionLabel,
 }: {
   vehicle: PublicVehicle;
   tone?: "dark" | "light";
   compact?: boolean;
-  actionLabel?: string;
 }) {
   const { currency } = useDisplayCurrency();
   const badge = publicListingBadge(vehicle);
@@ -53,8 +48,6 @@ export function VehicleCard({
     .filter(Boolean)
     .slice(0, 3);
   const showBadge = Boolean(badge?.label);
-  const whatsapp = buildVehicleWhatsAppUrl(vehicle);
-  const primaryLabel = actionLabel ?? "Ver detalles";
   const isAuction = vehicle.listingKind === "auction";
   const sale = isAuction ? saleDateInfo(vehicle.auction?.saleDate) : null;
   // Conversión (2026-12-21): la tarjeta lidera con el TOTAL puesto en RD del
@@ -77,7 +70,9 @@ export function VehicleCard({
       }`}
       style={{ borderRadius: "1rem" }}
     >
-      <div
+      <Link
+        href={href}
+        aria-label={`Ver costo total de ${title || "este vehículo"}`}
         className={`vehicle-card-media relative block aspect-[4/3] overflow-hidden ${
           light ? "bg-[#f3f4f6]" : "bg-[#12141a]"
         }`}
@@ -121,7 +116,7 @@ export function VehicleCard({
             </div>
           </div>
         ) : null}
-      </div>
+      </Link>
 
       <div
         className={`flex flex-1 flex-col text-center ${compact ? "px-4 pb-4 pt-3.5" : "px-5 pb-5 pt-4"} ${
@@ -145,7 +140,9 @@ export function VehicleCard({
               : "text-[1.35rem] sm:text-[1.45rem]"
           }`}
         >
-          {title || "Vehículo"}
+          <Link href={href} className="transition hover:opacity-75">
+            {title || "Vehículo"}
+          </Link>
         </h3>
 
         {trim ? (
@@ -202,7 +199,10 @@ export function VehicleCard({
           </p>
         ) : null}
 
-        <div className={`mt-auto grid gap-2.5 ${compact ? "pt-3.5" : "pt-4"}`}>
+        {/* Simplificación 2026-12-21: UN solo botón por tarjeta. La foto y
+            el título también llevan a la ficha; el WhatsApp de la página es
+            el flotante, no uno por vehículo. */}
+        <div className={`mt-auto ${compact ? "pt-3.5" : "pt-4"}`}>
           <Link
             href={href}
             className={
@@ -211,36 +211,8 @@ export function VehicleCard({
                 : "inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#08090b] transition hover:bg-[#ececec]"
             }
           >
-            {primaryLabel}
+            Ver costo total
           </Link>
-          <a
-            href={whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={
-              light
-                ? "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-sm font-semibold text-white transition hover:bg-[#0e703c]"
-                : "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/30 px-4 text-sm font-semibold text-white transition hover:border-white"
-            }
-          >
-            <WhatsAppIcon className="h-4 w-4" />
-            {vehicle.listingKind === "auction" ||
-            vehicle.availability === "auction"
-              ? "Cotiza por WhatsApp"
-              : "Cotizar este vehículo"}
-          </a>
-          {isAuction ? (
-            <Link
-              href={importCalculatorHref(vehicle)}
-              className={
-                light
-                  ? "inline-flex min-h-11 w-full items-center justify-center px-4 text-[13px] font-semibold text-[#a54d1c] underline-offset-4 transition hover:underline"
-                  : "inline-flex min-h-11 w-full items-center justify-center px-4 text-[13px] font-semibold text-white underline-offset-4 transition hover:underline"
-              }
-            >
-              Ver costo total estimado puesto en RD
-            </Link>
-          ) : null}
         </div>
       </div>
     </article>

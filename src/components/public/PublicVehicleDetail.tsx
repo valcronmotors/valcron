@@ -32,7 +32,6 @@ import {
   parseQuoteBreakdown,
 } from "@/lib/vehicles/quote-breakdown";
 import { EligibilityBadge } from "@/components/public/EligibilityBadge";
-import { PaymentStages } from "@/components/public/PaymentStages";
 import { SaleCountdown } from "@/components/public/SaleCountdown";
 import type { PublicVehicle } from "@/types/vehicle";
 
@@ -169,10 +168,11 @@ export function PublicVehicleDetail({
                 </p>
               </>
             )}
-            <div className="mt-6 flex flex-col gap-3">
+            {/* Simplificación 2026-12-21: UNA sola acción principal en la
+                ficha. El desglose ya está en este panel; el formulario queda
+                como enlace de texto discreto al final de la ficha. */}
+            <div className="mt-6">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-sm font-semibold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar por WhatsApp</a>
-              <Link href={importCalculatorHref(vehicle)} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#08090b] px-4 text-center text-sm font-semibold text-white transition hover:bg-[#191919]">Ver costo total estimado puesto en RD</Link>
-              <Link href="/solicitar-vehiculo" className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-[#d8dbe0] bg-white px-4 text-center text-sm font-semibold text-[#08090b] transition hover:border-[#08090b]">Formulario de consulta</Link>
             </div>
             <div className="mt-6 rounded-xl border border-[#eef0f3] bg-[#f8f9fa] px-4 py-4">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a8d91]">Ubicación / Envío</p>
@@ -204,7 +204,10 @@ export function PublicVehicleDetail({
           </section>
         ) : null}
 
-        {description ? (
+        {/* Con desglose válido, la «Descripción» guardada es la propia
+            cotización y duplicaría el panel de arriba: no se repite. Sin
+            desglose, la descripción es el contenido de respaldo. */}
+        {description && !quote ? (
           <section className="mt-12 max-w-3xl">
             <h2 className="font-display text-2xl font-bold tracking-tight text-[#08090b]">
               Descripción
@@ -213,17 +216,23 @@ export function PublicVehicleDetail({
           </section>
         ) : null}
 
-        <section className="mt-12 max-w-3xl">
-          <h2 className="font-display text-2xl font-bold tracking-tight text-[#08090b]">
-            Así pagas tu importación, por etapas
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#676a70]">
-            Sin pagos a ciegas: cada etapa se paga cuando toca y cubre exactamente lo que dice.
-          </p>
-          <div className="mt-5">
-            <PaymentStages variant="full" />
-          </div>
-        </section>
+        {/* Simplificación 2026-12-21: fuera la prosa de etapas (ya vive en
+            el desglose y la calculadora); se conserva el aviso en 1 línea. */}
+        <p className="mt-12 max-w-3xl text-sm leading-relaxed text-[#3a3d42]">
+          <strong className="font-semibold text-[#08090b]">Lo que nunca pagas:</strong>{" "}
+          cargos que no estén en tu cotización aprobada. Si un costo cambia, se
+          te avisa antes, no después.
+        </p>
+
+        <p className="mt-8 text-sm text-[#676a70]">
+          ¿Prefieres que te llamemos?{" "}
+          <Link
+            href="/solicitar-vehiculo"
+            className="font-semibold text-[#08090b] underline-offset-4 hover:underline"
+          >
+            Escríbenos por el formulario
+          </Link>
+        </p>
       </div>
     </article>
   );
@@ -343,7 +352,7 @@ export function PublicVehicleDetail({
                 className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#d8dbe0] bg-white text-sm font-semibold text-[#08090b] transition hover:border-[#08090b]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                Cotizar este vehículo
+                Cotizar por WhatsApp
               </a>
               {canFinance ? (
                 <Link
@@ -436,7 +445,7 @@ export function PublicVehicleDetail({
                 className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#d8dbe0] px-5 text-sm font-semibold text-[#08090b] transition hover:border-[#08090b]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                Cotizar este vehículo
+                Cotizar por WhatsApp
               </a>
             </div>
             <QuoteForm
