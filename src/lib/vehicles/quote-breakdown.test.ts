@@ -78,6 +78,7 @@ describe("parseQuoteBreakdown", () => {
   it("extrae el total del formato A (total 16,626 verificado en la ficha)", () => {
     const quote = parseQuoteBreakdown(FORMAT_A);
     expect(quote?.totalUsd).toBe(16626);
+    expect(quote?.purchaseUsd).toBe(10003);
     expect(quote?.marketUsd).toBe(23900);
     expect(quote?.benefitUsd).toBe(7274);
     expect(quote?.lines).toHaveLength(6);
@@ -88,6 +89,7 @@ describe("parseQuoteBreakdown", () => {
   it("extrae el total del formato B (total 14,682 verificado en la ficha)", () => {
     const quote = parseQuoteBreakdown(FORMAT_B);
     expect(quote?.totalUsd).toBe(14682);
+    expect(quote?.purchaseUsd).toBe(400);
     expect(quote?.marketUsd).toBe(43000);
     expect(quote?.benefitUsd).toBe(28318);
     expect(quote?.lines).toHaveLength(6);
@@ -96,6 +98,7 @@ describe("parseQuoteBreakdown", () => {
   it("extrae el total del formato C (total 38,425 verificado en la ficha)", () => {
     const quote = parseQuoteBreakdown(FORMAT_C);
     expect(quote?.totalUsd).toBe(38425);
+    expect(quote?.purchaseUsd).toBe(26500);
     expect(quote?.marketUsd).toBe(47000);
     expect(quote?.benefitUsd).toBe(8575);
     expect(quote?.lines).toHaveLength(6);

@@ -117,7 +117,11 @@ export function PublicVehicleDetail({
                 <p className="mt-1 text-3xl font-bold tracking-tight">
                   {formatQuoteUsd(quote.totalUsd)}
                 </p>
-                {hasAuctionPrice ? (
+                {quote.purchaseUsd && quote.purchaseUsd > 0 ? (
+                  <p className="mt-1 text-sm text-[#676a70]">
+                    Puja actual: {formatQuoteUsd(quote.purchaseUsd)}
+                  </p>
+                ) : hasAuctionPrice ? (
                   <p className="mt-1 text-sm text-[#676a70]">
                     Puja actual: {price.primary}
                   </p>

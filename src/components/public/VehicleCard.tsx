@@ -63,8 +63,8 @@ export function VehicleCard({
   const quote = isAuction ? parseQuoteBreakdown(vehicle.description) : null;
   const primaryPrice = quote ? formatQuoteUsd(quote.totalUsd) : price.primary;
   const secondaryPrice = quote
-    ? price.primary
-      ? `Puja actual: ${price.primary}`
+    ? quote.purchaseUsd && quote.purchaseUsd > 0
+      ? `Puja actual: ${formatQuoteUsd(quote.purchaseUsd)}`
       : undefined
     : price.secondary;
 

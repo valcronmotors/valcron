@@ -150,8 +150,10 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
             <p className="mt-0.5 font-display text-[1.55rem] font-bold leading-none tracking-tight text-[#111111]">
               {formatQuoteUsd(quote.totalUsd)}
             </p>
-            {hasPrice ? (
-              <p className="mt-1 text-xs text-[#8a8d91]">Puja actual: {price.primary}</p>
+            {quote.purchaseUsd && quote.purchaseUsd > 0 ? (
+              <p className="mt-1 text-xs text-[#8a8d91]">
+                Puja actual: {formatQuoteUsd(quote.purchaseUsd)}
+              </p>
             ) : null}
           </>
         ) : hasPrice ? (

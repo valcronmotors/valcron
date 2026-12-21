@@ -29,6 +29,9 @@ export interface QuoteBreakdownLine {
 export interface QuoteBreakdown {
   lines: QuoteBreakdownLine[];
   totalUsd: number;
+  /** Costo del vehículo según el propio desglose (la «puja actual» coherente
+   *  con la cotización impresa; el precio público suelto puede diferir). */
+  purchaseUsd: number | null;
   marketUsd: number | null;
   benefitUsd: number | null;
 }
@@ -141,7 +144,13 @@ export function parseQuoteBreakdown(
     amountUsd: found.get(key) as number,
   }));
 
-  return { lines, totalUsd: total, marketUsd: market, benefitUsd: benefit };
+  return {
+    lines,
+    totalUsd: total,
+    purchaseUsd: found.get("purchase") ?? null,
+    marketUsd: market,
+    benefitUsd: benefit,
+  };
 }
 
 /** «US$16,626» con el mismo formato de los demás precios públicos. */
