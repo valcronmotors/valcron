@@ -7,8 +7,10 @@ import type { PublicVehicle } from "@/types/vehicle";
  * - Título no junk (junk, parts-only, certificado de destrucción o no
  *   reparable nunca reciben el sello).
  * - Año dentro de la regla de 5 años de RD para vehículos de pasajeros.
- * - Sin volante a la derecha: el VIN que comienza con «J» es de mercado
- *   japonés (volante a la derecha); sin VIN verificable no se otorga el sello.
+ * - Sin VIN verificable no se otorga el sello. (El VIN que comienza con «J»
+ *   solo indica fabricación en Japón: los vehículos de Copart EE. UU. son de
+ *   mercado americano, volante a la izquierda — regla corregida el
+ *   2026-12-21 por orden de Gabriel; no se marca como mercado japonés.)
  *
  * Devuelve "unknown" cuando falta un dato para verificar: en ese caso no se
  * muestra sello ni aviso, porque no se puede afirmar ninguna de las dos cosas.
@@ -49,8 +51,6 @@ export function publicImportEligibility(
   const vin = (vehicle.vin ?? "").trim().toUpperCase();
   if (!vin) {
     unknown = true;
-  } else if (vin.startsWith("J")) {
-    reasons.push("Vehículo de mercado japonés (volante a la derecha): no se matricula en RD.");
   }
 
   if (reasons.length) return { status: "ineligible", reasons };
