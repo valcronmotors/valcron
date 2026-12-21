@@ -5,7 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { PublicExperience } from "@/components/public/PublicExperience";
 import { SITE } from "@/lib/site";
-import { ADSENSE_BOOTSTRAP, GOOGLE_ADS_ID, GOOGLE_TAG_BOOTSTRAP } from "@/lib/google-tags";
+import { ADSENSE_BOOTSTRAP, GOOGLE_ADS_ID, GOOGLE_ANALYTICS_BOOTSTRAP, GOOGLE_TAG_BOOTSTRAP } from "@/lib/google-tags";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -76,6 +76,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           id="google-ads-loader"
           strategy="afterInteractive"
           src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+        />
+        <Script
+          id="google-analytics-config"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: GOOGLE_ANALYTICS_BOOTSTRAP }}
         />
         <Script
           id="google-adsense-loader"

@@ -1,4 +1,17 @@
 export const GOOGLE_ADS_ID = "AW-18548302229";
+export const GOOGLE_ANALYTICS_ID = "G-RTZC7WHJEC";
+
+// GA4 se configura aparte del bootstrap de Ads (cuyos eventos están fijados
+// por pruebas): reutiliza el mismo gtag/dataLayer ya inicializado en el head.
+export const GOOGLE_ANALYTICS_BOOTSTRAP = `
+(function () {
+  if (window.__valcronGa4Initialized) return;
+  window.__valcronGa4Initialized = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('config', '${GOOGLE_ANALYTICS_ID}');
+})();
+`;
 export const WHATSAPP_CONVERSION_DESTINATION =
   "AW-18548302229/lW0OCPrd268dEJXDwoxF";
 export const ADSENSE_CLIENT = "ca-pub-7804080664715961";

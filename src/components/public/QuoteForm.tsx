@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { attributionPayload } from "@/lib/attribution";
+import { trackGaEvent } from "@/lib/ga-events";
 import { SITE } from "@/lib/site";
 
 const fieldClass = "field-input";
@@ -85,6 +86,7 @@ export function QuoteForm({
         return;
       }
       setSent(true);
+      trackGaEvent("generate_lead", { method: "website_form" });
     } catch {
       setError("No se pudo enviar la solicitud. Intenta de nuevo.");
     } finally {

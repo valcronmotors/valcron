@@ -36,6 +36,7 @@ import {
 } from "@/lib/import-tax-table";
 import { decodeImportVin } from "@/lib/import-vin";
 import { formatDecimal } from "@/lib/money";
+import { trackGaEvent } from "@/lib/ga-events";
 import { whatsappHref } from "@/lib/site";
 
 const inputClass =
@@ -96,6 +97,14 @@ function CandidateCard({
   const result = estimateImport(v),
     preview = previewImportCosts(v),
     manual = v.taxMode === "manual";
+  const gaTotal = result?.totalUsd;
+  const gaTracked = useRef(false);
+  useEffect(() => {
+    if (!gaTracked.current && typeof gaTotal === "number" && Number.isFinite(gaTotal) && gaTotal > 0) {
+      gaTracked.current = true;
+      trackGaEvent("calculator_used", { total_usd: Math.round(gaTotal) });
+    }
+  }, [gaTotal]);
   const previewFees =
     Number.isFinite(v.purchaseUsd) && v.purchaseUsd > 0 && v.purchaseUsd <= 1e7
       ? auctionFeesForPrice(v.purchaseUsd, v.provider)
