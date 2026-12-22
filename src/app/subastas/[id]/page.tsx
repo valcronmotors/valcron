@@ -13,7 +13,7 @@ import { loadPublicVehicleById } from "@/lib/public-inventory";
 import { isAuctionCatalogVehicle } from "@/lib/catalogs";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, breadcrumbJsonLd, publicPageMetadata, vehicleJsonLd } from "@/lib/seo";
-import { getSimilarVehicles } from "@/lib/vehicles/adapter";
+import { getAllPublicVehicles, getSimilarVehicles } from "@/lib/vehicles/adapter";
 import {
   vehicleDisplayTitle,
   vehicleSeoDescription,
@@ -89,6 +89,17 @@ async function loadAuctionRunAndDrive(vehicle: PublicVehicle) {
 // en cada clic. La ventana de 60 s es la misma frescura ya aceptada para
 // el catálogo (un vendido puede tardar ≤60 s en reflejarse).
 export const revalidate = 60;
+
+// Sin generateStaticParams la ruta [id] se renderiza en cada request
+// aunque exporte revalidate: se prerenderizan las fichas del catálogo
+// vigente y las nuevas entran bajo demanda (dynamicParams por defecto)
+// y quedan cacheadas con la misma ventana de 60 s.
+export async function generateStaticParams() {
+  const { data } = await getAllPublicVehicles();
+  return data
+    .filter(isAuctionCatalogVehicle)
+    .map((vehicle) => ({ id: vehicle.slug }));
+}
 
 export async function generateMetadata({
   params,
