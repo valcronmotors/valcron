@@ -269,7 +269,7 @@ async function loadDetailIndex(): Promise<{ data: PublicVehicle[]; error: string
   };
 }
 
-export async function getPublicVehicleBySlug(slug: string): Promise<{
+async function loadPublicVehicleBySlug(slug: string): Promise<{
   data: PublicVehicle | null;
   error: string | null;
 }> {
@@ -297,7 +297,17 @@ export async function getPublicVehicleBySlug(slug: string): Promise<{
   return loadVehicleRowById(match.id);
 }
 
-export async function getSimilarVehicles(vehicle: PublicVehicle, limit = 4) {
+// Velocidad (2026-12-22): la ficha se sirve con ISR de 60 s, pero estas
+// lecturas de detalle corrían fuera de toda caché y cada render volvía a
+// Supabase, lo que forzaba la ruta a dinámica (no-store). Se cachean con
+// la misma ventana y tag que el catálogo público.
+export const getPublicVehicleBySlug = unstable_cache(
+  loadPublicVehicleBySlug,
+  ["public-vehicle-by-slug-v1"],
+  { revalidate: PUBLIC_INVENTORY_REVALIDATE_SECONDS, tags: [PUBLIC_INVENTORY_CACHE_TAG] },
+);
+
+async function loadSimilarVehicles(vehicle: PublicVehicle, limit = 4) {
   const supabase = createAnonClient();
   let { data, error } = await supabase
     .from("vehicles")
@@ -332,6 +342,12 @@ export async function getSimilarVehicles(vehicle: PublicVehicle, limit = 4) {
     error: null,
   };
 }
+
+export const getSimilarVehicles = unstable_cache(
+  loadSimilarVehicles,
+  ["public-similar-vehicles-v1"],
+  { revalidate: PUBLIC_INVENTORY_REVALIDATE_SECONDS, tags: [PUBLIC_INVENTORY_CACHE_TAG] },
+);
 
 export async function getPublicSitemapVehicles() {
   const supabase = tryCreateAnonClient();

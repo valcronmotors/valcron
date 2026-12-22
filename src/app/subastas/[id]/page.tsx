@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 import type { PublicVehicle } from "@/types/vehicle";
+import {
+  PUBLIC_INVENTORY_CACHE_TAG,
+  PUBLIC_INVENTORY_REVALIDATE_SECONDS,
+} from "@/lib/public-cache";
 import { createAnonClient } from "@/utils/supabase/anon";
 import { notFound, permanentRedirect } from "next/navigation";
 import { PublicVehicleDetail } from "@/components/public/PublicVehicleDetail";
@@ -51,20 +56,31 @@ async function loadVinSpecs(vehicle: PublicVehicle): Promise<VinDerivedSpecs | n
 }
 
 // RLS exposes only this approved boolean for an already-public auction vehicle.
+const loadAuctionRunAndDriveById = unstable_cache(
+  async (vehicleId: string) => {
+    const { data, error } = await createAnonClient()
+      .from("auction_public_facts")
+      .select("run_and_drive")
+      .eq("vehicle_id", vehicleId)
+      .limit(1)
+      .abortSignal(AbortSignal.timeout(5000))
+      .maybeSingle();
+    if (error) {
+      console.error("auction public run-and-drive lookup failed", error.code);
+      return false;
+    }
+    return data?.run_and_drive === true;
+  },
+  ["auction-run-and-drive-v1"],
+  {
+    revalidate: PUBLIC_INVENTORY_REVALIDATE_SECONDS,
+    tags: [PUBLIC_INVENTORY_CACHE_TAG],
+  },
+);
+
 async function loadAuctionRunAndDrive(vehicle: PublicVehicle) {
   if (!vehicle.published || vehicle.listingKind !== "auction") return false;
-  const { data, error } = await createAnonClient()
-    .from("auction_public_facts")
-    .select("run_and_drive")
-    .eq("vehicle_id", vehicle.id)
-    .limit(1)
-    .abortSignal(AbortSignal.timeout(5000))
-    .maybeSingle();
-  if (error) {
-    console.error("auction public run-and-drive lookup failed", error.code);
-    return false;
-  }
-  return data?.run_and_drive === true;
+  return loadAuctionRunAndDriveById(vehicle.id);
 }
 
 // Velocidad (2026-12-22): ISR de 60 s, alineado con la caché del catálogo
