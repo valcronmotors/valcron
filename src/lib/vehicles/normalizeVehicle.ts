@@ -172,7 +172,10 @@ export function toPublicVehicle(row: VehicleRow): PublicVehicle {
       rdPrice: numericRd,
       usdPrice: numericUsd,
       currentBid: null,
-      buyNowPrice: auctionOrigin && mode === "fixed" ? price : null,
+      // Buy It Now real (Gabriel, 2026-12-21): el modo forzado de subasta
+      // nunca es «fixed», así que el buyNowPrice salía siempre null; la señal
+      // válida es el precio fijo guardado (public_price_mode = "fixed").
+      buyNowPrice: storedFixedPrice,
       estimatedPrice: mode === "estimated" && priceVisible ? price : null,
       priceVisible,
       priceLabel: auctionPrice != null ? auctionPriceLabel(auctionPrice) : landed != null ? landedEstimateLabel(landed) : formatCustomerFacingPrice(mode, price, currency, {
@@ -187,7 +190,7 @@ export function toPublicVehicle(row: VehicleRow): PublicVehicle {
           platform: auctionHints?.platform ?? "other",
           lotNumber,
           sourceUrl: null,
-          buyNowPrice: mode === "fixed" ? price : null,
+          buyNowPrice: storedFixedPrice,
         }
       : null,
     description: publicVehicleDescription(row.description),
