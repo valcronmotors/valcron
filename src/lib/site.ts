@@ -171,6 +171,22 @@ export const HEADER_DIRECT_LINKS = [
   { href: "/contacto", label: "Contacto" },
 ] as const;
 
+/**
+ * Simplified main header menu (Gabriel, 2026-12-21): only the essentials.
+ * The logo covers home; «Guías» lives in the footer. The calculator item
+ * points straight at the import calculator.
+ */
+export const MAIN_NAV = [
+  { href: "/subastas", label: "Subastas" },
+  { href: "/calculadoras/importacion", label: "Calculadora" },
+  { href: "/dealers", label: "Para dealers" },
+  { href: "/contacto", label: "Contacto" },
+] as const;
+
+/** Generic quote message used by the header WhatsApp CTA (same as the home hero). */
+export const HEADER_WHATSAPP_MESSAGE =
+  "Hola Valcron, quiero cotizar la importación de un vehículo.";
+
 export const FOOTER_INVENTORY = [
   { href: "/subastas", label: "Oportunidades de subasta" },
   { href: "/solicitar-vehiculo", label: "Solicitar vehículo" },
