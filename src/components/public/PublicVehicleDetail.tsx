@@ -140,14 +140,33 @@ export function PublicVehicleDetail({
                     </div>
                   </dl>
                 ) : null}
-                {quote.marketUsd ? (
-                  <p className="mt-3 text-xs leading-relaxed text-[#676a70]">
-                    Valor de mercado estimado en RD: {formatQuoteUsd(quote.marketUsd)}
-                    {quote.benefitUsd ? (
-                      <> · Beneficio estimado: {formatQuoteUsd(quote.benefitUsd)}</>
+                {/* Formato fijado por Gabriel (2026-12-21): mercado y
+                    beneficio en DOS líneas separadas, nunca unidas con «·». */}
+                {quote.marketUsd || quote.benefitUsd ? (
+                  <div className="mt-3 space-y-1">
+                    {quote.marketUsd ? (
+                      <p className="text-xs leading-relaxed text-[#676a70]">
+                        Valor de mercado estimado en RD: {formatQuoteUsd(quote.marketUsd)}
+                      </p>
                     ) : null}
-                  </p>
+                    {quote.benefitUsd ? (
+                      <p className="text-xs leading-relaxed text-[#676a70]">
+                        Beneficio estimado: {formatQuoteUsd(quote.benefitUsd)}
+                      </p>
+                    ) : null}
+                  </div>
                 ) : null}
+                {/* Notas fijas de la plantilla de cotización (Gabriel, 2026-12-21). */}
+                <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[#3a3d42]">
+                  <li className="flex gap-1.5">
+                    <span aria-hidden className="font-bold text-[#128c4b]">✓</span>
+                    <span>Tienes hasta 3 meses para pagar el impuesto de la placa definitiva.</span>
+                  </li>
+                  <li className="flex gap-1.5">
+                    <span aria-hidden className="font-bold text-[#128c4b]">✓</span>
+                    <span>Te ayudamos a gestionar la venta con financiamiento.</span>
+                  </li>
+                </ul>
                 <p className="mt-2 text-xs leading-relaxed text-[#676a70]">
                   Total estimado con el desglose de esta ficha. La cotización final se confirma por WhatsApp según el lote y el día de la subasta.
                 </p>
