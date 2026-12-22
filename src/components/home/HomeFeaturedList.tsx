@@ -6,6 +6,7 @@ import { EligibilityBadge } from "@/components/public/EligibilityBadge";
 import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
 import { saleDateInfo } from "@/lib/auctions/sale-date";
 import {
+  auctionPurchaseLabel,
   displayVehiclePrice,
   formatMileage,
   formatPublicVehicleModel,
@@ -152,7 +153,7 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
             </p>
             {quote.purchaseUsd && quote.purchaseUsd > 0 ? (
               <p className="mt-1 text-xs text-[#8a8d91]">
-                Puja actual: {formatQuoteUsd(quote.purchaseUsd)}
+                {auctionPurchaseLabel(vehicle)}: {formatQuoteUsd(quote.purchaseUsd)}
               </p>
             ) : null}
           </>

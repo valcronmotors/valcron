@@ -108,6 +108,19 @@ export function priceKindLabel(kind: VehiclePriceKind | null | undefined) {
   }
 }
 
+/**
+ * Etiqueta del precio de compra junto al total (Gabriel, 2026-12-21): si el
+ * vehículo tiene precio Buy It Now la etiqueta es «Buy Now»; si es un
+ * vehículo de puja real se queda «Puja actual». Sale del dato
+ * (buyNowPrice de pricing/subasta), nunca fijo por componente.
+ */
+export function auctionPurchaseLabel(
+  vehicle: Pick<PublicVehicle, "pricing" | "auction">,
+): "Buy Now" | "Puja actual" {
+  const buyNow = vehicle.pricing.buyNowPrice ?? vehicle.auction?.buyNowPrice ?? null;
+  return buyNow != null && buyNow > 0 ? "Buy Now" : "Puja actual";
+}
+
 export function displayVehiclePrice(
   vehicle: PublicVehicle,
   currency: VehicleCurrency,

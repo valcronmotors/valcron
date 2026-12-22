@@ -10,6 +10,7 @@ import { VehicleCard } from "@/components/public/VehicleCard";
 import { VehicleGallery } from "@/components/public/VehicleGallery";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import {
+  auctionPurchaseLabel,
   buildVehicleWhatsAppUrl,
   displayVehiclePrice,
   formatMileage,
@@ -118,11 +119,11 @@ export function PublicVehicleDetail({
                 </p>
                 {quote.purchaseUsd && quote.purchaseUsd > 0 ? (
                   <p className="mt-1 text-sm text-[#676a70]">
-                    Puja actual: {formatQuoteUsd(quote.purchaseUsd)}
+                    {auctionPurchaseLabel(vehicle)}: {formatQuoteUsd(quote.purchaseUsd)}
                   </p>
                 ) : hasAuctionPrice ? (
                   <p className="mt-1 text-sm text-[#676a70]">
-                    Puja actual: {price.primary}
+                    {auctionPurchaseLabel(vehicle)}: {price.primary}
                   </p>
                 ) : null}
                 {auctionFacts ? <p className="mt-2 text-xs text-[#676a70]">{auctionFacts}</p> : null}

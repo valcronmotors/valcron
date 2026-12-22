@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useDisplayCurrency } from "@/components/public/CurrencyProvider";
 import { VehiclePhoto } from "@/components/shared/VehiclePhoto";
 import {
+  auctionPurchaseLabel,
   displayVehiclePrice,
   formatMileage,
   formatPublicVehicleModel,
@@ -57,7 +58,7 @@ export function VehicleCard({
   const primaryPrice = quote ? formatQuoteUsd(quote.totalUsd) : price.primary;
   const secondaryPrice = quote
     ? quote.purchaseUsd && quote.purchaseUsd > 0
-      ? `Puja actual: ${formatQuoteUsd(quote.purchaseUsd)}`
+      ? `${auctionPurchaseLabel(vehicle)}: ${formatQuoteUsd(quote.purchaseUsd)}`
       : undefined
     : price.secondary;
 
