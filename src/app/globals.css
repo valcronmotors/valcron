@@ -602,16 +602,6 @@ h3 {
   color: #676a70;
 }
 
-.public-site:has([data-sticky-cta]) .whatsapp-fab {
-  bottom: 6.75rem;
-}
-
-@media (min-width: 1024px) {
-  .public-site:has([data-sticky-cta]) .whatsapp-fab {
-    bottom: 2rem;
-  }
-}
-
 .public-site .section-dark .btn-primary,
 .public-site .gloss-panel .btn-primary {
   background-color: #ffffff;

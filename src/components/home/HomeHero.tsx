@@ -1,6 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Calculator } from "lucide-react";
 import { PageContainer } from "@/components/public/layout";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { whatsappHref } from "@/lib/site";
@@ -10,10 +8,12 @@ import {
 } from "@/components/home/HomeImportSearch";
 
 /**
- * Exact user-supplied campaign artwork. The full 16:9 image stays visible
- * on mobile and desktop; never crop it or overlay duplicate marketing copy.
+ * Exact user-supplied campaign artwork. En escritorio la imagen 16:9 se ve
+ * completa; en móvil se muestra recortada más panorámica (altura reducida)
+ * para que el titular y el buscador suban (Gabriel, 2026-12-21).
  * Desde la Fase 1 (2026-12-18) el hero es de importación: titular de
- * importación, buscador marca/modelo y botón a la calculadora.
+ * importación, buscador marca/modelo y UN solo botón «Cotizar por WhatsApp»
+ * (fuera «Inventario»/«Calculadora» del hero — Gabriel, 2026-12-21).
  */
 export function HomeHero({
   searchOptions,
@@ -41,7 +41,7 @@ export function HomeHero({
             height={864}
             priority
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 95vw, 1440px"
-            className="block h-auto w-full object-contain"
+            className="block h-40 w-full object-cover object-center sm:h-auto sm:object-contain"
           />
         </div>
         <p className="mx-auto mt-4 max-w-[42rem] text-center font-display text-xl font-bold tracking-tight text-[#111111] sm:mt-6 sm:text-2xl">
@@ -59,31 +59,15 @@ export function HomeHero({
           <WhatsAppIcon className="h-5 w-5 shrink-0" />
           Cotizar por WhatsApp
         </a>
-        <div className="mx-auto mt-4 grid w-full max-w-[42rem] grid-cols-2 gap-2.5 sm:gap-4">
-          <Link
-            href="/subastas"
-            className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-center text-sm leading-none font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
-          >
-            Inventario
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </Link>
-          <Link
-            href="/calculadoras/importacion"
-            className="home-orange-button flex min-h-12 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-center text-sm leading-none font-bold sm:min-h-14 sm:gap-2 sm:px-4 sm:text-base"
-          >
-            Calculadora
-            <Calculator className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </Link>
-        </div>
         {stats && stats.count > 0 ? (
           <p className="mx-auto mt-4 flex w-full max-w-[42rem] items-center justify-center gap-2 text-center text-sm font-semibold text-[#17191d]">
             <span className="relative flex h-2.5 w-2.5 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#128c4b] opacity-60" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#128c4b]" />
             </span>
-            {stats.count} oportunidades en subasta ahora
-            <span className="font-bold text-[#b3540e]">
-              · total puesto en RD en cada ficha
+            <span>
+              {stats.count} oportunidades en subasta ahora · total puesto en RD
+              en cada ficha
             </span>
           </p>
         ) : null}
