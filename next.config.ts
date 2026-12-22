@@ -95,6 +95,12 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Next 16 exige allowlist de calidades: fotos de vehículos y héroes se
+    // sirven en alta (85–90) para que se vean Full HD; 75 queda para usos
+    // menores heredados. Las fotos del bucket se sirven crudas por
+    // /api/public/vehicle-images (sin optimizar), así que su calidad depende
+    // del archivo guardado (variante HD de Copart, 1280×960).
+    qualities: [75, 85, 90],
     minimumCacheTTL: 86400,
     remotePatterns: [
       {

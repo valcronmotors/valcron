@@ -360,7 +360,9 @@ function normalizePhotoUrl(url: string) {
     return null;
   }
 
-  return url.replace(/_v?thb\.jpg$/i, "_ful.jpg");
+  // Miniatura de Copart → variante HD (_hrs.jpg, 1280×960), la más grande que
+  // sirve Copart; _ful.jpg es más pequeña (960×720 o 640×480 según el lote).
+  return url.replace(/_v?thb\.jpg$/i, "_hrs.jpg");
 }
 
 function titleCase(value: string) {

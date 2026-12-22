@@ -292,7 +292,7 @@ describe("Copart image and source URLs", () => {
     expect(copartAdminMediaSrc(images.thumbnailUrl)).toMatch(/^\/api\/admin\/copart-media\?src=/);
   });
 
-  it("parses a sanitized lotImages manifest and prefers full JPEGs", () => {
+  it("parses a sanitized lotImages manifest and prefers HD JPEGs", () => {
     const urls = parseCopartLotImagesManifest({
       imgCount: 2,
       lotImages: [
@@ -311,7 +311,7 @@ describe("Copart image and source URLs", () => {
       ],
     });
     expect(urls).toEqual([
-      "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/0919/abc_ful.jpg",
+      "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/0919/abc_hrs.jpg",
       "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/0919/def_ful.jpg",
     ]);
   });

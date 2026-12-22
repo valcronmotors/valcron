@@ -66,7 +66,7 @@ export function PageHero({
         fill
         priority
         fetchPriority="high"
-        quality={70}
+        quality={85}
         className="object-cover object-center"
         sizes="100vw"
       />

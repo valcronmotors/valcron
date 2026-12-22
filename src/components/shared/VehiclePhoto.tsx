@@ -34,7 +34,7 @@ export function VehiclePhoto({
       fill
       priority={priority}
       sizes={sizes}
-      quality={70}
+      quality={90}
       unoptimized={!local || !optimize}
       className={className}
     />

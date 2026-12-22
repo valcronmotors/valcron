@@ -134,8 +134,15 @@ function preferredManifestUrl(links: ManifestLink[]) {
       engine: link.isEngineSound === true,
     }))
     .filter((link) => link.url && !link.engine);
-  const full = photos.find((link) => !link.thumb && !link.hd) ?? photos.find((link) => !link.thumb) ?? photos[0];
-  return full?.url ?? null;
+  // Full HD primero: el link HD de Copart (_hrs.jpg, 1280×960) es la variante
+  // más grande; el "full" (_ful.jpg) baja a 960×720 o incluso 640×480 según el
+  // lote. Solo si un lote no trae variante HD se cae al full y luego al resto.
+  const best =
+    photos.find((link) => link.hd) ??
+    photos.find((link) => !link.thumb && !link.hd) ??
+    photos.find((link) => !link.thumb) ??
+    photos[0];
+  return best?.url ?? null;
 }
 
 export function parseCopartLotImagesManifest(payload: unknown): string[] {
