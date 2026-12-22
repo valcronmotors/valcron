@@ -171,8 +171,8 @@ describe("admin preview", () => {
 });
 
 describe("Vercel image optimizer", () => {
-  it("skips Next/Image transformations for vehicle proxy URLs", () => {
-    expect(shouldUseNextImageOptimizer(vehicleImagePublicPath(PATH))).toBe(false);
+  it("optimizes public vehicle photos but keeps admin proxy URLs raw", () => {
+    expect(shouldUseNextImageOptimizer(vehicleImagePublicPath(PATH))).toBe(true);
     expect(shouldUseNextImageOptimizer(vehicleImageAdminPath(PATH))).toBe(false);
     expect(shouldUseNextImageOptimizer("/branding/valcron-logo-light.webp")).toBe(true);
     expect(shouldUseNextImageOptimizer("https://images.unsplash.com/photo.jpg")).toBe(true);

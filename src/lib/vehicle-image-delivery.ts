@@ -104,10 +104,16 @@ export function publicImageCacheControl(access: VehicleImageAccess) {
 }
 
 export function shouldUseNextImageOptimizer(src: string) {
-  return (
-    !src.startsWith(`${PUBLIC_VEHICLE_IMAGE_ROUTE}/`) &&
-    !src.startsWith(`${ADMIN_VEHICLE_IMAGE_ROUTE}/`)
-  );
+  // Velocidad (2026-12-22): las fotos PÚBLICAS de vehículos SÍ pasan por el
+  // optimizador de Next/Image. Servir el JPEG HD crudo (1280×960, ~238 KB)
+  // en tarjetas de ~400 px y miniaturas de 96 px desperdiciaba ancho de
+  // banda móvil; el optimizador entrega AVIF/WebP al tamaño del `sizes`
+  // declarado (tarjeta ~640w, miniatura ~192w, galería ≤1280w) con la
+  // calidad 90 ya configurada, sin cambiar diseño ni contenido. La ruta
+  // proxy sigue validando publicación en el fetch de origen y su caché
+  // (s-maxage) es la misma que ya tenía el archivo crudo. La ruta ADMIN
+  // queda cruda: el panel interno trabaja con el archivo original.
+  return !src.startsWith(`${ADMIN_VEHICLE_IMAGE_ROUTE}/`);
 }
 
 export function unpublishImageBehavior() {

@@ -19,6 +19,12 @@ import { formatPublicVehicleModel } from "@/lib/vehicles/vehicle-formatters";
 import { SITE, autoDealerJsonLd } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 
+// Velocidad (2026-12-22): ISR de 60 s, alineado con la caché del catálogo
+// público (PUBLIC_INVENTORY_REVALIDATE_SECONDS). La home no lee cookies,
+// headers ni searchParams: con tráfico de campaña se sirve desde el borde
+// en vez de renderizar Supabase en cada visita.
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: {
     absolute:

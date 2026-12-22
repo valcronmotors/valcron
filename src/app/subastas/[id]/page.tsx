@@ -67,6 +67,13 @@ async function loadAuctionRunAndDrive(vehicle: PublicVehicle) {
   return data?.run_and_drive === true;
 }
 
+// Velocidad (2026-12-22): ISR de 60 s, alineado con la caché del catálogo
+// público. Las fichas son el destino de los anuncios: tras la primera
+// visita se sirven desde el borde en vez de consultar Supabase (y vPIC)
+// en cada clic. La ventana de 60 s es la misma frescura ya aceptada para
+// el catálogo (un vendido puede tardar ≤60 s en reflejarse).
+export const revalidate = 60;
+
 export async function generateMetadata({
   params,
 }: {
