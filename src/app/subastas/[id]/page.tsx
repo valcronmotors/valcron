@@ -13,7 +13,7 @@ import { loadPublicVehicleById } from "@/lib/public-inventory";
 import { isAuctionCatalogVehicle } from "@/lib/catalogs";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, breadcrumbJsonLd, publicPageMetadata, vehicleJsonLd } from "@/lib/seo";
-import { getAllPublicVehicles, getSimilarVehicles } from "@/lib/vehicles/adapter";
+import { getSimilarVehicles } from "@/lib/vehicles/adapter";
 import {
   vehicleDisplayTitle,
   vehicleSeoDescription,
@@ -90,15 +90,15 @@ async function loadAuctionRunAndDrive(vehicle: PublicVehicle) {
 // el catálogo (un vendido puede tardar ≤60 s en reflejarse).
 export const revalidate = 60;
 
-// Sin generateStaticParams la ruta [id] se renderiza en cada request
-// aunque exporte revalidate: se prerenderizan las fichas del catálogo
-// vigente y las nuevas entran bajo demanda (dynamicParams por defecto)
-// y quedan cacheadas con la misma ventana de 60 s.
+// Sin generateStaticParams la ruta [id] no entra a la caché de rutas
+// aunque exporte revalidate. Se exporta devolviendo [] a propósito: las
+// fichas se generan bajo demanda en el primer request y quedan cacheadas
+// con la misma ventana de 60 s (dynamicParams por defecto). Prerenderizar
+// las ~80 fichas en el build se probó el 2026-12-22 y el build de Vercel
+// quedó colgado en la generación estática (>20 min, sin estado), así que
+// no se prerenderiza ninguna: el build queda rápido como antes.
 export async function generateStaticParams() {
-  const { data } = await getAllPublicVehicles();
-  return data
-    .filter(isAuctionCatalogVehicle)
-    .map((vehicle) => ({ id: vehicle.slug }));
+  return [];
 }
 
 export async function generateMetadata({
