@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { auctionDetailFacts } from "@/lib/auction-detail-facts";
 import { CurrencySwitch, useDisplayCurrency } from "@/components/public/CurrencyProvider";
 import { QuoteForm } from "@/components/public/QuoteForm";
 import { FinanceSimulator } from "@/components/public/FinanceSimulator";
@@ -10,7 +9,6 @@ import { VehicleCard } from "@/components/public/VehicleCard";
 import { VehicleGallery } from "@/components/public/VehicleGallery";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import {
-  auctionPurchaseLabel,
   buildVehicleWhatsAppUrl,
   displayVehiclePrice,
   formatMileage,
@@ -32,10 +30,8 @@ import {
   formatQuoteUsd,
   parseQuoteBreakdown,
 } from "@/lib/vehicles/quote-breakdown";
-import { EligibilityBadge } from "@/components/public/EligibilityBadge";
 import { FavoriteButton } from "@/components/public/FavoriteButton";
-import { SaleCountdown } from "@/components/public/SaleCountdown";
-import { vehicleDamage, vehicleTitleBucket } from "@/lib/public-filters";
+import { saleDateInfo } from "@/lib/auctions/sale-date";
 import type { PublicVehicle } from "@/types/vehicle";
 
 export function PublicVehicleDetail({
@@ -85,17 +81,14 @@ export function PublicVehicleDetail({
     { label: "Exterior", value: vehicle.exteriorColor?.trim() || null },
   ].filter((item): item is { label: string; value: string } => Boolean(item.value));
 
-  const auctionFacts = auctionDetailFacts(vehicle.mileage, vehicle.mileageUnit, auctionRunAndDrive);
   // Conversión (2026-12-21): la ficha lidera con el desglose y el TOTAL
-  // puesto en RD guardados en la descripción; el WhatsApp va justo debajo
+  // guardado en la descripción; el WhatsApp va justo debajo
   // del total. Sin desglose válido se mantiene el precio de subasta.
   const quote = auctionListing ? parseQuoteBreakdown(description) : null;
-  // Semáforo de la ficha (Transformación 2026-12-22, Fase 4): título y daño
-  // SOLO con datos reales — el título sale del campo o de la línea «Título:»
-  // de la propia cotización; el daño solo si viene estructurado. Sin dato,
-  // el chip no se inventa: no se muestra.
-  const titleBucket = auctionListing ? vehicleTitleBucket(vehicle) : null;
-  const damageLabel = auctionListing ? vehicleDamage(vehicle) : null;
+  // Estilo de tarjeta (orden de Gabriel 2026-12-23): la ficha abre igual que
+  // la tarjeta — título, hora de subasta («Disponible hasta…») y precio, sin
+  // lote, sin insignias, sin chips y sin etiquetas sobre el precio.
+  const sale = auctionListing ? saleDateInfo(vehicle.auction?.saleDate) : null;
 
   if (auctionListing) return (
     <article className="section-light bg-[#f5f6f7] py-6 text-[#08090b] lg:py-12">
@@ -104,61 +97,21 @@ export function PublicVehicleDetail({
         <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(20rem,0.95fr)] lg:items-start lg:gap-10">
           <VehicleGallery photos={photos} title={title} />
           <aside className="min-w-0 rounded-2xl border border-[#e8eaed] bg-white p-5 sm:p-6">
-            {vehicle.auction?.lotNumber ? (
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a8d91]">
-                Lote {vehicle.auction.lotNumber}
+            <h1 className="break-words text-3xl font-bold tracking-tight">{title}</h1>
+            {sale && !sale.past ? (
+              <p
+                className={`mt-2 text-sm font-semibold ${
+                  sale.urgent ? "text-[#b3400f]" : "text-[#676a70]"
+                }`}
+              >
+                {sale.label}
               </p>
-            ) : null}
-            <h1 className="mt-1 break-words text-3xl font-bold tracking-tight">{title}</h1>
-            <SaleCountdown
-              saleDate={vehicle.auction?.saleDate}
-              className="mt-2 text-sm font-semibold text-[#3a3d42]"
-            />
-            <div className="mt-3">
-              <EligibilityBadge vehicle={vehicle} variant="detail" />
-            </div>
-            {titleBucket || damageLabel ? (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {titleBucket === "clean" ? (
-                  <span className="rounded-full border border-[#bfe6cd] bg-[#e8f7ee] px-3 py-1 text-xs font-semibold text-[#0e703c]">
-                    Título limpio (Clean)
-                  </span>
-                ) : null}
-                {titleBucket === "salvage" ? (
-                  <span className="rounded-full border border-[#f0dcb2] bg-[#fdf3e3] px-3 py-1 text-xs font-semibold text-[#8a5a00]">
-                    Título Salvage · se convierte a Rebuilt
-                  </span>
-                ) : null}
-                {titleBucket === "rebuilt" ? (
-                  <span className="rounded-full border border-[#c3d4f5] bg-[#e9effc] px-3 py-1 text-xs font-semibold text-[#2456a6]">
-                    Título Rebuilt
-                  </span>
-                ) : null}
-                {damageLabel ? (
-                  <span className="rounded-full border border-[#e4e6ea] bg-[#f5f6f7] px-3 py-1 text-xs font-semibold text-[#3a3d42]">
-                    Daño: {damageLabel}
-                  </span>
-                ) : null}
-              </div>
             ) : null}
             {quote ? (
               <>
-                <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-[#128c4b]">
-                  Total estimado puesto en RD
-                </p>
-                <p className="mt-1 text-3xl font-bold tracking-tight">
+                <p className="mt-3 text-3xl font-bold tracking-tight">
                   {formatQuoteUsd(quote.totalUsd)}
                 </p>
-                {quote.purchaseUsd && quote.purchaseUsd > 0 ? (
-                  <p className="mt-1 text-sm text-[#676a70]">
-                    {auctionPurchaseLabel(vehicle)}: {formatQuoteUsd(quote.purchaseUsd)}
-                  </p>
-                ) : hasAuctionPrice ? (
-                  <p className="mt-1 text-sm text-[#676a70]">
-                    {auctionPurchaseLabel(vehicle)}: {price.primary}
-                  </p>
-                ) : null}
-                {auctionFacts ? <p className="mt-2 text-xs text-[#676a70]">{auctionFacts}</p> : null}
                 {/* Conversión 2026-12-22 (orden de Gabriel): WhatsApp ARRIBA,
                     pegado al total, sin tener que bajar por todo el desglose
                     para encontrarlo. Es el ÚNICO «Cotizar ahora» de
@@ -174,7 +127,7 @@ export function PublicVehicleDetail({
                       </div>
                     ))}
                     <div className="flex items-baseline justify-between gap-3 py-2 text-sm">
-                      <dt className="font-bold text-[#08090b]">Total puesto en RD</dt>
+                      <dt className="font-bold text-[#08090b]">Total estimado</dt>
                       <dd className="font-bold text-[#08090b]">{formatQuoteUsd(quote.totalUsd)}</dd>
                     </div>
                   </dl>
@@ -227,13 +180,7 @@ export function PublicVehicleDetail({
               </>
             ) : (
               <>
-                {price.label ? (
-                  <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a8d91]">
-                    {price.label}
-                  </p>
-                ) : null}
-                <p className={`${price.label ? "mt-1" : "mt-6"} text-3xl font-bold tracking-tight`}>{price.primary}</p>
-                {auctionFacts ? <p className="mt-2 text-xs text-[#676a70]">{auctionFacts}</p> : null}
+                <p className="mt-3 text-3xl font-bold tracking-tight">{price.primary}</p>
                 <p className="mt-3 text-xs leading-relaxed text-[#676a70]">
                   {hasAuctionPrice
                     ? AUCTION_PRICE_NOTE
