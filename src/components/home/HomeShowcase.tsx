@@ -170,10 +170,7 @@ function ShowcaseCard({
           ) : null}
         </div>
         {quote ? (
-          <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2.5">
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#c44d03]">
-              Total puesto en RD
-            </span>
+          <p className="mt-1.5">
             <span
               className={`font-display font-bold leading-none tracking-tight text-[#111111] ${
                 large ? "text-3xl sm:text-4xl" : "text-2xl"
