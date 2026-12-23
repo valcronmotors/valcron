@@ -20,6 +20,7 @@ import {
   parseQuoteBreakdown,
 } from "@/lib/vehicles/quote-breakdown";
 import { EligibilityBadge } from "@/components/public/EligibilityBadge";
+import { FavoriteButton } from "@/components/public/FavoriteButton";
 import { SaleCountdown } from "@/components/public/SaleCountdown";
 import type { PublicVehicle } from "@/types/vehicle";
 
@@ -228,6 +229,7 @@ export function VehicleCard({
             <WhatsAppIcon className="h-4 w-4" />
             Cotizar por WhatsApp
           </a>
+          <FavoriteButton vehicle={vehicle} tone={tone} />
         </div>
       </div>
     </article>

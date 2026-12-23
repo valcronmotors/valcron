@@ -42,6 +42,9 @@ const FOOTER_COMPANY_V2 = [
 
 const FOOTER_RESOURCES_V2 = [
   { href: "/calculadoras", label: "Calculadoras" },
+  { href: "/como-funciona", label: "Cómo funciona" },
+  { href: "/seguimiento", label: "Sigue tu importación" },
+  { href: "/favoritos", label: "Mis favoritos" },
   { href: "/guias", label: "Guías" },
   { href: "/guias/importacion-por-encargo", label: "Guía de importación por encargo" },
   { href: "/guias/importar-vehiculo-estados-unidos-republica-dominicana", label: "Cómo importar de EE. UU. a RD" },

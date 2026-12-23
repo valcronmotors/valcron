@@ -203,6 +203,7 @@ describe("legacy isolation", () => {
       "Inventario Valcron",
       "Subastas",
       "Solicitudes",
+      "Seguimiento",
       "Website",
       "Usuarios",
     ]);

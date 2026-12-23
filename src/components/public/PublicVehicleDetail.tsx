@@ -33,6 +33,7 @@ import {
   parseQuoteBreakdown,
 } from "@/lib/vehicles/quote-breakdown";
 import { EligibilityBadge } from "@/components/public/EligibilityBadge";
+import { FavoriteButton } from "@/components/public/FavoriteButton";
 import { SaleCountdown } from "@/components/public/SaleCountdown";
 import { vehicleDamage, vehicleTitleBucket } from "@/lib/public-filters";
 import type { PublicVehicle } from "@/types/vehicle";
@@ -244,6 +245,9 @@ export function PublicVehicleDetail({
                 como enlace de texto discreto al final de la ficha. */}
             <div className="mt-6">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-sm font-semibold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar por WhatsApp</a>
+            </div>
+            <div className="mt-3">
+              <FavoriteButton vehicle={vehicle} variant="detail" />
             </div>
             <div className="mt-6 rounded-xl border border-[#eef0f3] bg-[#f8f9fa] px-4 py-4">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a8d91]">Ubicación / Envío</p>

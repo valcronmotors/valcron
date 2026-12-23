@@ -73,6 +73,13 @@ export const ADMIN_NAV: AdminNavSection[] = [
     description: "Mensajes y cotizaciones recibidos desde el website.",
   },
   {
+    id: "seguimiento",
+    label: "Seguimiento",
+    icon: "requests",
+    href: "/admin/seguimiento",
+    description: "Códigos de seguimiento de importaciones en curso (comprado → entregado).",
+  },
+  {
     id: "website",
     label: "Website",
     icon: "website",
