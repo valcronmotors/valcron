@@ -8,7 +8,6 @@ import {
 } from "@/components/home/HomeImportSearch";
 
 const HERO_IMAGE_DESKTOP = "/marketing/hero-valcron-cr-v-hybrid.jpg";
-const HERO_IMAGE_MOBILE = "/marketing/hero-valcron-cr-v-hybrid-mobile.jpg";
 const HERO_ALT =
   "Banner de Valcron Motors: Honda CR-V Hybrid blanca sobre panel naranja — Tu próximo vehículo, a tu manera";
 
@@ -18,10 +17,12 @@ const HERO_ALT =
  * pieza («Tu próximo vehículo. A tu manera.»). Es una pieza completa:
  * NO se le pone texto ni botones encima. Bajo el banner va una fila
  * fina y clara con las acciones (catálogo + WhatsApp general) y el
- * buscador marca/modelo. En móvil se usa un recorte vertical propio
- * (3:4) centrado en el vehículo y el panel naranja. El titular vive
- * como h1 solo-lectura para accesibilidad/SEO, porque en la imagen ya
- * está impreso.
+ * buscador marca/modelo. En móvil el banner se muestra COMPLETO, sin
+ * recorte, a todo el ancho y con su proporción natural (corrección
+ * 2026-12-22: el recorte vertical 3:4 cortaba el titular y el panel —
+ * una pieza diseñada con texto integrado no se recorta). El titular
+ * vive como h1 solo-lectura para accesibilidad/SEO, porque en la
+ * imagen ya está impreso.
  */
 export function HomeHero({
   searchOptions,
@@ -32,15 +33,16 @@ export function HomeHero({
     <section className="bg-white" aria-label="Portada Valcron Motors">
       <h1 className="sr-only">Tu próximo vehículo. A tu manera.</h1>
 
-      {/* Móvil: recorte vertical propio del banner. */}
-      <div className="relative aspect-[3/4] w-full sm:hidden">
+      {/* Móvil: el banner completo, sin recorte — proporción natural. */}
+      <div className="sm:hidden">
         <Image
-          src={HERO_IMAGE_MOBILE}
+          src={HERO_IMAGE_DESKTOP}
           alt={HERO_ALT}
-          fill
+          width={1320}
+          height={743}
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="h-auto w-full"
         />
       </div>
       {/* Escritorio/tablet: el banner completo, de borde a borde. */}
@@ -55,10 +57,14 @@ export function HomeHero({
         />
       </div>
 
-      {/* Fila fina de acciones + buscador, en el tema claro. */}
+      {/* Fila fina de acciones + buscador, en el tema claro. En móvil
+          los botones se ocultan: la barra fija inferior ya ofrece
+          «Ver vehículos» y «WhatsApp» en todo momento (corrección
+          2026-12-22: se veían duplicados en la misma pantalla). El
+          buscador sí se queda bajo el banner en todos los tamaños. */}
       <div className="border-b border-[#e8eaed] bg-white">
         <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-4 px-[var(--page-gutter)] py-5 sm:py-6 lg:flex-row lg:items-center lg:gap-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="hidden flex-col gap-3 sm:flex sm:flex-row sm:items-center">
             <Link href="/vehiculos" className="btn-primary">
               Ver vehículos
             </Link>

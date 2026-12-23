@@ -1,23 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { VehiclePhoto } from "@/components/shared/VehiclePhoto";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { whatsappHref } from "@/lib/site";
-import { vehicleImageAlt } from "@/lib/vehicles/vehicle-formatters";
-import type { PublicVehicle } from "@/types/vehicle";
 
-const FALLBACK_IMAGE = "/marketing/transporte-portavehiculos.jpg";
+const CTA_IMAGE = "/marketing/transporte-portavehiculos.jpg";
 
 /**
  * Cierre de la home (tema claro de Gabriel, 2026-12-22): banda clara
- * sobre el footer — foto real de un vehículo del catálogo a un lado y
- * el mensaje con la acción fuerte a WhatsApp al otro, sobre blanco con
- * acento naranja. Sin bloques negros: el único negro de la home es el
- * footer.
+ * sobre el footer — imagen limpia de marketing a un lado y el mensaje
+ * con la acción fuerte a WhatsApp al otro, sobre blanco con acento
+ * naranja. Sin bloques negros: el único negro de la home es el
+ * footer. La foto es SIEMPRE un activo de marketing con licencia
+ * (portavehículos), nunca una foto cruda de lote del catálogo
+ * (corrección 2026-12-22: la foto de Copart rompía el diseño limpio).
  */
-export function HomeFinalCta({ vehicle }: { vehicle?: PublicVehicle | null }) {
-  const cover = vehicle?.images[0]?.url ?? null;
-
+export function HomeFinalCta() {
   return (
     <section
       className="bg-white"
@@ -25,22 +22,13 @@ export function HomeFinalCta({ vehicle }: { vehicle?: PublicVehicle | null }) {
     >
       <div className="grid lg:grid-cols-2">
         <div className="relative min-h-[16rem] overflow-hidden sm:min-h-[20rem] lg:min-h-[26rem]">
-          {vehicle && cover ? (
-            <VehiclePhoto
-              src={cover}
-              alt={vehicleImageAlt(vehicle)}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-center"
-            />
-          ) : (
-            <Image
-              src={FALLBACK_IMAGE}
-              alt="Camión portavehículos transportando unidades importadas"
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-center"
-            />
-          )}
+          <Image
+            src={CTA_IMAGE}
+            alt="Vehículo cargándose en un camión portavehículos para su transporte"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-center"
+          />
         </div>
 
         <div className="flex flex-col items-start justify-center px-[var(--page-gutter)] py-14 sm:py-20">
