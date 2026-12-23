@@ -251,6 +251,22 @@ export function buildVehicleWhatsAppUrl(vehicle: PublicVehicle) {
   return whatsappHref(buildVehicleWhatsAppMessage(vehicle));
 }
 
+/**
+ * Enlace para pedir el historial VIN de la ficha (Gabriel, 2026-12-23):
+ * el cliente lo pide por WhatsApp y Valcron lo corre en su cuenta de
+ * AutoHelperBot (US$1.50 por check, lo paga Valcron). No es un botón:
+ * la ficha mantiene un solo botón de WhatsApp («Cotizar ahora»).
+ */
+export function buildVehicleHistoryWhatsAppUrl(vehicle: PublicVehicle) {
+  const title = vehicleDisplayTitle(vehicle);
+  const url = canonicalVehicleUrl(vehicle);
+  const lot = vehicle.auction?.lotNumber?.trim();
+  const lotPart = lot ? ` (lote ${lot})` : "";
+  return whatsappHref(
+    `Hola, quiero el historial VIN completo de este vehículo: ${title}${lotPart}. ${url}`,
+  );
+}
+
 export function vehicleImageAlt(vehicle: PublicVehicle, index = 0) {
   const title = vehicleDisplayTitle(vehicle);
   const category = vehicle.images[index]?.category;

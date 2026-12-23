@@ -10,6 +10,7 @@ import { VehicleGallery } from "@/components/public/VehicleGallery";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import {
   buildVehicleWhatsAppUrl,
+  buildVehicleHistoryWhatsAppUrl,
   displayVehiclePrice,
   formatMileage,
   formatPublicVehicleModel,
@@ -55,6 +56,7 @@ export function PublicVehicleDetail({
   const title = vehicleDisplayTitle(vehicle);
   const badge = publicListingBadge(vehicle);
   const whatsapp = buildVehicleWhatsAppUrl(vehicle);
+  const historyWhatsapp = buildVehicleHistoryWhatsAppUrl(vehicle);
   const specs = visibleVehicleSpecs(vehicle, vinSpecs);
   const price = displayVehiclePrice(vehicle, currency);
   const features = (vehicle.features ?? []).map((item) => item.trim()).filter(Boolean);
@@ -219,6 +221,13 @@ export function PublicVehicleDetail({
                       </li>
                     ) : null}
                   </ul>
+                  <p className="mt-3 border-t border-[#eef0f3] pt-3 text-sm text-[#3a3d42]">
+                    <span className="font-semibold text-[#08090b]">Historial VIN completo disponible.</span>{" "}
+                    <a href={historyWhatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0e703c] underline underline-offset-2">
+                      Pídelo por WhatsApp
+                    </a>{" "}
+                    y te lo enviamos sin costo antes de que decidas.
+                  </p>
                 </div>
               </>
             ) : (
