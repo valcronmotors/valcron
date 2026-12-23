@@ -240,6 +240,33 @@ export function PublicVehicleDetail({
                 </p>
               </>
             )}
+            {/* Sello AutoCheck (Gabriel, 2026-12-23): visible en TODAS las
+                fichas, en la caja de compra bajo el precio. Es un enlace
+                discreto (no un segundo botón de WhatsApp): lleva al pedido
+                del historial VIN por WhatsApp. El reporte lo corre Valcron
+                en su cuenta de AutoHelperBot (US$1.50) cuando el cliente lo
+                pide. */}
+            <a
+              href={historyWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 flex items-center gap-3 rounded-xl bg-[#0a2a5e] px-4 py-3 text-white shadow-sm transition hover:bg-[#0d3577]"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white">
+                <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                  <path d="M12 3l7 2.8V11c0 4.6-3 7.9-7 9.2C8 18.9 5 15.6 5 11V5.8L12 3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                  <path d="M9 11.6l2.1 2.1 4.3-4.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-bold leading-tight tracking-wide">
+                  AutoCheck<span className="align-super text-[9px] font-semibold">®</span>
+                </span>
+                <span className="block text-xs leading-snug text-white/80">
+                  Historial VIN disponible · Pídelo por WhatsApp
+                </span>
+              </span>
+            </a>
             {/* UNA sola acción principal en la ficha (Gabriel, 2026-12-22):
                 el «Cotizar ahora» de arriba, pegado al total. El
                 botón duplicado del cierre se eliminó; solo cuando NO hay
