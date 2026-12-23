@@ -738,7 +738,7 @@ function CandidateCard({
           className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0e703c]"
         >
           <WhatsAppIcon className="h-4 w-4 shrink-0" />
-          Cotizar por WhatsApp
+          Cotizar ahora
         </a>
         <button
           type="button"

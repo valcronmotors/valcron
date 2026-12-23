@@ -211,7 +211,7 @@ export default function VehiculosPage({
                           className="btn-whatsapp"
                         >
                           <WhatsAppIcon className="h-4 w-4" />
-                          Cotizar por WhatsApp
+                          Cotizar ahora
                         </a>
                       </div>
                     </>

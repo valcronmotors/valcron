@@ -129,7 +129,7 @@ export function Navbar() {
                 className="btn-whatsapp"
               >
                 <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
-                Cotizar por WhatsApp
+                Cotizar ahora
               </a>
             </div>
             <button
@@ -192,7 +192,7 @@ export function Navbar() {
               onClick={() => setOpen(false)}
             >
               <WhatsAppIcon className="h-4 w-4" />
-              Cotizar por WhatsApp
+              Cotizar ahora
             </a>
             <p className="text-center text-xs text-[#8a8d91]">
               {SITE.address.full}

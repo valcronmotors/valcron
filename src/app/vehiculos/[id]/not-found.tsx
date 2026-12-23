@@ -47,7 +47,7 @@ export default async function SubastaNoDisponible() {
               className="btn-whatsapp w-full sm:w-auto"
             >
               <WhatsAppIcon className="h-5 w-5 shrink-0" />
-              Cotizar por WhatsApp
+              Cotizar ahora
             </a>
             <Link
               href="/vehiculos"

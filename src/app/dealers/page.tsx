@@ -123,7 +123,7 @@ export default async function DealersPage() {
             className="btn-whatsapp"
           >
             <WhatsAppIcon className="h-5 w-5 shrink-0" />
-            Cotizar por WhatsApp
+            Cotizar ahora
           </a>
         }
       />
@@ -309,7 +309,7 @@ export default async function DealersPage() {
                             className="btn-whatsapp"
                           >
                             <WhatsAppIcon className="h-4 w-4" />
-                            Cotizar por WhatsApp
+                            Cotizar ahora
                           </a>
                           <p className="text-xs text-[#482008]">WhatsApp {SITE.whatsappDisplay}</p>
                         </div>
@@ -385,7 +385,7 @@ export default async function DealersPage() {
                           className="btn-whatsapp"
                         >
                           <WhatsAppIcon className="h-4 w-4" />
-                          Cotizar por WhatsApp
+                          Cotizar ahora
                         </a>
                         <Link href="/vehiculos" className="btn-secondary">
                           Ver vehículos de hoy

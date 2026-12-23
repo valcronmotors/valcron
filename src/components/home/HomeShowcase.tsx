@@ -62,7 +62,7 @@ export function sortFeaturedVehicles(
  * bandas a todo ancho, de borde a borde, sin contenedor ni gutter —
  * tarjetas CLARAS separadas por filetes: la foto manda arriba y el
  * contenido va debajo sobre blanco (nombre, total puesto en RD y el
- * par de acciones de siempre: «Ver desglose total» / «Cotizar por
+ * par de acciones de siempre: «Ver detalles» / «Cotizar por
  * WhatsApp»). Acento naranja en el kicker y la etiqueta del total.
  */
 export function HomeShowcase({
@@ -139,7 +139,7 @@ function ShowcaseCard({
         className={`relative block w-full overflow-hidden ${
           large ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[4/3]"
         }`}
-        aria-label={`Ver desglose total de ${title || "este vehículo"}`}
+        aria-label={`Ver detalles de ${title || "este vehículo"}`}
       >
         <VehiclePhoto
           src={cover}
@@ -200,7 +200,7 @@ function ShowcaseCard({
             href={href}
             className="inline-flex min-h-[3.25rem] flex-1 items-center justify-center rounded-xl bg-[#08090b] px-3 text-[0.9375rem] font-bold text-white transition hover:bg-[#191919]"
           >
-            Ver desglose total
+            Ver detalles
           </Link>
           <a
             href={buildVehicleWhatsAppUrl(vehicle)}
@@ -209,7 +209,7 @@ function ShowcaseCard({
             className="inline-flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-3 text-[0.9375rem] font-bold text-white transition hover:bg-[#0e703c]"
           >
             <WhatsAppIcon className="h-4 w-4" />
-            Cotizar por WhatsApp
+            Cotizar ahora
           </a>
         </div>
       </div>

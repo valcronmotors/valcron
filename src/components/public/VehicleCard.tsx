@@ -83,7 +83,7 @@ export function VehicleCard({
     >
       <Link
         href={href}
-        aria-label={`Ver desglose total de ${title || "este vehículo"}`}
+        aria-label={`Ver detalles de ${title || "este vehículo"}`}
         className={`vehicle-card-media relative block overflow-hidden ${
           edge ? "aspect-[16/10]" : "aspect-[4/3]"
         } ${light ? "bg-[#f3f4f6]" : "bg-[#12141a]"}`}
@@ -215,7 +215,7 @@ export function VehicleCard({
         ) : null}
 
         {/* Conversión 2026-12-22 (orden de Gabriel): la tarjeta lleva DOS
-            acciones — «Ver desglose total» a la ficha y «Cotizar por
+            acciones — «Ver detalles» a la ficha y «Cotizar por
             WhatsApp» precargado con ESTE vehículo. El estudio del 22-dic
             mostró que casi nadie pasaba de la lista a la ficha ni apretaba
             WhatsApp; el botón por vehículo ataca esa fuga sin obligar a
@@ -229,7 +229,7 @@ export function VehicleCard({
                 : "inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-xl bg-white px-4 text-[0.9375rem] font-bold text-[#08090b] transition hover:bg-[#ececec]"
             }
           >
-            Ver desglose total
+            Ver detalles
           </Link>
           <a
             href={buildVehicleWhatsAppUrl(vehicle)}
@@ -238,7 +238,7 @@ export function VehicleCard({
             className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-[0.9375rem] font-bold text-white transition hover:bg-[#0e703c]"
           >
             <WhatsAppIcon className="h-4 w-4" />
-            Cotizar por WhatsApp
+            Cotizar ahora
           </a>
           <FavoriteButton vehicle={vehicle} tone={tone} />
         </div>

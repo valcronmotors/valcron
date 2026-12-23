@@ -161,10 +161,10 @@ export function PublicVehicleDetail({
                 {auctionFacts ? <p className="mt-2 text-xs text-[#676a70]">{auctionFacts}</p> : null}
                 {/* Conversión 2026-12-22 (orden de Gabriel): WhatsApp ARRIBA,
                     pegado al total, sin tener que bajar por todo el desglose
-                    para encontrarlo. Es el ÚNICO «Cotizar por WhatsApp» de
+                    para encontrarlo. Es el ÚNICO «Cotizar ahora» de
                     la ficha: Gabriel pidió eliminar el botón duplicado del
                     cierre (2026-12-22). */}
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-[0.9375rem] font-bold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar por WhatsApp</a>
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-[0.9375rem] font-bold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar ahora</a>
                 {quote.lines.length ? (
                   <dl className="mt-4 divide-y divide-[#eef0f3] border-y border-[#eef0f3]">
                     {quote.lines.map((line) => (
@@ -242,7 +242,7 @@ export function PublicVehicleDetail({
               </>
             )}
             {/* UNA sola acción principal en la ficha (Gabriel, 2026-12-22):
-                el «Cotizar por WhatsApp» de arriba, pegado al total. El
+                el «Cotizar ahora» de arriba, pegado al total. El
                 botón duplicado del cierre se eliminó; solo cuando NO hay
                 desglose (y por tanto no se renderizó el de arriba) este
                 bloque muestra el botón, para que la ficha tenga siempre
@@ -250,7 +250,7 @@ export function PublicVehicleDetail({
                 discreto al final de la ficha. */}
             {!quote ? (
               <div className="mt-6">
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-[0.9375rem] font-bold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar por WhatsApp</a>
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-[0.9375rem] font-bold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar ahora</a>
               </div>
             ) : null}
             <div className="mt-3">
@@ -499,7 +499,7 @@ export function PublicVehicleDetail({
                 className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl border border-[#d8dbe0] bg-white text-[0.9375rem] font-bold text-[#08090b] transition hover:border-[#08090b]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                Cotizar por WhatsApp
+                Cotizar ahora
               </a>
               {canFinance ? (
                 <Link
@@ -592,7 +592,7 @@ export function PublicVehicleDetail({
                 className="mt-5 inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border border-[#d8dbe0] px-5 text-[0.9375rem] font-bold text-[#08090b] transition hover:border-[#08090b]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                Cotizar por WhatsApp
+                Cotizar ahora
               </a>
             </div>
             <QuoteForm

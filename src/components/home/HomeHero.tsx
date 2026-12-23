@@ -77,7 +77,7 @@ export function HomeHero({
               className="btn-whatsapp"
             >
               <WhatsAppIcon className="h-5 w-5 shrink-0" />
-              Cotizar por WhatsApp
+              Cotizar ahora
             </a>
           </div>
           <div className="min-w-0 flex-1 [&>form]:mx-0 [&>form]:mt-0 lg:[&>form]:ml-auto">

@@ -107,7 +107,7 @@ export default function ImportacionChinaJaponPage() {
               className="btn-whatsapp"
             >
               <WhatsAppIcon className="h-4 w-4" />
-              Cotizar por WhatsApp
+              Cotizar ahora
             </a>
             <Link href="/importacion" className="btn-secondary">
               Ver importación desde EE. UU.

@@ -112,7 +112,7 @@ export default async function ImportacionPage() {
               rel="noopener noreferrer"
               className="btn-secondary"
             >
-              Cotizar por WhatsApp
+              Cotizar ahora
             </a>
           </div>
         </PageContainer>

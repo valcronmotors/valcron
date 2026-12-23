@@ -10,7 +10,7 @@ import { whatsappHref } from "@/lib/site";
 const field = "mt-2 min-h-12 w-full min-w-0 rounded-xl border border-[#d8dbe0] bg-white px-3 py-2 text-base text-[#08090b] focus:outline-none focus:ring-2 focus:ring-[#ec752f]";
 const dop = (value: number) => `RD$${formatDecimal(value, 0)}`;
 
-export function FinanceSimulator({ priceUsd = 25000, downPaymentDop, vehicleTitle, fixedPrice = false, ctaLabel = "Cotizar por WhatsApp" }: {
+export function FinanceSimulator({ priceUsd = 25000, downPaymentDop, vehicleTitle, fixedPrice = false, ctaLabel = "Cotizar ahora" }: {
   priceUsd?: number; downPaymentDop?: number | null; vehicleTitle?: string; fixedPrice?: boolean; ctaLabel?: string;
 }) {
   const [price, setPrice] = useState(String(priceUsd));
