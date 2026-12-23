@@ -127,6 +127,11 @@ export function PublicVehicleDetail({
                   </p>
                 ) : null}
                 {auctionFacts ? <p className="mt-2 text-xs text-[#676a70]">{auctionFacts}</p> : null}
+                {/* Conversión 2026-12-22 (orden de Gabriel): WhatsApp ARRIBA,
+                    pegado al total, sin tener que bajar por todo el desglose
+                    para encontrarlo. El botón de cierre tras el panel se
+                    conserva abajo. */}
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-sm font-semibold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar por WhatsApp</a>
                 {quote.lines.length ? (
                   <dl className="mt-4 divide-y divide-[#eef0f3] border-y border-[#eef0f3]">
                     {quote.lines.map((line) => (

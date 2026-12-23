@@ -7,11 +7,13 @@ import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
 import { saleDateInfo } from "@/lib/auctions/sale-date";
 import {
   auctionPurchaseLabel,
+  buildVehicleWhatsAppUrl,
   displayVehiclePrice,
   formatMileage,
   formatPublicVehicleModel,
   vehicleImageAlt,
 } from "@/lib/vehicles/vehicle-formatters";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { vehiclePath } from "@/lib/vehicles/vehicle-slugs";
 import {
   formatQuoteUsd,
@@ -123,7 +125,7 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
       <Link
         href={href}
         className="relative block aspect-[4/3] overflow-hidden bg-[#f3f4f6]"
-        aria-label={`Ver costo total de ${title || "este vehículo"}`}
+        aria-label={`Ver desglose total de ${title || "este vehículo"}`}
       >
         <VehiclePhoto
           src={cover}
@@ -180,16 +182,26 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
         <div className="mt-2">
           <EligibilityBadge vehicle={vehicle} />
         </div>
-        {/* Simplificación 2026-12-21: un solo botón por tarjeta, como en
-            /subastas; la foto ya enlaza a la ficha. */}
-        <div className="mt-auto pt-4">
+        {/* Conversión 2026-12-22: mismo par de acciones que la tarjeta de
+            /subastas — «Ver desglose total» y «Cotizar por WhatsApp»
+            precargado con este vehículo. */}
+        <div className="mt-auto flex flex-col gap-2 pt-4">
           <Link
             href={href}
             className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#08090b] px-4 text-sm font-semibold text-white transition hover:bg-[#191919]"
           >
-            Ver costo total
+            Ver desglose total
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
+          <a
+            href={buildVehicleWhatsAppUrl(vehicle)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-sm font-semibold text-white transition hover:bg-[#0e703c]"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Cotizar por WhatsApp
+          </a>
         </div>
       </div>
     </article>

@@ -1,6 +1,6 @@
 import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
-import { ADSENSE_BOOTSTRAP, ADSENSE_SCRIPT_URL, GOOGLE_ADS_ID, GOOGLE_TAG_BOOTSTRAP, WHATSAPP_CONVERSION_DESTINATION, trackWhatsAppNavigation } from "@/lib/google-tags";
+import { ADSENSE_BOOTSTRAP, ADSENSE_SCRIPT_URL, GOOGLE_ADS_ID, GOOGLE_ANALYTICS_ID, GOOGLE_TAG_BOOTSTRAP, WHATSAPP_CONVERSION_DESTINATION, trackWhatsAppNavigation } from "@/lib/google-tags";
 import { isAdminPublicPath, isPublicPath } from "@/lib/site";
 
 function browserFixture() {
@@ -59,7 +59,10 @@ describe("Google Ads WhatsApp conversion", () => {
   it.each(["https://wa.me/18293211271", "https://wa.me/18293211271?text=Hola", "https://api.whatsapp.com/send?phone=18293211271"])("tracks %s without interfering with navigation", (href) => {
     const fixture = browserFixture();
     const event = fixture.click(href);
-    expect(fixture.conversions()).toEqual([["event", "conversion", { send_to: WHATSAPP_CONVERSION_DESTINATION }]]);
+    expect(fixture.conversions()).toEqual([
+      ["event", "conversion", { send_to: WHATSAPP_CONVERSION_DESTINATION }],
+      ["event", "generate_lead", { send_to: GOOGLE_ANALYTICS_ID, method: "WhatsApp", page_path: "/inventario/vehiculo-1" }],
+    ]);
     expect(event.preventDefault).not.toHaveBeenCalled();
     expect(event.stopPropagation).not.toHaveBeenCalled();
   });
@@ -70,10 +73,11 @@ describe("Google Ads WhatsApp conversion", () => {
     fixture.click(href);
     fixture.click(href);
     fixture.click(href, "auxclick", 1);
-    expect(fixture.conversions()).toHaveLength(1);
+    // Conversión de Ads + generate_lead de GA4, una sola vez por enlace/página.
+    expect(fixture.conversions()).toHaveLength(2);
     fixture.window.location = new URL("https://www.valcronmotors.com/subastas/vehiculo-2");
     fixture.click(href);
-    expect(fixture.conversions()).toHaveLength(2);
+    expect(fixture.conversions()).toHaveLength(4);
   });
 
   it("tracks programmatic form navigation and shares duplicate protection with links", () => {
@@ -84,9 +88,12 @@ describe("Google Ads WhatsApp conversion", () => {
       trackWhatsAppNavigation(href);
       trackWhatsAppNavigation(href);
       fixture.click(href);
-      expect(fixture.conversions()).toEqual([["event", "conversion", { send_to: WHATSAPP_CONVERSION_DESTINATION }]]);
+      expect(fixture.conversions()).toEqual([
+        ["event", "conversion", { send_to: WHATSAPP_CONVERSION_DESTINATION }],
+        ["event", "generate_lead", { send_to: GOOGLE_ANALYTICS_ID, method: "WhatsApp", page_path: "/inventario/vehiculo-1" }],
+      ]);
       trackWhatsAppNavigation("https://example.com/?next=wa.me/123");
-      expect(fixture.conversions()).toHaveLength(1);
+      expect(fixture.conversions()).toHaveLength(2);
     } finally { vi.unstubAllGlobals(); }
   });
 

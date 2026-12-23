@@ -4,9 +4,11 @@ import { PageContainer, Section, SectionHeader } from "@/components/public/layou
 import { PageHero } from "@/components/public/PageHero";
 import { PaymentStages } from "@/components/public/PaymentStages";
 import { InfoAccordion } from "@/components/public/InfoAccordion";
+import { VehicleCard } from "@/components/public/VehicleCard";
 import { VisualMedia } from "@/components/public/VisualStory";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { PAGE_HERO_ALTS, PAGE_HERO_IMAGES } from "@/lib/hero-media";
+import { loadAuctionCatalogVehicles } from "@/lib/public-inventory";
 import { publicPageMetadata } from "@/lib/seo";
 import { SITE, whatsappHref } from "@/lib/site";
 
@@ -99,7 +101,12 @@ const DEALER_PROGRAM = [
   },
 ] as const;
 
-export default function DealersPage() {
+export default async function DealersPage() {
+  // Conversión 2026-12-22: /dealers recibía cientos de visitas sin mostrar
+  // un solo vehículo. Ahora abre con unidades reales del catálogo de
+  // /subastas (las primeras 8 publicadas, misma tarjeta y misma fuente).
+  const inventory = await loadAuctionCatalogVehicles({ limit: 8 });
+  const vehicles = inventory.data;
   return (
     <main>
       <PageHero
@@ -120,6 +127,31 @@ export default function DealersPage() {
           </a>
         }
       />
+
+      {vehicles.length ? (
+        <Section className="section-light bg-[#f7f8fa]" tight>
+          <PageContainer>
+            <SectionHeader
+              kicker="Subastas de hoy"
+              title="Vehículos que puedes importar ahora"
+              subtitle="Unidades reales publicadas en subasta, con su total puesto en RD. Estas mismas unidades puede venderlas tu dealer."
+            />
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {vehicles.map((vehicle) => (
+                <VehicleCard key={vehicle.id} vehicle={vehicle} tone="light" compact />
+              ))}
+            </div>
+            <div className="mt-8 text-center">
+              <Link
+                href="/subastas"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#08090b] px-8 text-sm font-semibold text-white transition hover:bg-[#191919]"
+              >
+                Ver subastas
+              </Link>
+            </div>
+          </PageContainer>
+        </Section>
+      ) : null}
 
       {/* Simplificación 2026-12-21: la acción principal de la página es el
           WhatsApp del hero; todas las secciones largas viven en un acordeón

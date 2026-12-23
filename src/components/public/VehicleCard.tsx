@@ -5,11 +5,13 @@ import { useDisplayCurrency } from "@/components/public/CurrencyProvider";
 import { VehiclePhoto } from "@/components/shared/VehiclePhoto";
 import {
   auctionPurchaseLabel,
+  buildVehicleWhatsAppUrl,
   displayVehiclePrice,
   formatMileage,
   formatPublicVehicleModel,
   vehicleImageAlt,
 } from "@/lib/vehicles/vehicle-formatters";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { publicListingBadge } from "@/lib/vehicles/vehicle-status";
 import { vehiclePath } from "@/lib/vehicles/vehicle-slugs";
 import { saleDateInfo } from "@/lib/auctions/sale-date";
@@ -73,7 +75,7 @@ export function VehicleCard({
     >
       <Link
         href={href}
-        aria-label={`Ver costo total de ${title || "este vehículo"}`}
+        aria-label={`Ver desglose total de ${title || "este vehículo"}`}
         className={`vehicle-card-media relative block aspect-[4/3] overflow-hidden ${
           light ? "bg-[#f3f4f6]" : "bg-[#12141a]"
         }`}
@@ -200,10 +202,13 @@ export function VehicleCard({
           </p>
         ) : null}
 
-        {/* Simplificación 2026-12-21: UN solo botón por tarjeta. La foto y
-            el título también llevan a la ficha; el WhatsApp de la página es
-            el flotante, no uno por vehículo. */}
-        <div className={`mt-auto ${compact ? "pt-3.5" : "pt-4"}`}>
+        {/* Conversión 2026-12-22 (orden de Gabriel): la tarjeta lleva DOS
+            acciones — «Ver desglose total» a la ficha y «Cotizar por
+            WhatsApp» precargado con ESTE vehículo. El estudio del 22-dic
+            mostró que casi nadie pasaba de la lista a la ficha ni apretaba
+            WhatsApp; el botón por vehículo ataca esa fuga sin obligar a
+            abrir la ficha. */}
+        <div className={`mt-auto flex flex-col gap-2 ${compact ? "pt-3.5" : "pt-4"}`}>
           <Link
             href={href}
             className={
@@ -212,8 +217,17 @@ export function VehicleCard({
                 : "inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#08090b] transition hover:bg-[#ececec]"
             }
           >
-            Ver costo total
+            Ver desglose total
           </Link>
+          <a
+            href={buildVehicleWhatsAppUrl(vehicle)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-sm font-semibold text-white transition hover:bg-[#0e703c]"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Cotizar por WhatsApp
+          </a>
         </div>
       </div>
     </article>

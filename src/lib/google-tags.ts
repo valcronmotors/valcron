@@ -62,6 +62,11 @@ export const GOOGLE_TAG_BOOTSTRAP = `
     if (trackedLinks.has(key)) return;
     trackedLinks.add(key);
     window.gtag('event', 'conversion', { send_to: '${WHATSAPP_CONVERSION_DESTINATION}' });
+    // GA4 (2026-12-22): el clic a WhatsApp ES el lead del sitio. Sin este
+    // evento, generate_lead quedaba en 0 aunque hubiera clics reales: GA4
+    // solo veía el «click» genérico. Comparte la misma deduplicación que la
+    // conversión de Ads (un lead por enlace y página).
+    window.gtag('event', 'generate_lead', { send_to: '${GOOGLE_ANALYTICS_ID}', method: 'WhatsApp', page_path: window.location.pathname });
     // Medición por vehículo de origen: el enlace wa.me lleva el mensaje con
     // el vehículo; se registra junto a la página donde ocurrió el clic.
     window.dataLayer.push({ event: 'whatsapp_click', page_path: window.location.pathname, whatsapp_url: url.href });
