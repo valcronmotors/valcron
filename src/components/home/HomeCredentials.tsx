@@ -10,7 +10,7 @@ import { SITE, whatsappHref } from "@/lib/site";
 export function HomeCredentials() {
   const items = [
     { icon: BadgeCheck, label: "Licencia de Distribuidor Importador · DGII" },
-    { icon: Award, label: "Miembro ADECI" },
+    { icon: Award, label: "Dealer asociado" },
     { icon: MapPin, label: "Santo Domingo Este" },
   ] as const;
 

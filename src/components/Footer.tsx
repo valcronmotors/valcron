@@ -63,7 +63,7 @@ export function Footer({
               República Dominicana.
             </p>
             <p className="mt-2 text-[0.8125rem] leading-relaxed text-[#b8bdc7]">
-              Miembro de ADECI
+              Dealer asociado
             </p>
             <FooterSocialIcons className="mt-4" />
           </div>

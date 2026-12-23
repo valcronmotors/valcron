@@ -29,7 +29,7 @@ const BENEFITS = [
     image: "/marketing/showroom-suv-premium.jpg",
     alt: "SUV premium en un showroom moderno, fotografía ilustrativa",
     title: "Dealer autorizado en RD",
-    text: "Licencia de Distribuidor Importador y miembro de ADECI, con oficina en Santo Domingo Este.",
+    text: "Licencia de Distribuidor Importador y dealer asociado, con oficina en Santo Domingo Este.",
   },
 ] as const;
 

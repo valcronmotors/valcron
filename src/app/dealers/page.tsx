@@ -367,9 +367,9 @@ export default async function DealersPage() {
                           Licencia de Distribuidor Importador de la DGII vigente.
                         </li>
                         <li>
-                          <strong className="font-semibold text-[#08090b]">Miembro de ADECI</strong>
+                          <strong className="font-semibold text-[#08090b]">Dealer asociado</strong>
                           <br />
-                          Asociación de Dealers del Cibao y el país (ADECI).
+                          Dealer asociado en la República Dominicana.
                         </li>
                         <li>
                           <strong className="font-semibold text-[#08090b]">Empresa registrada</strong>
