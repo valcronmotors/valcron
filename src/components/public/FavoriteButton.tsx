@@ -53,7 +53,7 @@ export function FavoriteButton({
         type="button"
         onClick={onToggle}
         aria-pressed={active}
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#d8dbe0] px-4 text-sm font-semibold text-[#08090b] transition hover:border-[#08090b]"
+        className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl border border-[#d8dbe0] px-4 text-[0.9375rem] font-bold text-[#08090b] transition hover:border-[#08090b]"
       >
         <Heart
           className={`h-4 w-4 ${active ? "fill-[#e0245e] text-[#e0245e]" : ""}`}

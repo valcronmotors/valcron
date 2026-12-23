@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/public/BrandLogo";
 import { BusinessLocation } from "@/components/public/BusinessLocation";
-import { FooterPartners } from "@/components/public/FooterPartners";
 import { FooterSocialIcons } from "@/components/shared/SocialLinks";
 import { LEGAL_NAV, SITE, whatsappHref } from "@/lib/site";
 
@@ -10,20 +9,22 @@ const headingClass =
 const linkClass =
   "text-[0.875rem] leading-6 text-[#d4d7de] transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
-const FOOTER_EXPLORE_V2 = [
-  { href: "/", label: "Inicio" },
-  {
-    href: "https://www.supercarros.com/Dealers/valcronmotorsgroup/",
-    label: "Inventario en SuperCarros",
-  },
+/**
+ * Footer recortado (Gabriel, 2026-12-22): solo lo útil — Explorar,
+ * Recursos, Contacto, datos de la empresa y lo legal. Fuera bloques
+ * redundantes (socios, servicios duplicados, enlaces sueltos a guías).
+ */
+const FOOTER_EXPLORE = [
   { href: "/vehiculos", label: "Vehículos" },
+  { href: "/como-funciona", label: "Cómo funciona" },
+  { href: "/calculadoras/importacion", label: "Calculadora de importación" },
+  { href: "/dealers", label: "Para dealers" },
 ] as const;
 
-const FOOTER_SERVICES_V2 = [
-  { href: "/importacion", label: "Importación" },
-  { href: "/dealers", label: "Para dealers" },
-  { href: "/importacion-china-japon", label: "Importación China y Japón" },
-  { href: "/financiamiento", label: "Financiamiento" },
+const FOOTER_RESOURCES = [
+  { href: "/guias", label: "Guías" },
+  { href: "/seguimiento", label: "Sigue tu importación" },
+  { href: "/favoritos", label: "Mis favoritos" },
 ] as const;
 
 const FOOTER_AUCTIONS = [
@@ -35,25 +36,6 @@ const FOOTER_AUCTIONS = [
   { href: "https://www.openlane.com", label: "OpenLane" },
 ] as const;
 
-const FOOTER_COMPANY_V2 = [
-  { href: "/nosotros", label: "Nosotros" },
-  { href: "/contacto", label: "Contacto" },
-] as const;
-
-const FOOTER_RESOURCES_V2 = [
-  { href: "/calculadoras", label: "Calculadoras" },
-  { href: "/como-funciona", label: "Cómo funciona" },
-  { href: "/seguimiento", label: "Sigue tu importación" },
-  { href: "/favoritos", label: "Mis favoritos" },
-  { href: "/guias", label: "Guías" },
-  { href: "/guias/importacion-por-encargo", label: "Guía de importación por encargo" },
-  { href: "/guias/importar-vehiculo-estados-unidos-republica-dominicana", label: "Cómo importar de EE. UU. a RD" },
-  { href: "/blog/clean-title-salvage-rebuilt-diferencias", label: "Títulos Clean, Salvage y Rebuilt" },
-  { href: "/guias/hibridos-ley-103-13", label: "Híbridos y Ley 103-13" },
-  { href: "/blog", label: "Blog" },
-  { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },
-] as const;
-
 export function Footer({
   showCompactMap = false,
 }: {
@@ -62,13 +44,13 @@ export function Footer({
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer relative mt-auto border-t border-white/10 bg-black">
+    <footer className="site-footer relative mt-auto border-t border-white/10 bg-[#050608]">
       <div
         className="relative mx-auto w-full max-w-[var(--content-wide)] py-10 md:py-12"
         style={{ paddingInline: "var(--page-gutter)" }}
       >
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-10">
-          <div className="sm:col-span-2 lg:col-span-3">
+          <div className="sm:col-span-2 lg:col-span-4">
             <Link
               href="/"
               aria-label={SITE.brand}
@@ -76,24 +58,25 @@ export function Footer({
             >
               <BrandLogo size="footer" tone="onDark" variant="full" />
             </Link>
-            <p className="mt-3 max-w-[16rem] text-[0.8125rem] leading-relaxed text-[#d4d7de]">
+            <p className="mt-3 max-w-[17rem] text-[0.8125rem] leading-relaxed text-[#d4d7de]">
               Valcron Motors Group, SRL — vehículos e importación en
               República Dominicana.
+            </p>
+            <p className="mt-2 text-[0.8125rem] leading-relaxed text-[#b8bdc7]">
+              Miembro de ADECI
             </p>
             <FooterSocialIcons className="mt-4" />
           </div>
 
           <nav
             aria-label="Navegación del pie de página"
-            className="grid grid-cols-2 gap-x-6 gap-y-7 sm:col-span-2 sm:grid-cols-4 lg:col-span-6 lg:gap-x-6"
+            className="grid grid-cols-2 gap-x-6 gap-y-7 sm:col-span-2 lg:col-span-4"
           >
-            <FooterColumn title="Explorar" items={FOOTER_EXPLORE_V2} />
-            <FooterColumn title="Servicios" items={FOOTER_SERVICES_V2} />
-            <FooterColumn title="Empresa" items={FOOTER_COMPANY_V2} />
-            <FooterColumn title="Recursos" items={FOOTER_RESOURCES_V2} />
+            <FooterColumn title="Explorar" items={FOOTER_EXPLORE} />
+            <FooterColumn title="Recursos" items={FOOTER_RESOURCES} />
           </nav>
 
-          <div className="sm:col-span-2 lg:col-span-3">
+          <div className="sm:col-span-2 lg:col-span-4">
             <h2 className={headingClass}>Contacto</h2>
             <address className="not-italic text-[0.875rem] leading-6 text-[#d4d7de]">
               <p>{SITE.address.full}</p>
@@ -101,13 +84,18 @@ export function Footer({
                 <p>
                   WhatsApp{" "}
                   <a
-                    className="font-medium text-white hover:text-[var(--brand-orange,#e85d04)]"
+                    className="font-medium text-white underline-offset-4 hover:underline"
                     href={whatsappHref()}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     {SITE.whatsappDisplay}
                   </a>
+                </p>
+                <p>
+                  <Link href="/contacto" className={linkClass}>
+                    Contacto
+                  </Link>
                 </p>
               </div>
             </address>
@@ -120,10 +108,6 @@ export function Footer({
         </div>
 
         <div className="mt-8 border-t border-white/10 pt-5">
-          <FooterPartners />
-        </div>
-
-        <div className="mt-6 border-t border-white/10 pt-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
             <h2 className={headingClass + " mb-0 shrink-0"}>
               Compramos en EE. UU.
@@ -191,20 +175,9 @@ function FooterColumn({
       <ul className="grid gap-1">
         {items.map((item) => (
           <li key={`${item.href}-${item.label}`}>
-            {item.href.startsWith("http") ? (
-              <a
-                href={item.href}
-                className={linkClass}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {item.label}
-              </a>
-            ) : (
-              <Link href={item.href} className={linkClass}>
-                {item.label}
-              </Link>
-            )}
+            <Link href={item.href} className={linkClass}>
+              {item.label}
+            </Link>
           </li>
         ))}
       </ul>

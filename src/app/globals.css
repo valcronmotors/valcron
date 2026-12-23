@@ -85,8 +85,8 @@
   --content-reading: 42rem;
   --content-narrow: 42rem;
   --card-padding: clamp(1.15rem, 2vw, 1.75rem);
-  /* Automotive header — complete stacked lockup (~76px logo on mobile) */
-  --header-height: 5.75rem;
+  /* Automotive header — complete stacked lockup (versión compacta 2026-12-22) */
+  --header-height: 5.25rem;
   --stack-xs: 0.5rem;
   --stack-sm: 0.75rem;
   --stack-md: 1.25rem;
@@ -99,7 +99,9 @@
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
   --radius-card: 0.5rem;
-  --radius-button: 9999px;
+  /* Sistema único de botones 2026-12-22: radio xl en todo el sitio público
+     (antes píldora); altura/peso/tamaño viven en las utilidades btn-*. */
+  --radius-button: 0.75rem;
   --radius-panel: 0.75rem;
   --public-card-radius: var(--radius-card);
   --public-control-height: 3.25rem;
@@ -299,11 +301,11 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: var(--radius-button, 9999px);
+  border-radius: var(--radius-button, 0.75rem);
   background-color: var(--foreground);
   padding-inline: 1.75rem;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: #ffffff;
   transition: background-color 180ms ease, transform 180ms ease;
@@ -330,11 +332,11 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: var(--radius-button, 9999px);
+  border-radius: var(--radius-button, 0.75rem);
   border: 1px solid var(--accent);
-  padding-inline: 1.5rem;
+  padding-inline: 1.75rem;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--accent);
   transition: background-color 180ms ease, border-color 180ms ease;
@@ -361,11 +363,11 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: var(--radius-button, 9999px);
+  border-radius: var(--radius-button, 0.75rem);
   background-color: var(--brand, #2b6cff);
   padding-inline: 1.75rem;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #ffffff;
   transition: background-color 180ms ease;
   &:hover {
@@ -380,12 +382,12 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: var(--radius-button, 9999px);
+  border-radius: var(--radius-button, 0.75rem);
   border: 1.5px solid #2b6cff;
   background: transparent;
   padding-inline: 1.75rem;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #ffffff;
   transition: background-color 180ms ease, border-color 180ms ease;
   &:hover {
@@ -400,11 +402,11 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: var(--radius-button, 9999px);
+  border-radius: var(--radius-button, 0.75rem);
   background-color: var(--whatsapp);
-  padding-inline: 1.5rem;
+  padding-inline: 1.75rem;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #ffffff;
   transition: background-color 180ms ease;
   &:hover {
@@ -447,21 +449,23 @@ h3 {
   padding: var(--card-padding, 1.5rem);
 }
 
-/* —— Header — sparse OEM bar —— */
+/* —— Header — barra oscura cinematográfica (estilo home 2026-12-22) —— */
 .site-header {
   overflow: visible;
   height: var(--header-height, 4rem);
-  border-bottom: 1px solid #e5e5e5;
-  background-color: #ffffff;
-  background-image: none;
-  color: #08090b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #050608;
+  background-image: linear-gradient(180deg, #101216 0%, #050608 100%);
+  color: #f5f5f5;
   transition: height 180ms ease, box-shadow 180ms ease;
 }
 
 .site-header.is-compact {
   height: calc(var(--header-height) - 0.25rem);
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(5, 6, 8, 0.94);
+  background-image: none;
   backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(5, 6, 8, 0.28);
 }
 
 /*
@@ -469,51 +473,51 @@ h3 {
  * Height-capped; width follows natural ~1:1 aspect (817/826). object-fit:contain.
  */
 .brand-logo--header {
-  height: 4.75rem; /* 76px mobile — recognizable full lockup */
-  width: calc(4.75rem * 817 / 826);
+  height: 4.25rem; /* 68px mobile — lockup completo, barra más fina */
+  width: calc(4.25rem * 817 / 826);
 }
 
 @media (min-width: 768px) {
   .public-site {
-    --header-height: 6.25rem; /* 100px tablet */
+    --header-height: 5.75rem; /* 92px tablet */
   }
 
   .brand-logo--header {
-    height: 5.25rem; /* 84px */
-    width: calc(5.25rem * 817 / 826);
+    height: 4.75rem; /* 76px */
+    width: calc(4.75rem * 817 / 826);
   }
 }
 
 @media (min-width: 1024px) {
   .public-site {
-    --header-height: 6.75rem;
+    --header-height: 6.25rem;
   }
 
   .brand-logo--header {
-    height: 5.875rem;
-    width: calc(5.875rem * 817 / 826);
+    height: 5.25rem;
+    width: calc(5.25rem * 817 / 826);
   }
 }
 
 @media (min-width: 1280px) {
   .public-site {
-    --header-height: 7rem;
+    --header-height: 6.5rem;
   }
 
   .brand-logo--header {
-    height: 6.125rem;
-    width: calc(6.125rem * 817 / 826);
+    height: 5.5rem;
+    width: calc(5.5rem * 817 / 826);
   }
 }
 
 @media (min-width: 1536px) {
   .public-site {
-    --header-height: 7.5rem; /* 120px */
+    --header-height: 6.75rem; /* 108px */
   }
 
   .brand-logo--header {
-    height: 6.5rem; /* 104px — under 110px max */
-    width: calc(6.5rem * 817 / 826);
+    height: 5.75rem; /* 92px */
+    width: calc(5.75rem * 817 / 826);
   }
 }
 
@@ -1029,8 +1033,9 @@ input[type="range"].luxury-range::-moz-range-thumb {
 .home-outline-button:hover { background: white; }
 .home-orange-button:focus-visible, .home-outline-button:focus-visible, .home-showcase :is(input, select):focus-visible { outline: 2px solid #17191d; outline-offset: 4px; }
 @media (min-width: 768px) { .home-steps::before { content: ''; position: absolute; left: 17%; right: 17%; top: 2rem; border-top: 1px dashed #f2b892; } .home-steps { position: relative; } }
-.public-site .section-light .btn-primary { background: #f47735; border-color: #f47735; color: #23150e; border-radius: .75rem; }
-.public-site .section-light .btn-primary:hover { background: #ed6825; border-color: #ed6825; color: #23150e; }
+/* 2026-12-22: eliminado el override heredado que volvía NARANJA el
+   btn-primary en secciones claras. El sistema único es negro/blanco/verde
+   (ver la regla .section-light .btn-primary de arriba). */
 
 /* Shared workspace hierarchy and responsive editor controls. */
 .admin-page-heading { border: 1px solid var(--admin-border); border-radius: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); background: linear-gradient(115deg, #fff 65%, #fff0e6); }

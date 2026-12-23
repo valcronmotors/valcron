@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 const STEPS = [
   {
@@ -44,10 +43,9 @@ export function HomeHowItWorks() {
           </div>
           <Link
             href="/como-funciona"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-white underline-offset-4 hover:underline"
+            className="inline-flex items-center text-sm font-bold text-white underline-offset-4 hover:underline"
           >
             Ver el proceso completo
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
         <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

@@ -53,7 +53,7 @@ const DEALER_PROGRAM = [
   },
   {
     title: "Seguimiento en vivo de su unidad",
-    text: "Estado por etapa: ganada → muelle en Miami → en tránsito → aduana RD → entregada.",
+    text: "Estado por etapa: ganada · muelle en Miami · en tránsito · aduana RD · entregada.",
     image: {
       src: "/marketing/puerto-atardecer-seguimiento.jpg",
       alt: "Puerto con logística marítima de vehículos en tránsito hacia República Dominicana",
@@ -120,7 +120,7 @@ export default async function DealersPage() {
             href={whatsappHref("Quiero importar para mi dealer")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-6 text-sm font-bold text-white transition hover:bg-[#0e703c]"
+            className="btn-whatsapp"
           >
             <WhatsAppIcon className="h-5 w-5 shrink-0" />
             Cotizar por WhatsApp
@@ -142,10 +142,7 @@ export default async function DealersPage() {
               ))}
             </div>
             <div className="mt-8 text-center">
-              <Link
-                href="/vehiculos"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#08090b] px-8 text-sm font-semibold text-white transition hover:bg-[#191919]"
-              >
+              <Link href="/vehiculos" className="btn-primary">
                 Ver vehículos
               </Link>
             </div>

@@ -55,7 +55,8 @@ New modern photography for the Home sections (Beneficios, Proceso, Pagos por eta
 | `showroom-suv-premium.jpg` | [Pexels 18311312](https://www.pexels.com/photo/18311312/) | White premium SUV in a bright modern showroom. Home · Beneficios «Dealer autorizado en RD». |
 | `patio-aereo-vehiculos.jpg` | [Pexels 4204153](https://www.pexels.com/photo/4204153/) | Top-down aerial view of thousands of parked vehicles. Home · Proceso «Búsqueda y evaluación». |
 | `patio-suv-subasta.jpg` | [Pexels 29566896](https://www.pexels.com/photo/29566896/) | Aerial rows of SUVs in a large vehicle lot. Home · Proceso «Compra en Copart o IAAI». |
-| `buque-carga-puerto.jpg` | [Pexels 1544372](https://www.pexels.com/photo/1544372/) | Container ship being loaded by a port crane. Home · Proceso «Transporte y flete». |
+| `buque-carga-puerto.jpg` | [Pexels 1544372](https://www.pexels.com/photo/1544372/) | Container ship being loaded by a port crane. Home hero (desktop) · Proceso «Transporte y flete». |
+| `buque-carga-puerto-mobile.jpg` | Derivado de Pexels 1544372 (recorte vertical 3:4 del archivo anterior) | Mismo buque y grúa, encuadre portrait para el hero de la home en móvil. |
 | `entrega-llaves-cliente.jpg` | [Pexels 4173191](https://www.pexels.com/photo/4173191/) | Sales advisor handing car keys to a customer in a showroom. Home · Proceso «Llegada y entrega en RD». |
 | `suv-lazo-entrega.jpg` | [Pexels 38164944](https://www.pexels.com/photo/38164944/) | New SUV with a large red delivery bow in a showroom. Home · Pagos Etapa 1. |
 | `puerto-anochecer-buque.jpg` | [Pexels 4940273](https://www.pexels.com/photo/4940273/) | Container ship at a port at dusk. Home · Pagos Etapa 2. |

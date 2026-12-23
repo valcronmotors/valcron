@@ -77,7 +77,7 @@ export function HomeImportSearch({ options }: { options: ImportSearchOptions }) 
       </label>
       <button
         type="submit"
-        className="home-orange-button flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-sm font-bold"
+        className="btn-primary whitespace-nowrap"
       >
         <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
         Buscar

@@ -214,8 +214,8 @@ export function VehicleCard({
             href={href}
             className={
               light
-                ? "inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#08090b] px-4 text-sm font-semibold text-white transition hover:bg-[#191919]"
-                : "inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#08090b] transition hover:bg-[#ececec]"
+                ? "inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-xl bg-[#08090b] px-4 text-[0.9375rem] font-bold text-white transition hover:bg-[#191919]"
+                : "inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-xl bg-white px-4 text-[0.9375rem] font-bold text-[#08090b] transition hover:bg-[#ececec]"
             }
           >
             Ver desglose total
@@ -224,7 +224,7 @@ export function VehicleCard({
             href={buildVehicleWhatsAppUrl(vehicle)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-sm font-semibold text-white transition hover:bg-[#0e703c]"
+            className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-[0.9375rem] font-bold text-white transition hover:bg-[#0e703c]"
           >
             <WhatsAppIcon className="h-4 w-4" />
             Cotizar por WhatsApp

@@ -29,7 +29,7 @@ function LocationActions({
 }) {
   const light = tone === "light";
   const base =
-    "inline-flex h-12 min-h-12 items-center justify-center rounded-xl px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B6CFF]";
+    "inline-flex min-h-[3.25rem] items-center justify-center rounded-xl px-5 text-[0.9375rem] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B6CFF]";
   const primary = light
     ? "bg-[#111] text-white hover:bg-[#1c1c1c]"
     : "bg-white text-[#111] hover:bg-[#2B6CFF]";

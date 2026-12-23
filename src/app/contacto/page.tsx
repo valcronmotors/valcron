@@ -92,9 +92,9 @@ export default function ContactoPage() {
               href={mapsDirectionsUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary inline-flex h-12 w-full items-center justify-center px-6 text-sm sm:w-auto"
+              className="btn-primary w-full sm:w-auto"
             >
-              Cómo llegar →
+              Cómo llegar
             </a>
           </div>
           <div className="mt-6 overflow-hidden border border-[#E5E7EB]">
@@ -112,7 +112,7 @@ export default function ContactoPage() {
               href={whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-whatsapp inline-flex h-12 min-w-[16rem] items-center justify-center gap-2 px-8 text-sm font-semibold"
+              className="btn-whatsapp min-w-[16rem]"
             >
               <WhatsAppIcon className="h-4 w-4" />
               Hablar por WhatsApp

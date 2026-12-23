@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { VehiclePhoto } from "@/components/shared/VehiclePhoto";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { saleDateInfo } from "@/lib/auctions/sale-date";
@@ -89,10 +88,9 @@ export function HomeShowcase({
         </div>
         <Link
           href="/vehiculos"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#111111] underline-offset-4 hover:underline"
+          className="inline-flex items-center text-sm font-bold text-[#111111] underline-offset-4 hover:underline"
         >
           Ver catálogo completo
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
 
@@ -201,16 +199,15 @@ function ShowcaseCard({
         <div className="pointer-events-auto mt-3.5 flex gap-2">
           <Link
             href={href}
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg bg-white px-3 text-sm font-bold text-[#050608] transition hover:bg-white/85"
+            className="inline-flex min-h-[3.25rem] flex-1 items-center justify-center rounded-xl bg-white px-3 text-[0.9375rem] font-bold text-[#050608] transition hover:bg-white/85"
           >
             Ver desglose total
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <a
             href={buildVehicleWhatsAppUrl(vehicle)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-[#128c4b] px-3 text-sm font-bold text-white transition hover:bg-[#0e703c]"
+            className="inline-flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-3 text-[0.9375rem] font-bold text-white transition hover:bg-[#0e703c]"
           >
             <WhatsAppIcon className="h-4 w-4" />
             Cotizar por WhatsApp

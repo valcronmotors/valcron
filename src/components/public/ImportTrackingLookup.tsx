@@ -57,7 +57,7 @@ export function ImportTrackingLookup() {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#08090b] px-6 text-base font-semibold text-white transition hover:bg-[#1c1e22] disabled:opacity-60"
+          className="btn-primary disabled:opacity-60"
         >
           {pending ? "Buscando…" : "Ver estado"}
         </button>
@@ -83,7 +83,7 @@ export function ImportTrackingLookup() {
             )}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-5 text-sm font-semibold text-white transition hover:bg-[#0e703c]"
+            className="btn-whatsapp mt-3"
           >
             <WhatsAppIcon className="h-4 w-4" />
             Preguntar por WhatsApp

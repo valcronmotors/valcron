@@ -163,7 +163,7 @@ export function PublicVehicleDetail({
                     pegado al total, sin tener que bajar por todo el desglose
                     para encontrarlo. El botón de cierre tras el panel se
                     conserva abajo. */}
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-sm font-semibold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar por WhatsApp</a>
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-[0.9375rem] font-bold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar por WhatsApp</a>
                 {quote.lines.length ? (
                   <dl className="mt-4 divide-y divide-[#eef0f3] border-y border-[#eef0f3]">
                     {quote.lines.map((line) => (
@@ -244,7 +244,7 @@ export function PublicVehicleDetail({
                 ficha. El desglose ya está en este panel; el formulario queda
                 como enlace de texto discreto al final de la ficha. */}
             <div className="mt-6">
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-sm font-semibold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar por WhatsApp</a>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-center text-[0.9375rem] font-bold text-white transition hover:bg-[#0e703c]"><WhatsAppIcon className="h-4 w-4" />Cotizar por WhatsApp</a>
             </div>
             <div className="mt-3">
               <FavoriteButton vehicle={vehicle} variant="detail" />
@@ -481,7 +481,7 @@ export function PublicVehicleDetail({
 
             <div className="mt-7 hidden flex-col gap-3 lg:flex">
               {!sold ? (
-                <a href="#consulta" className="btn-primary h-12 w-full rounded-xl">
+                <a href="#consulta" className="btn-primary w-full">
                   {primaryCta}
                 </a>
               ) : null}
@@ -489,7 +489,7 @@ export function PublicVehicleDetail({
                 href={whatsapp}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#d8dbe0] bg-white text-sm font-semibold text-[#08090b] transition hover:border-[#08090b]"
+                className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl border border-[#d8dbe0] bg-white text-[0.9375rem] font-bold text-[#08090b] transition hover:border-[#08090b]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 Cotizar por WhatsApp
@@ -497,7 +497,7 @@ export function PublicVehicleDetail({
               {canFinance ? (
                 <Link
                   href={`/calculadoras/financiamiento?monto=${financeAmount}${vehicle.pricing.downPaymentDop != null ? `&inicialDop=${vehicle.pricing.downPaymentDop}` : ""}`}
-                  className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-transparent text-sm font-semibold text-[#676a70] underline-offset-4 hover:underline"
+                  className="inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-xl border border-transparent text-[0.9375rem] font-bold text-[#676a70] underline-offset-4 hover:underline"
                 >
                   Conocer opciones de financiamiento
                 </Link>
@@ -582,7 +582,7 @@ export function PublicVehicleDetail({
                 href={whatsapp}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#d8dbe0] px-5 text-sm font-semibold text-[#08090b] transition hover:border-[#08090b]"
+                className="mt-5 inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border border-[#d8dbe0] px-5 text-[0.9375rem] font-bold text-[#08090b] transition hover:border-[#08090b]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 Cotizar por WhatsApp

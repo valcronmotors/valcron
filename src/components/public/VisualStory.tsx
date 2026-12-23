@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight } from "lucide-react";
 
 export type VisualAsset = {
   src: string;
@@ -132,10 +131,10 @@ export function VisualFlowDiagram({
               {node}
             </span>
             {index < nodes.length - 1 ? (
-              <>
-                <ArrowDown className="h-4 w-4 text-[#2b6cff] md:hidden" aria-hidden="true" />
-                <ArrowRight className="hidden h-4 w-4 shrink-0 text-[#2b6cff] md:block" aria-hidden="true" />
-              </>
+              <span
+                aria-hidden="true"
+                className="h-5 w-px shrink-0 bg-[#c9ced6] md:h-px md:w-6"
+              />
             ) : null}
           </li>
         ))}
@@ -203,7 +202,6 @@ export function VisualRequestBand({
         </p>
         <Link href="/solicitar-vehiculo" className="btn-primary mt-7">
           Solicitar vehículo
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
     </div>

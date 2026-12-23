@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { PageContainer, Section, SectionHeader } from "@/components/public/layout";
 import { PageHero } from "@/components/public/PageHero";
 import { PAGE_HERO_ALTS, PAGE_HERO_IMAGES } from "@/lib/hero-media";
@@ -59,9 +58,8 @@ export default function CalculadorasPage() {
                   {card.title}
                 </h2>
                 <p className="mt-3 flex-1 text-base text-[#676a70]">{card.copy}</p>
-                <span className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-[#08090b] px-4 text-sm font-semibold text-white transition-colors group-hover:bg-[#12141a]">
+                <span className="mt-6 inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-xl bg-[#08090b] px-4 text-[0.9375rem] font-bold text-white transition-colors group-hover:bg-[#12141a]">
                   Abrir
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </Link>
             ))}

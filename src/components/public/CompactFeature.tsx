@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 export type CompactTone = "light" | "blue" | "dark";
 
@@ -109,7 +108,6 @@ export function CompactFeatureCard({
             <div className="mt-5">
               <Link href={href} className={ctaClass}>
                 {cta}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           ) : null}
@@ -130,7 +128,6 @@ export function CompactFeatureCard({
           <div className="px-5 pb-5 md:px-8 md:py-8">
             <Link href={href} className={ctaClass}>
               {cta}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         )}
@@ -174,7 +171,6 @@ export function CompactPathTile({
           className="mt-4 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#2b6cff]"
         >
           {cta}
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
     </article>

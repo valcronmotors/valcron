@@ -178,6 +178,7 @@ export const HEADER_DIRECT_LINKS = [
  */
 export const MAIN_NAV = [
   { href: "/vehiculos", label: "Vehículos" },
+  { href: "/como-funciona", label: "Cómo funciona" },
   { href: "/calculadoras/importacion", label: "Calculadora" },
   { href: "/dealers", label: "Para dealers" },
   { href: "/contacto", label: "Contacto" },

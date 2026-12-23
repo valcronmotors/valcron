@@ -92,8 +92,7 @@ function WhatsAppCta({ label }: { label: string }) {
       )}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-2 bg-[#22c064] px-6 py-3.5 text-base font-semibold text-white shadow-[0_14px_30px_rgba(34,192,100,0.28)] transition hover:bg-[#1da955]"
-      style={{ borderRadius: "var(--radius-control)" }}
+      className="btn-whatsapp"
     >
       <WhatsAppIcon className="h-5 w-5" />
       {label}
@@ -122,8 +121,7 @@ export default function ComoFuncionaPage() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="/vehiculos"
-              className="inline-flex items-center gap-2 bg-[#08090b] px-6 py-3.5 text-base font-semibold text-white transition hover:bg-[#1c1e22]"
-              style={{ borderRadius: "var(--radius-control)" }}
+              className="btn-primary"
             >
               Ver los vehículos disponibles
             </Link>
@@ -167,8 +165,7 @@ export default function ComoFuncionaPage() {
             <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/vehiculos"
-                className="inline-flex items-center gap-2 bg-[#08090b] px-6 py-3.5 text-base font-semibold text-white transition hover:bg-[#1c1e22]"
-                style={{ borderRadius: "var(--radius-control)" }}
+                className="btn-primary"
               >
                 Ver vehículos
               </Link>

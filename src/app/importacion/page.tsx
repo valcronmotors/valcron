@@ -100,7 +100,7 @@ export default async function ImportacionPage() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/vehiculos"
-              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#08090b] px-5 font-semibold text-white"
+              className="btn-primary"
             >
               Ver vehículos para importar
             </Link>
@@ -110,7 +110,7 @@ export default async function ImportacionPage() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#d8dbe0] bg-white px-5 font-semibold text-[#08090b]"
+              className="btn-secondary"
             >
               Cotizar por WhatsApp
             </a>

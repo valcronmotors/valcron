@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Camera, ArrowRight } from "lucide-react";
+import { Camera } from "lucide-react";
 import { PageContainer, Section } from "@/components/public/layout";
 import { VehicleCard } from "@/components/public/VehicleCard";
 import { VehicleCarousel } from "@/components/public/VehicleCarousel";
@@ -40,7 +40,7 @@ export function HomeInventoryTabs({
               <p className="mt-1 text-sm text-[#676a70]">Unidades disponibles y vehículos para importar en un mismo lugar.</p>
             </div>
             <Link href={active === "available" ? "/inventario" : "/vehiculos"} className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[#111111] underline-offset-4 hover:underline">
-              {active === "available" ? "Ver todo el inventario" : "Ver todos los vehículos"} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              {active === "available" ? "Ver todo el inventario" : "Ver todos los vehículos"}
             </Link>
           </div>
 
@@ -88,9 +88,9 @@ export function HomeInventoryTabs({
 export function HomeMobileActionBar() {
   const contactHref = useVehicleContactHref();
   return (
-    <nav aria-label="Acciones rápidas" className="fixed inset-x-0 bottom-0 z-[60] grid grid-cols-2 gap-2 border-t border-[#e5e7eb] bg-white/95 px-3 pt-2 backdrop-blur-md lg:hidden" style={{ paddingBottom: "max(0.55rem, env(safe-area-inset-bottom))" }}>
-      <Link href="/vehiculos" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#08090b] px-3 text-sm font-semibold text-white"><ArrowRight className="h-4 w-4" aria-hidden="true" /> Ver vehículos</Link>
-      <a href={contactHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#128c4b] px-3 text-sm font-semibold text-white"><WhatsAppIcon className="h-4 w-4" /> WhatsApp</a>
+    <nav aria-label="Acciones rápidas" className="fixed inset-x-0 bottom-0 z-[60] grid grid-cols-2 gap-2 border-t border-white/10 bg-[#050608]/95 px-3 pt-2 backdrop-blur-md lg:hidden" style={{ paddingBottom: "max(0.55rem, env(safe-area-inset-bottom))" }}>
+      <Link href="/vehiculos" className="inline-flex min-h-[3.25rem] items-center justify-center rounded-xl bg-white px-3 text-[0.9375rem] font-bold text-[#050608]">Ver vehículos</Link>
+      <a href={contactHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-3 text-[0.9375rem] font-bold text-white"><WhatsAppIcon className="h-4 w-4" /> WhatsApp</a>
     </nav>
   );
 }

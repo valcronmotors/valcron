@@ -21,9 +21,9 @@ function isActivePath(pathname: string, href: string) {
 }
 
 const linkClass =
-  "relative inline-flex min-h-11 items-center gap-1 px-2.5 py-2 text-[14px] font-medium text-[#3B3B3B] transition-colors duration-180 hover:text-[#111111] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] xl:px-3 xl:text-[15px]";
+  "relative inline-flex min-h-11 items-center gap-1 px-2.5 py-2 text-[14px] font-medium text-white/70 transition-colors duration-180 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:px-3 xl:text-[15px]";
 const linkActive =
-  "text-[#111111] after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2px] after:bg-[#111111]";
+  "text-white after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2px] after:bg-[#3ecf6f]";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -95,7 +95,7 @@ export function Navbar() {
             className="relative z-10 shrink-0"
             onClick={() => setOpen(false)}
           >
-            <BrandLogo size="header" tone="onLight" variant="full" />
+            <BrandLogo size="header" tone="onDark" variant="full" />
           </Link>
 
           <nav
@@ -119,21 +119,23 @@ export function Navbar() {
 
           <div className="relative z-10 ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <div>
-              <CurrencySwitch compact tone="light" />
+              <CurrencySwitch compact tone="dark" />
             </div>
-            <a
-              href={quoteHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden h-10 items-center gap-2 rounded-full bg-[#128c4b] px-4 text-sm font-semibold text-white transition-colors duration-180 hover:bg-[#0e703c] sm:inline-flex lg:h-11"
-            >
-              <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
-              Cotizar por WhatsApp
-            </a>
+            <div className="hidden sm:block">
+              <a
+                href={quoteHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-whatsapp"
+              >
+                <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
+                Cotizar por WhatsApp
+              </a>
+            </div>
             <button
               ref={menuButtonRef}
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center text-[#111111] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center text-white lg:hidden"
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-controls="mobile-nav"
@@ -155,7 +157,7 @@ export function Navbar() {
       {open ? (
         <div
           id="mobile-nav"
-          className="fixed inset-0 z-[70] flex flex-col bg-white pt-[var(--header-height)] lg:hidden"
+          className="fixed inset-0 z-40 flex flex-col bg-[#050608] pt-[var(--header-height)] lg:hidden"
         >
           <nav
             className="flex flex-1 flex-col overflow-y-auto px-5 pb-4"
@@ -168,27 +170,33 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-14 items-center border-b border-[#E5E7EB] text-lg font-semibold ${
-                    active ? "text-[#111111]" : "text-[#3B3B3B]"
+                  className={`flex min-h-14 items-center border-b border-white/10 font-display text-xl font-bold tracking-tight ${
+                    active ? "text-white" : "text-white/65"
                   }`}
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
+                  {active ? (
+                    <span className="ml-3 h-1.5 w-1.5 rounded-full bg-[#3ecf6f]" aria-hidden="true" />
+                  ) : null}
                 </Link>
               );
             })}
           </nav>
-          <div className="grid gap-3 border-t border-[#E5E7EB] px-5 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          <div className="grid gap-3 border-t border-white/10 px-5 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <a
               href={quoteHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-whatsapp h-12 w-full"
+              className="btn-whatsapp w-full"
               onClick={() => setOpen(false)}
             >
               <WhatsAppIcon className="h-4 w-4" />
               Cotizar por WhatsApp
             </a>
+            <p className="text-center text-xs text-white/50">
+              {SITE.address.full}
+            </p>
           </div>
         </div>
       ) : null}

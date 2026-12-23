@@ -37,6 +37,6 @@ export function FinanceSimulator({ priceUsd = 25000, downPaymentDop, vehicleTitl
       {estimate ? <><p className="text-xs font-semibold uppercase tracking-wider text-[#944314]">Cuota estimada mensual</p><p className="mt-2 break-words text-3xl font-bold">{dop(Math.ceil(estimate.monthlyDop))}</p><p className="mt-2 text-sm text-[#50545b]">A financiar: {dop(estimate.financedDop)}</p></> : <p className="text-sm text-[#944314]">Introduce una inicial menor que el precio y un interés anual entre 8% y 30%.</p>}
     </div>
     <p className="mt-3 text-xs leading-relaxed text-[#676a70]">Tasa ilustrativa {interest || "—"}% anual · cambio RD${DEFAULT_TASA_USD_DOP}/US$1. Cuota estimada, sujeta a aprobación bancaria y cotización final.</p>
-    <a className="home-orange-button mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl px-4 text-center text-sm font-semibold" href={whatsappHref(message)} target="_blank" rel="noopener noreferrer">{ctaLabel}</a>
+    <a className="btn-whatsapp mt-5 w-full" href={whatsappHref(message)} target="_blank" rel="noopener noreferrer">{ctaLabel}</a>
   </section>;
 }

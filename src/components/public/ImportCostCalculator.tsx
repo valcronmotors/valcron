@@ -848,7 +848,7 @@ function ImportCalculatorBody() {
                 : [...current, newImportCandidate(id)],
             );
           }}
-          className="home-orange-button min-h-12 rounded-xl px-5 text-sm font-semibold disabled:opacity-40"
+          className="btn-primary disabled:opacity-40"
         >
           Agregar vehículo ({candidates.length}/3)
         </button>

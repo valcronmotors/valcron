@@ -44,14 +44,14 @@ export default async function SubastaNoDisponible() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-6 text-sm font-bold text-white transition hover:bg-[#0e703c] sm:w-auto"
+              className="btn-whatsapp w-full sm:w-auto"
             >
               <WhatsAppIcon className="h-5 w-5 shrink-0" />
               Cotizar por WhatsApp
             </a>
             <Link
               href="/vehiculos"
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#08090b] px-6 text-sm font-semibold text-white transition hover:bg-[#191919] sm:w-auto"
+              className="btn-primary w-full sm:w-auto"
             >
               Ver vehículos de hoy
             </Link>

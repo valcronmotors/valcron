@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { VehiclePhoto } from "@/components/shared/VehiclePhoto";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { whatsappHref } from "@/lib/site";
@@ -61,17 +60,13 @@ export function HomeFinalCta({ vehicle }: { vehicle?: PublicVehicle | null }) {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#0e703c] sm:text-base"
+            className="btn-whatsapp"
           >
             <WhatsAppIcon className="h-5 w-5 shrink-0" />
             Hablar con Valcron
           </a>
-          <Link
-            href="/solicitar-vehiculo"
-            className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-white/40 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10 sm:text-base"
-          >
+          <Link href="/solicitar-vehiculo" className="btn-secondary">
             Solicitar un vehículo
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

@@ -3,8 +3,11 @@ import type { ReactNode } from "react";
 import { PageContainer } from "@/components/public/layout";
 
 /**
- * Editorial page header.
- * Default tone is light (V11). Dark photo heroes remain available when needed.
+ * Encabezado de página (estilo home 2026-12-22): sin foto, una banda
+ * oscura cinematográfica — kicker verde, titular grande blanco, una
+ * línea de subtítulo. Con foto, el hero fotográfico oscuro de siempre.
+ * El nombre del tono se conserva por compatibilidad: «light» ahora
+ * renderiza la banda oscura.
  */
 export function PageHero({
   kicker,
@@ -31,21 +34,27 @@ export function PageHero({
 }) {
   if (tone === "light" || !image) {
     return (
-      <section className={`relative bg-white ${className}`}>
+      <section
+        className={`relative overflow-hidden bg-[#050608] text-white ${className}`}
+      >
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#101216] via-[#050608] to-[#050608]"
+          aria-hidden="true"
+        />
         <PageContainer
           className={
             compact
-              ? "pb-4 pt-6 md:pb-5 md:pt-8"
-              : "pb-8 pt-10 md:pb-10 md:pt-12 lg:pb-12 lg:pt-14"
+              ? "relative pb-6 pt-8 md:pb-7 md:pt-10"
+              : "relative pb-10 pt-12 md:pb-12 md:pt-16 lg:pb-14 lg:pt-[4.5rem]"
           }
         >
           <div className="max-w-[36rem] lg:max-w-[46rem]">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a8d91]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#3ecf6f]">
               {kicker}
             </p>
-            <h1 className="display-xl mt-4 text-balance text-[#08090b]">{title}</h1>
+            <h1 className="display-xl mt-4 text-balance text-white">{title}</h1>
             {subtitle ? (
-              <p className="mt-4 max-w-[32rem] text-[length:var(--text-body-lg)] leading-[1.5] text-[#676a70]">
+              <p className="mt-4 max-w-[32rem] text-[length:var(--text-body-lg)] leading-[1.5] text-white/70">
                 {subtitle}
               </p>
             ) : null}

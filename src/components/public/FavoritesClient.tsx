@@ -85,7 +85,7 @@ export function FavoritesClient() {
         </p>
         <Link
           href="/vehiculos"
-          className="mt-5 inline-flex items-center gap-2 bg-[#08090b] px-6 py-3.5 text-base font-semibold text-white transition hover:bg-[#1c1e22]"
+          className="btn-primary mt-5"
           style={{ borderRadius: "var(--radius-control)" }}
         >
           Ver los vehículos
@@ -130,7 +130,7 @@ export function FavoritesClient() {
               )}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-sm font-semibold text-white transition hover:bg-[#0e703c]"
+              className="btn-whatsapp mt-4 w-full"
             >
               <WhatsAppIcon className="h-4 w-4" />
               Avísame por WhatsApp

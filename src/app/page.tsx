@@ -72,30 +72,31 @@ function buildSearchOptions(
 
 export default async function Home() {
   // Rediseño 2026-12-22 (orden de Gabriel): home visual, de borde a
-  // borde. El catálogo real alimenta el buscador del hero, la foto del
-  // hero (el destacado #1), la cinta de destacados y la imagen del
-  // cierre. Fuera los bloques de accesos por tipo/marca con conteos y la
-  // línea de conteo del hero.
+  // borde. El catálogo real alimenta el buscador del hero, la cinta de
+  // destacados y la imagen del cierre. El hero usa la foto del buque de
+  // carga (importación a primera vista), no un vehículo del catálogo.
+  // Fuera los bloques de accesos por tipo/marca con conteos y la línea
+  // de conteo del hero.
   const auctions = await loadAuctionCatalogVehicles();
   const searchOptions = buildSearchOptions(auctions.data);
   const featured = sortFeaturedVehicles(
     filterAuctionCatalogVehicles(auctions.data),
   );
-  const heroVehicle =
-    featured.find((vehicle) => vehicle.images[0]?.url) ?? featured[0] ?? null;
-  const showcaseVehicles = featured
-    .filter((vehicle) => vehicle.id !== heroVehicle?.id)
-    .slice(0, 8);
+  const showcaseVehicles = featured.slice(0, 8);
   const ctaVehicle =
     featured.find(
-      (vehicle) => vehicle.id !== heroVehicle?.id && vehicle.images[0]?.url,
-    ) ?? null;
+      (vehicle) =>
+        vehicle.images[0]?.url &&
+        !showcaseVehicles.some((showcase) => showcase.id === vehicle.id),
+    ) ??
+    featured.find((vehicle) => vehicle.images[0]?.url) ??
+    null;
 
   return (
     <>
       <JsonLd data={autoDealerJsonLd()} />
       <main>
-        <HomeHero vehicle={heroVehicle} searchOptions={searchOptions} />
+        <HomeHero searchOptions={searchOptions} />
         <HomeShowcase vehicles={showcaseVehicles} error={auctions.error} />
         <HomeHowItWorks />
         <HomeCredentials />
