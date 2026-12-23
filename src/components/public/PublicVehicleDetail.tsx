@@ -648,7 +648,7 @@ export function PublicVehicleDetail({
       {!sold ? (
         <div
           data-sticky-cta
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e8eaed] bg-white/95 px-3 pt-2.5 backdrop-blur-md lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e8eaed] bg-white px-3 pt-2.5 lg:hidden"
           style={{ paddingBottom: "max(0.65rem, env(safe-area-inset-bottom))" }}
         >
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2">

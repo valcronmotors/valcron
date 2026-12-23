@@ -462,9 +462,11 @@ h3 {
 
 .site-header.is-compact {
   height: calc(var(--header-height) - 0.25rem);
-  background-color: rgba(255, 255, 255, 0.94);
-  background-image: none;
-  backdrop-filter: blur(16px);
+  /* Opaco siempre (corrección 2026-12-23): con fondo translúcido y blur
+     el contenido se transparentaba al pasar por debajo y los títulos se
+     veían «cortados» tras el logo y el selector de moneda. */
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
   box-shadow: 0 12px 32px rgba(8, 9, 11, 0.08);
 }
 
