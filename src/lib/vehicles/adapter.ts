@@ -16,6 +16,7 @@ import {
   sortVehicles,
 } from "@/lib/vehicles/filters";
 import { PUBLIC_INVENTORY_CACHE_TAG, PUBLIC_INVENTORY_REVALIDATE_SECONDS } from "@/lib/public-cache";
+import { composeSaleDateTime } from "@/lib/auctions/sale-date";
 import { isMissingPublicPriceModeColumn, vehicleSelectWithoutPublicPriceMode } from "@/lib/public-price-mode";
 import { isMissingAuctionPurchaseColumn, vehicleSelectWithoutAuctionPurchase } from "@/lib/auction-price";
 
@@ -94,7 +95,7 @@ async function attachAuctionSaleDates(
 
   const { data, error } = await supabase
     .from("auction_public_facts")
-    .select("vehicle_id, auction_date")
+    .select("vehicle_id, auction_date, sale_time")
     .in("vehicle_id", ids);
 
   if (error) {
@@ -103,9 +104,14 @@ async function attachAuctionSaleDates(
   }
 
   const dates = new Map<string, string>();
-  for (const row of (data ?? []) as { vehicle_id: string; auction_date: string | null }[]) {
-    if (row.auction_date) {
-      dates.set(row.vehicle_id, row.auction_date);
+  for (const row of (data ?? []) as {
+    vehicle_id: string;
+    auction_date: string | null;
+    sale_time: string | null;
+  }[]) {
+    const composed = composeSaleDateTime(row.auction_date, row.sale_time);
+    if (composed) {
+      dates.set(row.vehicle_id, composed);
     }
   }
   if (!dates.size) {

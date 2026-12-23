@@ -1,4 +1,5 @@
 import { readAuctionMetadata } from "@/lib/auction-admin-fields";
+import { composeSaleDateTime } from "@/lib/auctions/sale-date";
 import { historicalProviderLabel } from "@/lib/auctions/opportunity-admin";
 import type { AuctionOpportunityRow } from "@/lib/website-schema";
 import type { AuctionPlatform, PublicVehicle, VehicleSource } from "@/types/vehicle";
@@ -51,7 +52,7 @@ export function applyOpportunityToPublicVehicle(
       platform,
       lotNumber: opportunity.provider_lot_id,
       sourceUrl: opportunity.source_url,
-      saleDate: meta.auction_date,
+      saleDate: composeSaleDateTime(meta.auction_date, meta.sale_time),
       saleStatus: meta.auction_sale_status,
       buyNowPrice: buyNow,
     },

@@ -96,6 +96,7 @@ export type AuctionAdminMetadata = {
   city?: string | null;
   state?: string | null;
   auction_date?: string | null;
+  sale_time?: string | null;
   seller_type?: string | null;
   price_mode?: AuctionAdminPriceMode | null;
   buy_now_usd?: number | null;
@@ -125,6 +126,7 @@ export function readAuctionMetadata(raw: Record<string, unknown> | null | undefi
     city: typeof meta.city === "string" ? meta.city : null,
     state: typeof meta.state === "string" ? meta.state : null,
     auction_date: typeof meta.auction_date === "string" ? meta.auction_date : null,
+    sale_time: typeof meta.sale_time === "string" ? meta.sale_time : null,
     seller_type: typeof meta.seller_type === "string" ? meta.seller_type : null,
     price_mode: priceMode,
     buy_now_usd: buyNow,

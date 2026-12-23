@@ -149,7 +149,7 @@ function ShowcaseCard({
         />
       </Link>
       <div className={`flex flex-1 flex-col ${large ? "p-5 sm:p-7" : "p-4 sm:p-5"}`}>
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+        <div>
           <h3
             className={`font-display font-bold tracking-tight text-[#111111] ${
               large ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl"
@@ -161,7 +161,7 @@ function ShowcaseCard({
           </h3>
           {sale && !sale.past ? (
             <p
-              className={`text-xs font-semibold ${
+              className={`mt-1 text-xs font-semibold ${
                 sale.urgent ? "text-[#b3401e]" : "text-[#676a70]"
               }`}
             >
