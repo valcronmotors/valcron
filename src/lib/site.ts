@@ -266,6 +266,8 @@ export const PUBLIC_PATHS = [
   "/privacidad",
   "/cookies",
   "/como-funciona",
+  "/seguimiento",
+  "/favoritos",
   "/solicitar-vehiculo",
   "/preguntas-frecuentes",
   "/calculadoras",
