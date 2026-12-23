@@ -16,7 +16,7 @@ const FOOTER_EXPLORE_V2 = [
     href: "https://www.supercarros.com/Dealers/valcronmotorsgroup/",
     label: "Inventario en SuperCarros",
   },
-  { href: "/subastas", label: "Vehículos" },
+  { href: "/vehiculos", label: "Vehículos" },
 ] as const;
 
 const FOOTER_SERVICES_V2 = [

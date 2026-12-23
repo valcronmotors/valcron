@@ -11,8 +11,11 @@ import {
   catalogQueryString,
   filterCatalogVehicles,
   uniqueAnos,
+  uniqueDanos,
   uniqueMarcas,
   uniqueModelos,
+  uniqueTitulos,
+  type TitleBucket,
 } from "@/lib/public-filters";
 import { PUBLIC_INVENTORY_EMPTY } from "@/lib/admin-copy";
 import type { PublicVehicle } from "@/lib/public-catalog";
@@ -27,6 +30,25 @@ export type CatalogFilters = {
   precioMin: string;
   precioMax: string;
   search: string;
+  tipo: string;
+  titulo: string;
+  dano: string;
+  totalMin: string;
+  totalMax: string;
+};
+
+const TIPO_OPTIONS = [
+  { value: "", label: "Todos" },
+  { value: "suv", label: "SUV" },
+  { value: "pickup", label: "Pickups" },
+  { value: "sedan", label: "Sedanes" },
+  { value: "hibridos", label: "Híbridos" },
+] as const;
+
+const TITULO_LABELS: Record<TitleBucket, string> = {
+  clean: "Título limpio (Clean)",
+  salvage: "Salvage",
+  rebuilt: "Rebuilt",
 };
 
 export function VehicleCatalog({
@@ -34,14 +56,16 @@ export function VehicleCatalog({
   initialVehicles = [],
   initialError = null,
   catalogKind = "local",
-  basePath = "/subastas",
+  basePath = "/vehiculos",
+  initialSort = "recent",
 }: {
   initialFilters: CatalogFilters;
   initialVehicles?: PublicVehicle[];
   initialError?: string | null;
   /** Locks catalog boundary — never mixes local stock with auction opportunities. */
   catalogKind?: "local" | "auction";
-  basePath?: "/subastas";
+  basePath?: "/vehiculos";
+  initialSort?: string;
 }) {
   const router = useRouter();
   const vehicles = initialVehicles;
@@ -55,7 +79,12 @@ export function VehicleCatalog({
   const [precioMin, setPrecioMin] = useState(initialFilters.precioMin);
   const [precioMax, setPrecioMax] = useState(initialFilters.precioMax);
   const [search, setSearch] = useState(initialFilters.search);
-  const [sort, setSort] = useState("recent");
+  const [tipo, setTipo] = useState(initialFilters.tipo);
+  const [titulo, setTitulo] = useState(initialFilters.titulo);
+  const [dano, setDano] = useState(initialFilters.dano);
+  const [totalMin, setTotalMin] = useState(initialFilters.totalMin);
+  const [totalMax, setTotalMax] = useState(initialFilters.totalMax);
+  const [sort, setSort] = useState(initialSort);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const marcas = useMemo(() => {
@@ -73,15 +102,30 @@ export function VehicleCatalog({
     if (Number.isFinite(selected) && selected > 0) values.add(selected);
     return [...values].sort((a, b) => b - a);
   }, [ano, vehicles]);
+  const titulos = useMemo(() => uniqueTitulos(vehicles), [vehicles]);
+  const danos = useMemo(() => uniqueDanos(vehicles), [vehicles]);
 
   const visible = useMemo(
     () =>
       filterCatalogVehicles(
         vehicles,
-        { listing, marca, modelo, ano, precioMin, precioMax, search },
+        {
+          listing,
+          marca,
+          modelo,
+          ano,
+          precioMin,
+          precioMax,
+          search,
+          tipo,
+          titulo,
+          dano,
+          totalMin,
+          totalMax,
+        },
         sort,
       ),
-    [ano, listing, marca, modelo, precioMax, precioMin, search, sort, vehicles],
+    [ano, dano, listing, marca, modelo, precioMax, precioMin, search, sort, tipo, titulo, totalMax, totalMin, vehicles],
   );
 
   useEffect(() => {
@@ -93,9 +137,14 @@ export function VehicleCatalog({
       precioMin,
       precioMax,
       search,
+      tipo,
+      titulo,
+      dano,
+      totalMin,
+      totalMax,
     });
     router.replace(qs ? `${basePath}?${qs}` : basePath, { scroll: false });
-  }, [ano, basePath, marca, modelo, precioMax, precioMin, router, search]);
+  }, [ano, basePath, dano, marca, modelo, precioMax, precioMin, router, search, tipo, titulo, totalMax, totalMin]);
 
   function clearFilters() {
     setMarca("");
@@ -104,6 +153,11 @@ export function VehicleCatalog({
     setPrecioMin("");
     setPrecioMax("");
     setSearch("");
+    setTipo("");
+    setTitulo("");
+    setDano("");
+    setTotalMin("");
+    setTotalMax("");
   }
 
   const chips = [
@@ -113,6 +167,21 @@ export function VehicleCatalog({
     search ? { key: "search", label: search } : null,
     precioMin ? { key: "precioMin", label: `Desde US$ ${precioMin}` } : null,
     precioMax ? { key: "precioMax", label: `Hasta US$ ${precioMax}` } : null,
+    tipo
+      ? {
+          key: "tipo",
+          label: TIPO_OPTIONS.find((option) => option.value === tipo)?.label ?? tipo,
+        }
+      : null,
+    titulo
+      ? {
+          key: "titulo",
+          label: TITULO_LABELS[titulo as TitleBucket] ?? titulo,
+        }
+      : null,
+    dano ? { key: "dano", label: dano } : null,
+    totalMin ? { key: "totalMin", label: `Total desde RD$ ${totalMin}` } : null,
+    totalMax ? { key: "totalMax", label: `Total hasta RD$ ${totalMax}` } : null,
   ].filter(Boolean) as { key: string; label: string }[];
 
   const filters = (
@@ -176,6 +245,54 @@ export function VehicleCatalog({
         </select>
       </label>
       <label className="block min-w-0 text-sm text-[#5c5c5c]">
+        Tipo
+        <select
+          value={tipo}
+          onChange={(event) => setTipo(event.target.value)}
+          className={fieldClass}
+        >
+          {TIPO_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      {titulos.length ? (
+        <label className="block min-w-0 text-sm text-[#5c5c5c]">
+          Título
+          <select
+            value={titulo}
+            onChange={(event) => setTitulo(event.target.value)}
+            className={fieldClass}
+          >
+            <option value="">Todos</option>
+            {titulos.map((option) => (
+              <option key={option} value={option}>
+                {TITULO_LABELS[option]}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
+      {danos.length ? (
+        <label className="block min-w-0 text-sm text-[#5c5c5c]">
+          Daño
+          <select
+            value={dano}
+            onChange={(event) => setDano(event.target.value)}
+            className={fieldClass}
+          >
+            <option value="">Todos</option>
+            {danos.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
+      <label className="block min-w-0 text-sm text-[#5c5c5c]">
         Precio mínimo (USD)
         <input
           type="number"
@@ -194,6 +311,28 @@ export function VehicleCatalog({
           inputMode="numeric"
           value={precioMax}
           onChange={(event) => setPrecioMax(event.target.value)}
+          className={fieldClass}
+        />
+      </label>
+      <label className="block min-w-0 text-sm text-[#5c5c5c]">
+        Total en RD$ desde
+        <input
+          type="number"
+          min={0}
+          inputMode="numeric"
+          value={totalMin}
+          onChange={(event) => setTotalMin(event.target.value)}
+          className={fieldClass}
+        />
+      </label>
+      <label className="block min-w-0 text-sm text-[#5c5c5c]">
+        Total en RD$ hasta
+        <input
+          type="number"
+          min={0}
+          inputMode="numeric"
+          value={totalMax}
+          onChange={(event) => setTotalMax(event.target.value)}
           className={fieldClass}
         />
       </label>
@@ -251,7 +390,7 @@ export function VehicleCatalog({
     <div className="grid min-w-0 gap-6 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:items-start lg:gap-10">
       <aside className="hidden lg:block">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8a8d91]">
-          {catalogKind === "auction" ? "Oportunidades" : "Todos los modelos"}
+          {catalogKind === "auction" ? "Vehículos para importar" : "Todos los modelos"}
         </p>
         <nav className="mt-4 grid" aria-label="Filtrar por marca">
           <button
@@ -321,6 +460,10 @@ export function VehicleCatalog({
               aria-label="Ordenar"
             >
               <option value="recent">Más recientes</option>
+              <option value="benefit">Mayor beneficio</option>
+              <option value="sale">Disponibilidad más cercana</option>
+              <option value="total-asc">Total en RD: menor a mayor</option>
+              <option value="total-desc">Total en RD: mayor a menor</option>
               <option value="year">Año</option>
               <option value="price-asc">Precio: menor a mayor</option>
               <option value="price-desc">Precio: mayor a menor</option>
@@ -345,6 +488,11 @@ export function VehicleCatalog({
                   if (chip.key === "search") setSearch("");
                   if (chip.key === "precioMin") setPrecioMin("");
                   if (chip.key === "precioMax") setPrecioMax("");
+                  if (chip.key === "tipo") setTipo("");
+                  if (chip.key === "titulo") setTitulo("");
+                  if (chip.key === "dano") setDano("");
+                  if (chip.key === "totalMin") setTotalMin("");
+                  if (chip.key === "totalMax") setTotalMax("");
                 }}
               >
                 {chip.label} ×
@@ -439,7 +587,7 @@ export function VehicleCatalog({
         {catalogKind === "local" ? (
           <p className="text-center text-sm text-[#676a70]">
             ¿Buscas un vehículo para importar?{" "}
-            <Link href="/subastas" className="font-semibold text-[#2b6cff]">
+            <Link href="/vehiculos" className="font-semibold text-[#2b6cff]">
               Explorar vehículos
             </Link>
           </p>

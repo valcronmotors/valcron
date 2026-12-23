@@ -10,7 +10,7 @@ const STATIC_PATHS = [
   "/",
   "/comprar",
   "/solicitar-vehiculo",
-  "/subastas",
+  "/vehiculos",
   "/importacion",
   "/financiamiento",
   "/servicios",

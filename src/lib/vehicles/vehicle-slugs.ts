@@ -33,9 +33,9 @@ export function buildVehicleSlug(input: {
 }
 
 export function vehiclePath(slug: string) {
-  // Desde la Fase 1 (2026-12-18) las fichas públicas son solo de subasta y
-  // viven en /subastas/[slug]; /inventario/[slug] redirige 301 aquí.
-  return `/subastas/${slug}`;
+  // Las fichas públicas viven en /vehiculos/[slug] (migración 2026-12-22);
+  // /subastas/[slug] redirige 301 aquí vía next.config.
+  return `/vehiculos/${slug}`;
 }
 
 export function matchesVehicleSlug(slug: string, id: string) {

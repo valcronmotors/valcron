@@ -284,7 +284,7 @@ function revalidateVehicles(id?: string) {
   revalidatePath("/admin/inventario");
   revalidatePath("/inventario");
   revalidatePath("/oportunidades");
-  revalidatePath("/subastas");
+  revalidatePath("/vehiculos");
   revalidatePath("/admin/subastas");
   revalidatePath("/");
   revalidatePath("/sitemap.xml");

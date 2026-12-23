@@ -143,7 +143,7 @@ export default async function DealersPage() {
             </div>
             <div className="mt-8 text-center">
               <Link
-                href="/subastas"
+                href="/vehiculos"
                 className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#08090b] px-8 text-sm font-semibold text-white transition hover:bg-[#191919]"
               >
                 Ver vehículos
@@ -390,7 +390,7 @@ export default async function DealersPage() {
                           <WhatsAppIcon className="h-4 w-4" />
                           Cotizar por WhatsApp
                         </a>
-                        <Link href="/subastas" className="btn-secondary">
+                        <Link href="/vehiculos" className="btn-secondary">
                           Ver vehículos de hoy
                         </Link>
                       </div>

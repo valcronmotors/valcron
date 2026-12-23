@@ -1,4 +1,4 @@
-import { BadgeCheck, Star } from "lucide-react";
+import { BadgeCheck, MapPin, Star } from "lucide-react";
 import { PageContainer } from "@/components/public/layout";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { GOOGLE_BUSINESS_PROFILE } from "@/lib/valcron-trust";
@@ -32,6 +32,10 @@ export function HomeCredentials() {
               {item}
             </li>
           ))}
+          <li className="inline-flex items-center gap-2 text-sm font-semibold text-[#17191d]">
+            <MapPin className="h-4 w-4 shrink-0 text-[#0e703c]" aria-hidden="true" />
+            Santo Domingo Este
+          </li>
           <li className="inline-flex items-center gap-2 text-sm font-semibold text-[#17191d]">
             <Star className="h-4 w-4 shrink-0 fill-[#f5a623] text-[#f5a623]" aria-hidden="true" />
             {GOOGLE_BUSINESS_PROFILE.rating.toFixed(1)} en Google (

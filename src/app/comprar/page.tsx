@@ -30,7 +30,7 @@ export default function ComprarPage() {
             <CompactPathTile
               title="Importar desde EE. UU."
               copy="Revisa los vehículos publicados en EE. UU."
-              href="/subastas"
+              href="/vehiculos"
               cta="Ver vehículos"
               image={{ src: EDITORIAL.compactSuv.src, alt: EDITORIAL.compactSuv.alt }}
             />
@@ -51,7 +51,7 @@ export default function ComprarPage() {
             <CompactPathTile
               title="Comprar en EE. UU."
               copy="Más opciones mediante Copart e IAA."
-              href="/subastas"
+              href="/vehiculos"
               cta="Conocer el proceso"
               image={{ src: EDITORIAL.processBrowse.src, alt: EDITORIAL.processBrowse.alt }}
             />

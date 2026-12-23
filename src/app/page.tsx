@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { HomeFeaturedList } from "@/components/home/HomeFeaturedList";
+import { HomeQuickAccess } from "@/components/home/HomeQuickAccess";
+import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
 import { HomeFinalCta } from "@/components/home/HomeFinalCta";
 import { HomeTrust } from "@/components/home/HomeTrust";
 import HomeTeam from "@/components/public/HomeTeam";
@@ -79,12 +81,12 @@ function buildSearchOptions(
 }
 
 export default async function Home() {
-  // Catálogo de subasta completo: alimenta el buscador del hero y la lista
+  // Catálogo de vehículos para importar completo: alimenta el buscador del hero, los accesos rápidos y la lista
   // destacada (12 vehículos, 3 columnas × 4). Sin inventario local (Fase 1).
   const auctions = await loadAuctionCatalogVehicles();
   const searchOptions = buildSearchOptions(auctions.data);
   const liveAuctions = filterAuctionCatalogVehicles(auctions.data);
-  // Sin «desde US$…»: el menor precio de subasta (una puja de US$1) no es un
+  // Sin «desde US$…»: el menor precio suelto no es un
   // precio de compra y destruía la confianza (auditoría 2026-12-21).
   const heroStats = {
     count: liveAuctions.length,
@@ -96,9 +98,11 @@ export default async function Home() {
       <main>
         <HomeHero searchOptions={searchOptions} stats={heroStats} />
         <HomeBrandCarousel />
+        <HomeQuickAccess vehicles={liveAuctions} />
         <HomeFeaturedList vehicles={auctions.data} error={auctions.error} />
         <HomeCredentials />
         <HomeBenefits />
+        <HomeHowItWorks />
         <HomeModelSpotlight />
         <HomeFinalCta />
         <HomeTrust />

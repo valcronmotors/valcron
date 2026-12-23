@@ -22,11 +22,21 @@ import {
 import type { PublicVehicle } from "@/types/vehicle";
 
 /**
- * Orden de destacados por señal comercial: primero las subastas próximas
- * (la fecha manda), luego las unidades con precio publicado, menor millaje,
- * año más reciente y menor precio de subasta.
+ * Orden de destacados (Transformación 2026-12-22, Fase 1): primero el
+ * MAYOR beneficio estimado del desglose (la señal comercial que Gabriel
+ * pidió vender), luego la disponibilidad más cercana, y como desempate
+ * las unidades con precio publicado, menor millaje, año más reciente y
+ * menor precio de compra.
  */
 function compareFeatured(a: PublicVehicle, b: PublicVehicle): number {
+  const benefitA = parseQuoteBreakdown(a.description)?.benefitUsd ?? null;
+  const benefitB = parseQuoteBreakdown(b.description)?.benefitUsd ?? null;
+  if (benefitA !== benefitB) {
+    if (benefitA == null) return 1;
+    if (benefitB == null) return -1;
+    return benefitB - benefitA;
+  }
+
   const saleA = saleDateInfo(a.auction?.saleDate);
   const saleB = saleDateInfo(b.auction?.saleDate);
   const timeA = saleA && !saleA.past ? saleA.date.getTime() : Number.POSITIVE_INFINITY;
@@ -83,7 +93,7 @@ export function HomeFeaturedList({
 
         <div className="mt-10 text-center">
           <Link
-            href="/subastas"
+            href="/vehiculos"
             className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#08090b] px-8 text-sm font-semibold text-white transition hover:bg-[#191919]"
           >
             Ver todos los vehículos

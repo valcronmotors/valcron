@@ -43,22 +43,36 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Transformación 2026-12-22 (Fase 1): el catálogo público vive en
+        // /vehiculos; /subastas queda como redirección 301 permanente para
+        // que los anuncios de Meta y los enlaces ya compartidos (Facebook,
+        // reels, WhatsApp) sigan resolviendo. La query se preserva.
+        source: "/subastas",
+        destination: "/vehiculos",
+        statusCode: 301,
+      },
+      {
+        source: "/subastas/:id",
+        destination: "/vehiculos/:id",
+        statusCode: 301,
+      },
+      {
         // Fase 1 (2026-12-18): el website es solo importación; el catálogo
-        // local /inventario se retira y su tráfico va a /subastas.
+        // local /inventario se retira y su tráfico va a /vehiculos.
         // /inventario/[id] lo resuelve la propia ruta con 301 según el tipo
-        // de ficha (subasta → /subastas/[id]; local → /subastas).
+        // de ficha (importación → /vehiculos/[id]; local → /vehiculos).
         source: "/inventario",
-        destination: "/subastas",
+        destination: "/vehiculos",
         statusCode: 301,
       },
       {
         source: "/vehiculo/veh_015",
-        destination: "/subastas",
+        destination: "/vehiculos",
         statusCode: 301,
       },
       {
         source: "/vehiculo/veh_028",
-        destination: "/subastas",
+        destination: "/vehiculos",
         statusCode: 301,
       },
       {

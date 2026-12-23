@@ -60,7 +60,7 @@ export const PUBLIC_NAV_PRIMARY = [
   { href: "/", label: "Inicio" },
   { href: "/comprar", label: "Comprar" },
   { href: "/financiamiento", label: "Financiamiento" },
-  { href: "/subastas", label: "Vehículos" },
+  { href: "/vehiculos", label: "Vehículos" },
   { href: "/servicios", label: "Servicios" },
   { href: "/nosotros", label: "Nosotros" },
 ] as const;
@@ -102,12 +102,12 @@ export const MEGA_NAV: readonly MegaNavItem[] = [
   {
     id: "vehiculos",
     label: "Vehículos",
-    href: "/subastas",
+    href: "/vehiculos",
     columns: [
       {
         title: "Catálogos",
         links: [
-          { href: "/subastas", label: "Vehículos en EE. UU." },
+          { href: "/vehiculos", label: "Vehículos en EE. UU." },
           { href: "/calculadoras/importacion", label: "Calculadora de importación" },
         ],
       },
@@ -177,7 +177,7 @@ export const HEADER_DIRECT_LINKS = [
  * points straight at the import calculator.
  */
 export const MAIN_NAV = [
-  { href: "/subastas", label: "Vehículos" },
+  { href: "/vehiculos", label: "Vehículos" },
   { href: "/calculadoras/importacion", label: "Calculadora" },
   { href: "/dealers", label: "Para dealers" },
   { href: "/contacto", label: "Contacto" },
@@ -188,16 +188,16 @@ export const HEADER_WHATSAPP_MESSAGE =
   "Hola Valcron, quiero cotizar la importación de un vehículo.";
 
 export const FOOTER_INVENTORY = [
-  { href: "/subastas", label: "Vehículos para importar" },
+  { href: "/vehiculos", label: "Vehículos para importar" },
   { href: "/solicitar-vehiculo", label: "Solicitar vehículo" },
   { href: "/comprar", label: "Cómo comprar" },
 ] as const;
 
 export const FOOTER_SERVICES = [
-  { href: "/subastas", label: "Importación de vehículos" },
+  { href: "/vehiculos", label: "Importación de vehículos" },
   { href: "/contacto", label: "Búsqueda personalizada" },
   { href: "/financiamiento", label: "Financiamiento" },
-  { href: "/subastas", label: "Vehículos en EE. UU." },
+  { href: "/vehiculos", label: "Vehículos en EE. UU." },
   { href: "/importacion", label: "Importación" },
   { href: "/dealers", label: "Para dealers" },
   { href: "/importacion-china-japon", label: "Importación China y Japón" },
@@ -227,7 +227,7 @@ export const FOOTER_COMPANY = [
 
 export const FOOTER_EXPLORE = [
   { href: "/", label: "Inicio" },
-  { href: "/subastas", label: "Vehículos" },
+  { href: "/vehiculos", label: "Vehículos" },
   { href: "/financiamiento", label: "Financiamiento" },
 ] as const;
 
@@ -253,7 +253,7 @@ export const PUBLIC_PATHS = [
   "/importacion-china-japon",
   "/importar",
   "/dealers",
-  "/subastas",
+  "/vehiculos",
   "/servicios",
   "/financiamiento",
   "/contacto",

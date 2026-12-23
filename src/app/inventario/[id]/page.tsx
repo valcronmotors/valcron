@@ -19,5 +19,5 @@ export default async function InventarioDetalleRedirect({
   if (result.data && isAuctionCatalogVehicle(result.data)) {
     permanentRedirect(vehiclePath(result.data.slug));
   }
-  permanentRedirect("/subastas");
+  permanentRedirect("/vehiculos");
 }

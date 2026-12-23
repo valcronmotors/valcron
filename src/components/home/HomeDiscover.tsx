@@ -22,7 +22,7 @@ const TABS = [
     label: "Vehículos",
     title: "Vehículos en Estados Unidos.",
     copy: "Unidades seleccionadas por Valcron en EE. UU., listas para importar.",
-    href: "/subastas",
+    href: "/vehiculos",
     cta: "Ver vehículos",
     image: EDITORIAL.processBrowse,
   },

@@ -34,7 +34,7 @@ export function HomeAuctionCarousel({
             <p className="max-w-[32rem] text-sm leading-relaxed text-[#3B3B3B]">
               Cuando haya oportunidades publicadas, aparecerán aquí. También puedes pedir una búsqueda.
             </p>
-            <Link href="/subastas" className="btn-primary h-11 px-6 text-sm">
+            <Link href="/vehiculos" className="btn-primary h-11 px-6 text-sm">
               Explorar oportunidades
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
@@ -55,7 +55,7 @@ export function HomeAuctionCarousel({
             </div>
             <div className="mt-8 flex justify-center">
               <Link
-                href="/subastas"
+                href="/vehiculos"
                 className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#111111] underline-offset-4 hover:underline"
               >
                 Explorar oportunidades

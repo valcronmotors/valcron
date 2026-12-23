@@ -66,8 +66,8 @@ export function HomeHero({
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#128c4b]" />
             </span>
             <span>
-              {stats.count} vehículos disponibles ahora · total puesto en RD
-              en cada ficha
+              {stats.count} vehículos Buy It Now con el costo total puesto en
+              RD — sin pujas
             </span>
           </p>
         ) : null}

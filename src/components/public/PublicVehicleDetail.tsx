@@ -279,7 +279,7 @@ export function PublicVehicleDetail({
             <li aria-hidden>/</li>
             <li>
               {auctionListing ? (
-                <Link href="/subastas" className="hover:text-[#08090b]">
+                <Link href="/vehiculos" className="hover:text-[#08090b]">
                   Vehículos
                 </Link>
               ) : (
@@ -489,7 +489,7 @@ export function PublicVehicleDetail({
                 Vehículos similares
               </h2>
               <Link
-                href={auctionListing ? "/subastas" : "/inventario"}
+                href={auctionListing ? "/vehiculos" : "/inventario"}
                 className="text-sm font-semibold text-[#08090b] underline-offset-4 hover:underline"
               >
                 Ver más

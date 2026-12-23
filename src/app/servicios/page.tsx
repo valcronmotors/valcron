@@ -17,7 +17,7 @@ const SERVICES = [
   {
     title: "Importación desde EE. UU.",
     copy: "Vehículos en EE. UU. listos para cotizar e importar.",
-    href: "/subastas",
+    href: "/vehiculos",
     cta: "Ver vehículos",
     image: { src: EDITORIAL.compactSuv.src, alt: EDITORIAL.compactSuv.alt },
   },
@@ -38,7 +38,7 @@ const SERVICES = [
   {
     title: "Vehículos en EE. UU.",
     copy: "Compramos en Copart e IAA por ti cuando aplica.",
-    href: "/subastas",
+    href: "/vehiculos",
     cta: "Ver vehículos",
     image: { src: EDITORIAL.processBrowse.src, alt: EDITORIAL.processBrowse.alt },
   },

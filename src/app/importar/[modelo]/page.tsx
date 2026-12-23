@@ -47,7 +47,7 @@ export default async function ImportarModeloPage({
       catalogMake(vehicle).toLowerCase() === page.make.toLowerCase() &&
       modelMatches(catalogModel(vehicle), page.model),
   );
-  const catalogHref = `/subastas?marca=${encodeURIComponent(page.make)}&modelo=${encodeURIComponent(page.model)}`;
+  const catalogHref = `/vehiculos?marca=${encodeURIComponent(page.make)}&modelo=${encodeURIComponent(page.model)}`;
   const others = MODEL_PAGES.filter((item) => item.slug !== page.slug);
 
   return (

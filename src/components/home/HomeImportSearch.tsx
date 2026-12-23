@@ -29,7 +29,7 @@ export function HomeImportSearch({ options }: { options: ImportSearchOptions }) 
     if (make) params.set("marca", make);
     if (model) params.set("modelo", model);
     const qs = params.toString();
-    router.push(qs ? `/subastas?${qs}` : "/subastas");
+    router.push(qs ? `/vehiculos?${qs}` : "/vehiculos");
   }
 
   const selectClass =

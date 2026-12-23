@@ -50,7 +50,7 @@ export default async function SubastaNoDisponible() {
               Cotizar por WhatsApp
             </a>
             <Link
-              href="/subastas"
+              href="/vehiculos"
               className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#08090b] px-6 text-sm font-semibold text-white transition hover:bg-[#191919] sm:w-auto"
             >
               Ver vehículos de hoy

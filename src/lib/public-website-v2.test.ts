@@ -415,7 +415,7 @@ describe("public copy constraints", () => {
       /^Hola Valcron, quiero cotizar este vehículo: 2023 Toyota RAV4/,
     );
     expect(buildVehicleWhatsAppMessage(stock)).toContain(
-      "https://valcronmotors.com/subastas/",
+      "https://valcronmotors.com/vehiculos/",
     );
     expect(buildVehicleWhatsAppMessage(auction)).toMatch(
       /cotización para este vehículo para importar/,

@@ -61,7 +61,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       { type: "h2", id: "siguiente-paso", text: "Siguiente paso" },
       {
         type: "p",
-        text: "Si ya tienes una unidad en mente, revísala con el mismo criterio de [evaluar un vehículo de subasta](/blog/evaluar-vehiculo-subasta-antes-de-ofertar). Si quieres ver las oportunidades ya publicadas, entra al [catálogo de vehículos](/subastas). Para el flujo de importación con Valcron Motors, visita [Importación](/importacion).",
+        text: "Si ya tienes una unidad en mente, revísala con el mismo criterio de [evaluar un vehículo de subasta](/blog/evaluar-vehiculo-subasta-antes-de-ofertar). Si quieres ver las oportunidades ya publicadas, entra al [catálogo de vehículos](/vehiculos). Para el flujo de importación con Valcron Motors, visita [Importación](/importacion).",
       },
     ],
     faq: [
@@ -145,7 +145,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       },
       {
         type: "p",
-        text: "Si quieres el flujo completo de compra en subasta desde RD, abre la [guía para comprar en subastas de Estados Unidos](/guias/comprar-vehiculos-subastas-estados-unidos-desde-rd). Para ver cómo Valcron Motors orienta ese proceso, visita [Vehículos](/subastas).",
+        text: "Si quieres el flujo completo de compra en subasta desde RD, abre la [guía para comprar en subastas de Estados Unidos](/guias/comprar-vehiculos-subastas-estados-unidos-desde-rd). Para ver cómo Valcron Motors orienta ese proceso, visita [Vehículos](/vehiculos).",
       },
     ],
     faq: [
@@ -165,7 +165,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       { kind: "blog", slug: "clean-title-salvage-rebuilt-diferencias" },
       { kind: "guide", slug: "comprar-vehiculos-subastas-estados-unidos-desde-rd" },
     ],
-    cta: { href: "/subastas", label: "Ver vehículos" },
+    cta: { href: "/vehiculos", label: "Ver vehículos" },
   },
   {
     kind: "blog",
@@ -240,7 +240,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       { kind: "guide", slug: "guia-vin-identificar-verificar-vehiculo" },
       { kind: "blog", slug: "copart-vs-iaa-subastas-vehiculos-estados-unidos" },
     ],
-    cta: { href: "/subastas", label: "Ver vehículos" },
+    cta: { href: "/vehiculos", label: "Ver vehículos" },
   },
   {
     kind: "blog",
@@ -298,7 +298,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       },
       {
         type: "p",
-        text: "Cuando quieras pasar de la teoría a una búsqueda concreta, usa [Vehículos](/subastas) o el [catálogo de vehículos](/subastas) si prefieres unidades ya publicadas por Valcron Motors.",
+        text: "Cuando quieras pasar de la teoría a una búsqueda concreta, usa [Vehículos](/vehiculos) o el [catálogo de vehículos](/vehiculos) si prefieres unidades ya publicadas por Valcron Motors.",
       },
     ],
     faq: [
@@ -318,7 +318,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       { kind: "blog", slug: "clean-title-salvage-rebuilt-diferencias" },
       { kind: "guide", slug: "calcular-costo-total-importar-vehiculo" },
     ],
-    cta: { href: "/subastas", label: "Ver vehículos" },
+    cta: { href: "/vehiculos", label: "Ver vehículos" },
   },
   {
     kind: "blog",
@@ -373,7 +373,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       },
       {
         type: "p",
-        text: "Para ver unidades publicadas, abre el [catálogo de vehículos](/subastas). Para el proceso de traer una unidad desde Estados Unidos, sigue la [guía de importación](/guias/importar-vehiculo-estados-unidos-republica-dominicana).",
+        text: "Para ver unidades publicadas, abre el [catálogo de vehículos](/vehiculos). Para el proceso de traer una unidad desde Estados Unidos, sigue la [guía de importación](/guias/importar-vehiculo-estados-unidos-republica-dominicana).",
       },
     ],
     faq: [
@@ -393,7 +393,7 @@ export const BLOG_ARTICLES: ContentArticle[] = [
       { kind: "blog", slug: "errores-comunes-importar-vehiculo-estados-unidos" },
       { kind: "guide", slug: "checklist-vehiculo-usado-antes-de-comprar" },
     ],
-    cta: { href: "/subastas", label: "Ver vehículos" },
+    cta: { href: "/vehiculos", label: "Ver vehículos" },
   },
   {
     kind: "blog",

@@ -65,7 +65,7 @@ export function websiteJsonLd() {
     },
     potentialAction: {
       "@type": "SearchAction",
-      target: `${SITE.url}/subastas?q={search_term_string}`,
+      target: `${SITE.url}/vehiculos?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };
