@@ -38,18 +38,32 @@ export function FavoritesClient() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/public/vehicles?limit=200")
-      .then((response) => response.json())
-      .then((payload: { data?: PublicVehicle[] }) => {
-        if (cancelled) return;
+    (async () => {
+      try {
+        // La API pagina (máx. 48 por página): se traen TODAS las páginas
+        // para que ningún favorito vivo se marque como no disponible.
         const map = new Map<string, PublicVehicle>();
-        for (const vehicle of payload.data ?? []) map.set(vehicle.id, vehicle);
+        let page = 1;
+        let totalPages = 1;
+        while (page <= totalPages && page <= 6) {
+          const response = await fetch(
+            `/api/public/vehicles?limit=48&page=${page}`,
+          );
+          const payload = (await response.json()) as {
+            data?: PublicVehicle[];
+            pagination?: { totalPages?: number };
+          };
+          for (const vehicle of payload.data ?? []) map.set(vehicle.id, vehicle);
+          totalPages = payload.pagination?.totalPages ?? page;
+          page += 1;
+        }
+        if (cancelled) return;
         setLiveById(map);
         setLoaded(true);
-      })
-      .catch(() => {
+      } catch {
         if (!cancelled) setLoaded(true);
-      });
+      }
+    })();
     return () => {
       cancelled = true;
     };
