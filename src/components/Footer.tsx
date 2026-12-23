@@ -44,6 +44,8 @@ const FOOTER_RESOURCES_V2 = [
   { href: "/calculadoras", label: "Calculadoras" },
   { href: "/guias", label: "Guías" },
   { href: "/guias/importacion-por-encargo", label: "Guía de importación por encargo" },
+  { href: "/guias/importar-vehiculo-estados-unidos-republica-dominicana", label: "Cómo importar de EE. UU. a RD" },
+  { href: "/blog/clean-title-salvage-rebuilt-diferencias", label: "Títulos Clean, Salvage y Rebuilt" },
   { href: "/guias/hibridos-ley-103-13", label: "Híbridos y Ley 103-13" },
   { href: "/blog", label: "Blog" },
   { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },
