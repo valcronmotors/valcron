@@ -85,7 +85,7 @@ export function HomeShowcase({
             Destacados
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
-            Listos para importar
+            Oportunidades evaluadas una por una
           </h2>
         </div>
         <Link

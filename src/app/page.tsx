@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeShowcase, sortFeaturedVehicles } from "@/components/home/HomeShowcase";
 import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
+import { HomeEvaluation } from "@/components/home/HomeEvaluation";
 import { HomeCredentials } from "@/components/home/HomeCredentials";
 import { HomeFinalCta } from "@/components/home/HomeFinalCta";
 import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
@@ -90,6 +91,7 @@ export default async function Home() {
       <main>
         <HomeHero searchOptions={searchOptions} />
         <HomeShowcase vehicles={showcaseVehicles} error={auctions.error} />
+        <HomeEvaluation />
         <HomeHowItWorks />
         <HomeCredentials />
         <HomeFinalCta />

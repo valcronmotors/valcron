@@ -15,7 +15,7 @@ export const SITE = {
   heroSubtitle:
     "Vehículos en venta en Santo Domingo Este, búsqueda personalizada y orientación con bancos locales. Encuentra tu próximo vehículo con Valcron Motors.",
   valueProposition:
-    "Valcron Motors en Santo Domingo Este: vehículos disponibles, búsqueda personalizada, financiamiento con bancos locales e importación de vehículos desde EE. UU. cuando aplica.",
+    "Valcron Motors en Santo Domingo Este: cada vehículo de importación se evalúa uno por uno — fotos, daño, grúa real, impuestos y mercado — y solo se publican los que dejan un beneficio real para el cliente.",
   address: {
     street: "Av Principal 20",
     streetAddress: "Av Principal 20",

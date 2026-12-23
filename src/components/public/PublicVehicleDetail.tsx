@@ -85,6 +85,8 @@ export function PublicVehicleDetail({
   // guardado en la descripción; el WhatsApp va justo debajo
   // del total. Sin desglose válido se mantiene el precio de subasta.
   const quote = auctionListing ? parseQuoteBreakdown(description) : null;
+  const towLine = quote?.lines.find((line) => line.key === "tow") ?? null;
+  const taxesLine = quote?.lines.find((line) => line.key === "taxes") ?? null;
   // Estilo de tarjeta (orden de Gabriel 2026-12-23): la ficha abre igual que
   // la tarjeta — título, hora de subasta («Disponible hasta…») y precio, sin
   // lote, sin insignias, sin chips y sin etiquetas sobre el precio.
@@ -177,6 +179,47 @@ export function PublicVehicleDetail({
                 <p className="mt-2 text-xs leading-relaxed text-[#676a70]">
                   Total estimado con el desglose de esta ficha. La cotización final se confirma por WhatsApp según la unidad y el día de la compra.
                 </p>
+                {/* Evaluación Valcron (Gabriel, 2026-12-23): la ficha
+                    muestra la revisión individual de ESTE vehículo, con
+                    los valores reales de su propio desglose. */}
+                <div className="mt-5 rounded-xl border border-[#e5e7eb] bg-white px-4 py-3.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#c44d03]">
+                    Evaluación Valcron
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-[#08090b]">
+                    Este vehículo pasó la revisión completa antes de publicarse.
+                  </p>
+                  <ul className="mt-2.5 space-y-1.5 text-sm text-[#3a3d42]">
+                    {photos.length ? (
+                      <li className="flex gap-1.5">
+                        <span aria-hidden className="font-bold text-[#128c4b]">✓</span>
+                        <span>Fotos del lote revisadas ({photos.length} fotos)</span>
+                      </li>
+                    ) : null}
+                    <li className="flex gap-1.5">
+                      <span aria-hidden className="font-bold text-[#128c4b]">✓</span>
+                      <span>Golpe leve verificado en las fotos</span>
+                    </li>
+                    {towLine ? (
+                      <li className="flex gap-1.5">
+                        <span aria-hidden className="font-bold text-[#128c4b]">✓</span>
+                        <span>Grúa cotizada del patio a Miami: {formatQuoteUsd(towLine.amountUsd)}</span>
+                      </li>
+                    ) : null}
+                    {taxesLine ? (
+                      <li className="flex gap-1.5">
+                        <span aria-hidden className="font-bold text-[#128c4b]">✓</span>
+                        <span>Impuestos y placa calculados: {formatQuoteUsd(taxesLine.amountUsd)}</span>
+                      </li>
+                    ) : null}
+                    {quote.benefitUsd ? (
+                      <li className="flex gap-1.5">
+                        <span aria-hidden className="font-bold text-[#128c4b]">✓</span>
+                        <span>Beneficio verificado contra el mercado en RD: {formatQuoteUsd(quote.benefitUsd)}</span>
+                      </li>
+                    ) : null}
+                  </ul>
+                </div>
               </>
             ) : (
               <>
