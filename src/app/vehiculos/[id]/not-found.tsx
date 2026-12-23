@@ -35,7 +35,7 @@ export default async function SubastaNoDisponible() {
           <p className="mt-4 text-base leading-relaxed text-[#676a70]">
             Este vehículo ya se vendió y la ficha ya no está publicada. Cada día
             entran vehículos nuevos: escríbenos por WhatsApp y te buscamos
-            uno igual o mejor, con el total puesto en RD desde el inicio.
+            uno igual o mejor, con el total desde el inicio.
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
