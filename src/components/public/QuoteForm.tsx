@@ -14,7 +14,7 @@ const SUBJECTS = [
   "Garantía / protección",
   "Vehículo actual",
   "Solicitar vehículo",
-  "Subasta USA",
+  "Comprar en USA",
   "Importar vehículo",
   "Otro",
 ] as const;

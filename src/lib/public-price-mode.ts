@@ -101,13 +101,13 @@ export function formatCustomerFacingPrice(
 export function auctionPublicPriceDisclaimer(mode: PublicPriceMode) {
   switch (mode) {
     case "contact":
-      return "El precio final depende del resultado de la subasta y de los servicios seleccionados.";
+      return "El precio final depende del resultado de la compra en EE. UU. y de los servicios seleccionados.";
     case "from":
-      return "Precio estimado. La cotización final se confirma por WhatsApp según el lote, los servicios y el día de la subasta.";
+      return "Precio estimado. La cotización final se confirma por WhatsApp según la unidad, los servicios y el día de la compra.";
     case "estimated":
-      return "Estimación sujeta al resultado de la subasta y a los costos aplicables.";
+      return "Estimación sujeta al resultado de la compra y a los costos aplicables.";
     case "fixed":
-      return "Precio de compra en subasta. No incluye transporte, impuestos, aduanas ni otros costos de importación.";
+      return "Precio de compra en EE. UU. No incluye transporte, impuestos, aduanas ni otros costos de importación.";
     default:
       return null;
   }
@@ -118,7 +118,7 @@ export function shouldEmitStructuredOfferPrice(mode: PublicPriceMode) {
 }
 
 export const AUCTION_QUOTE_PREFILL =
-  "Me interesa recibir una cotización para este vehículo disponible mediante subasta.";
+  "Me interesa recibir una cotización para este vehículo disponible para importar.";
 
 export const AUCTION_SERVICE_COPY =
   "Valcron Motors puede gestionar la compra, transporte e importación de esta unidad.";

@@ -56,7 +56,7 @@ export default function NosotrosPage() {
               </ul>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/subastas" className="btn-primary">
-                  Ver subastas
+                  Ver vehículos
                 </Link>
                 <Link href="/solicitar-vehiculo" className="btn-secondary">
                   Solicitar vehículo
@@ -91,7 +91,7 @@ export default function NosotrosPage() {
                 <strong className="text-[#08090b]">inventario local</strong> de vehículos
                 ya en el país, listos para ver y probar, y la{" "}
                 <strong className="text-[#08090b]">importación por encargo</strong> desde
-                las subastas de Estados Unidos para quien quiere elegir una unidad
+                Estados Unidos para quien quiere elegir una unidad
                 específica. En ambos casos la regla es la misma: datos verificados contra
                 el documento oficial, costos explicados partida por partida y nada dado
                 por publicado sin verificarlo antes.
@@ -101,7 +101,7 @@ export default function NosotrosPage() {
               <p>
                 La importación por encargo la trabajamos como lo que es: un{" "}
                 <strong className="text-[#08090b]">servicio de gestión</strong>. El
-                cliente es el dueño del vehículo desde la compra en subasta y paga los
+                cliente es el dueño del vehículo desde la compra en EE. UU. y paga los
                 costos reales de su unidad —compra, fees, transporte, flete e impuestos—
                 con sus documentos. Valcron cobra una gestión única de US$1,000 por
                 toda la gestión, para cualquier vehículo, más el servicio de dealer
@@ -113,7 +113,7 @@ export default function NosotrosPage() {
                 Nos especializamos en SUV y pickup de años recientes, que es lo que el
                 mercado dominicano busca, y publicamos contenido propio para que el
                 cliente entienda antes de decidir: cómo funciona el encargo, cómo se lee
-                una ficha de subasta y cómo se aplica la Ley 103-13 a los híbridos.
+                una ficha de vehículo y cómo se aplica la Ley 103-13 a los híbridos.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link href="/guias/importacion-por-encargo" className="btn-secondary">

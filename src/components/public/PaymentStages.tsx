@@ -12,8 +12,8 @@ export const PAYMENT_STAGES = [
   {
     image: "/marketing/suv-lazo-entrega.jpg",
     alt: "SUV nuevo con lazo de entrega en un showroom, fotografía ilustrativa de la compra del vehículo",
-    title: "Etapa 1 · Autorización y compra en subasta (EE. UU.)",
-    text: "Tú apruebas el monto máximo: sin tu aprobación, no se puja. Al ganar la subasta pagas el vehículo —el precio con que se gana— más los fees de la plataforma (Copart o IAAI). Recibes la liquidación oficial de la subasta como respaldo.",
+    title: "Etapa 1 · Autorización y compra en EE. UU.",
+    text: "Tú apruebas el monto máximo: sin tu aprobación, no se compra. Al comprarse la unidad pagas el vehículo —el precio de compra— más los fees de la plataforma (Copart o IAAI). Recibes la liquidación oficial de la compra como respaldo.",
   },
   {
     image: "/marketing/puerto-anochecer-buque.jpg",
@@ -74,7 +74,7 @@ export function PaymentStages({
             </p>
             <p className="mt-1.5 text-sm leading-relaxed">
               {index === 0
-                ? "Apruebas el monto máximo y, al ganar, pagas el vehículo + fees de la subasta."
+                ? "Apruebas el monto máximo y, al comprarse, pagas el vehículo + fees de la compra."
                 : index === 1
                   ? "Pagas la grúa en EE. UU. y el flete marítimo a RD."
                   : "Al llegar: impuestos DGA, primera placa y la gestión de Valcron."}

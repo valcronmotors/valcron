@@ -6,7 +6,7 @@ import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata = publicPageMetadata({
   title: "Preguntas frecuentes",
-  description: `Preguntas frecuentes de ${SITE.shortName} sobre inventario, subastas, importación y financiamiento en República Dominicana.`,
+  description: `Preguntas frecuentes de ${SITE.shortName} sobre inventario, importación y financiamiento en República Dominicana.`,
   path: "/preguntas-frecuentes",
 });
 

@@ -15,7 +15,7 @@ export const SITE = {
   heroSubtitle:
     "Vehículos en venta en Santo Domingo Este, búsqueda personalizada y orientación con bancos locales. Encuentra tu próximo vehículo con Valcron Motors.",
   valueProposition:
-    "Valcron Motors en Santo Domingo Este: vehículos disponibles, búsqueda personalizada, financiamiento con bancos locales y opciones de subasta e importación cuando aplica.",
+    "Valcron Motors en Santo Domingo Este: vehículos disponibles, búsqueda personalizada, financiamiento con bancos locales e importación de vehículos desde EE. UU. cuando aplica.",
   address: {
     street: "Av Principal 20",
     streetAddress: "Av Principal 20",
@@ -60,7 +60,7 @@ export const PUBLIC_NAV_PRIMARY = [
   { href: "/", label: "Inicio" },
   { href: "/comprar", label: "Comprar" },
   { href: "/financiamiento", label: "Financiamiento" },
-  { href: "/subastas", label: "Subastas" },
+  { href: "/subastas", label: "Vehículos" },
   { href: "/servicios", label: "Servicios" },
   { href: "/nosotros", label: "Nosotros" },
 ] as const;
@@ -107,7 +107,7 @@ export const MEGA_NAV: readonly MegaNavItem[] = [
       {
         title: "Catálogos",
         links: [
-          { href: "/subastas", label: "Subastas en EE. UU." },
+          { href: "/subastas", label: "Vehículos en EE. UU." },
           { href: "/calculadoras/importacion", label: "Calculadora de importación" },
         ],
       },
@@ -177,7 +177,7 @@ export const HEADER_DIRECT_LINKS = [
  * points straight at the import calculator.
  */
 export const MAIN_NAV = [
-  { href: "/subastas", label: "Subastas" },
+  { href: "/subastas", label: "Vehículos" },
   { href: "/calculadoras/importacion", label: "Calculadora" },
   { href: "/dealers", label: "Para dealers" },
   { href: "/contacto", label: "Contacto" },
@@ -188,7 +188,7 @@ export const HEADER_WHATSAPP_MESSAGE =
   "Hola Valcron, quiero cotizar la importación de un vehículo.";
 
 export const FOOTER_INVENTORY = [
-  { href: "/subastas", label: "Oportunidades de subasta" },
+  { href: "/subastas", label: "Vehículos para importar" },
   { href: "/solicitar-vehiculo", label: "Solicitar vehículo" },
   { href: "/comprar", label: "Cómo comprar" },
 ] as const;
@@ -197,7 +197,7 @@ export const FOOTER_SERVICES = [
   { href: "/subastas", label: "Importación de vehículos" },
   { href: "/contacto", label: "Búsqueda personalizada" },
   { href: "/financiamiento", label: "Financiamiento" },
-  { href: "/subastas", label: "Subastas" },
+  { href: "/subastas", label: "Vehículos en EE. UU." },
   { href: "/importacion", label: "Importación" },
   { href: "/dealers", label: "Para dealers" },
   { href: "/importacion-china-japon", label: "Importación China y Japón" },
@@ -227,7 +227,7 @@ export const FOOTER_COMPANY = [
 
 export const FOOTER_EXPLORE = [
   { href: "/", label: "Inicio" },
-  { href: "/subastas", label: "Subastas" },
+  { href: "/subastas", label: "Vehículos" },
   { href: "/financiamiento", label: "Financiamiento" },
 ] as const;
 

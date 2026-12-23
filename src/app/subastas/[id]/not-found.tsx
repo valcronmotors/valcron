@@ -33,8 +33,8 @@ export default async function SubastaNoDisponible() {
             Este vehículo se vendió
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#676a70]">
-            El lote salió de subasta y la ficha ya no está publicada. Cada día
-            entran oportunidades nuevas: escríbenos por WhatsApp y te buscamos
+            Este vehículo ya se vendió y la ficha ya no está publicada. Cada día
+            entran vehículos nuevos: escríbenos por WhatsApp y te buscamos
             uno igual o mejor, con el total puesto en RD desde el inicio.
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -53,7 +53,7 @@ export default async function SubastaNoDisponible() {
               href="/subastas"
               className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#08090b] px-6 text-sm font-semibold text-white transition hover:bg-[#191919] sm:w-auto"
             >
-              Ver subastas de hoy
+              Ver vehículos de hoy
             </Link>
           </div>
         </div>
@@ -61,7 +61,7 @@ export default async function SubastaNoDisponible() {
         {similares.length ? (
           <section className="mt-14">
             <h2 className="text-center font-display text-2xl font-bold tracking-tight">
-              Oportunidades vigentes que te pueden interesar
+              Vehículos vigentes que te pueden interesar
             </h2>
             <div className="mt-7 grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {similares.map((vehicle) => (

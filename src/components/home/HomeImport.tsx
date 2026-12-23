@@ -13,7 +13,7 @@ const steps = [
     title: "Compra en Copart o IAAI",
     text: "Compramos la opción que apruebes.",
     image: "/marketing/patio-suv-subasta.jpg",
-    alt: "Filas de SUV en un patio de subasta, fotografía ilustrativa de compra en subasta",
+    alt: "Filas de SUV en un patio en EE. UU., fotografía ilustrativa de compra en EE. UU.",
   },
   {
     title: "Transporte y flete",

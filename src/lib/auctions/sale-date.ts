@@ -74,7 +74,7 @@ export function saleDateInfo(
 
   return {
     date,
-    label: past ? `Subasta del ${DAY_MONTH.format(date)}` : `Se subasta ${when} · ${time}`,
+    label: past ? `Cerró el ${DAY_MONTH.format(date)}` : `Disponible hasta ${when} · ${time}`,
     urgent,
     past,
   };

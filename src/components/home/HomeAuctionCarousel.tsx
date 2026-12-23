@@ -22,7 +22,7 @@ export function HomeAuctionCarousel({
       <PageContainer wide>
         <div className="mb-6 flex flex-col items-center gap-2 text-center sm:mb-8">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-            Oportunidades de subasta
+            Vehículos para importar
           </p>
           <h2 className="font-display text-2xl font-bold tracking-tight text-[#111111] md:text-3xl">
             Seleccionadas por Valcron

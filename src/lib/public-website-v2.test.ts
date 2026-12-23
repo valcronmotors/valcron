@@ -90,7 +90,7 @@ describe("public website v2 navigation", () => {
       "Inicio",
       "Comprar",
       "Financiamiento",
-      "Subastas",
+      "Vehículos",
       "Servicios",
       "Nosotros",
     ]);
@@ -98,7 +98,7 @@ describe("public website v2 navigation", () => {
       "Inicio",
       "Comprar",
       "Financiamiento",
-      "Subastas",
+      "Vehículos",
       "Servicios",
       "Nosotros",
       "Contacto",
@@ -113,7 +113,7 @@ describe("public website v2 navigation", () => {
       "Inicio",
       "Comprar",
       "Financiamiento",
-      "Subastas",
+      "Vehículos",
       "Servicios",
       "Nosotros",
       "Blog",
@@ -139,7 +139,7 @@ describe("public website v2 navigation", () => {
     const vehiculos = MEGA_NAV.find((item) => item.id === "vehiculos");
     expect(
       vehiculos?.columns.flatMap((c) => c.links.map((l) => l.label)),
-    ).toEqual(["Subastas en EE. UU.", "Calculadora de importación"]);
+    ).toEqual(["Vehículos en EE. UU.", "Calculadora de importación"]);
 
     const comprar = MEGA_NAV.find((item) => item.id === "comprar");
     expect(
@@ -265,10 +265,10 @@ describe("auction vs Valcron labels and CTAs", () => {
     );
     const reserved = toPublicVehicle(row({ status: "reserved" }));
     expect(publicListingBadge(stock).label).toBe("Disponible en Valcron");
-    expect(publicListingBadge(auction).label).toBe("Oportunidad de subasta");
+    expect(publicListingBadge(auction).label).toBe("Para importar");
     expect(publicListingBadge(reserved).label).toBe("Reservado");
     expect(availabilityLabel("available_rd")).toBe("Disponible en Valcron");
-    expect(availabilityLabel("auction")).toBe("Oportunidad de subasta");
+    expect(availabilityLabel("auction")).toBe("Para importar");
   });
 
   it("uses different public CTAs for dealer stock and auction vehicles", () => {
@@ -280,7 +280,7 @@ describe("auction vs Valcron labels and CTAs", () => {
     expect(publicVehicleInquiryLabel(auction)).toBe("Solicitar cotización");
     expect(publicVehicleCardActionLabel(stock)).toBe("WhatsApp");
     expect(publicVehicleCardActionLabel(auction)).toBe("Cotizar");
-    expect(AUCTION_QUOTE_PREFILL).toMatch(/disponible mediante subasta/i);
+    expect(AUCTION_QUOTE_PREFILL).toMatch(/disponible para importar/i);
     expect(AUCTION_SERVICE_COPY).toMatch(/compra, transporte e importación/i);
   });
 
@@ -418,7 +418,7 @@ describe("public copy constraints", () => {
       "https://valcronmotors.com/subastas/",
     );
     expect(buildVehicleWhatsAppMessage(auction)).toMatch(
-      /cotización para esta oportunidad de subasta/,
+      /cotización para este vehículo para importar/,
     );
   });
 });

@@ -66,7 +66,7 @@ export function HomeHero({
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#128c4b]" />
             </span>
             <span>
-              {stats.count} oportunidades en subasta ahora · total puesto en RD
+              {stats.count} vehículos disponibles ahora · total puesto en RD
               en cada ficha
             </span>
           </p>

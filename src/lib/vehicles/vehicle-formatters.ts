@@ -235,7 +235,7 @@ export function buildVehicleWhatsAppMessage(vehicle: PublicVehicle) {
       : vehicle.pricing.landedEstimateUsd
         ? ` ${landedEstimateLabel(vehicle.pricing.landedEstimateUsd)}. Sujeto a cotización final.`
         : "";
-    return `Hola, me interesa recibir una cotización para esta oportunidad de subasta: ${title}${lotPart}.${estimate} ${url}`;
+    return `Hola, me interesa recibir una cotización para este vehículo para importar: ${title}${lotPart}.${estimate} ${url}`;
   }
   if (vehicle.availability === "sold") {
     return `Hola, me interesa un vehículo similar a este: ${title}. ${url}`;

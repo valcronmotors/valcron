@@ -20,7 +20,7 @@ export const HOME_FAQS = [
     a: "Sí. Indica marca, modelo, año, presupuesto y preferencias. Revisamos inventario y otras fuentes adecuadas.",
   },
   {
-    q: "¿Cómo funcionan las subastas?",
+    q: "¿Cómo consiguen los vehículos en EE. UU.?",
     a: "Plataformas como Copart e IAA publican vehículos con fotos y datos de lote. Te ayudamos a evaluar y cotizar el proceso. Son plataformas, no socios de Valcron.",
   },
   {
@@ -37,11 +37,11 @@ export const PAGE_FAQS = [
   ...HOME_FAQS,
   {
     q: "¿Cómo funciona la importación por encargo?",
-    a: "Es un servicio de gestión: tú eliges el vehículo en subasta en EE. UU. (Copart o IAAI) y eres su dueño desde la compra. Valcron gestiona la compra, la grúa, el flete marítimo, el despacho en aduana (DGA) y la primera placa, y cobra una gestión única de US$1,000 por toda la gestión. El paso a paso completo está en nuestra guía de importación por encargo.",
+    a: "Es un servicio de gestión: tú eliges el vehículo que compramos para ti en EE. UU. (Copart o IAAI) y eres su dueño desde la compra. Valcron gestiona la compra, la grúa, el flete marítimo, el despacho en aduana (DGA) y la primera placa, y cobra una gestión única de US$1,000 por toda la gestión. El paso a paso completo está en nuestra guía de importación por encargo.",
   },
   {
-    q: "¿Qué incluye el precio publicado de un vehículo de subasta?",
-    a: "El precio publicado es la compra estimada en subasta más los fees de la subasta más US$1,000. No incluye flete, impuestos de importación, primera placa ni gestión: esos se cotizan aparte, por WhatsApp, según la unidad y la ruta.",
+    q: "¿Qué incluye el precio publicado de un vehículo para importar?",
+    a: "El precio publicado es la compra estimada en EE. UU. más los fees de la compra más US$1,000. No incluye flete, impuestos de importación, primera placa ni gestión: esos se cotizan aparte, por WhatsApp, según la unidad y la ruta.",
   },
   {
     q: "¿Cuánto cuesta la gestión de Valcron en un encargo?",
@@ -57,7 +57,7 @@ export const PAGE_FAQS = [
   },
   {
     q: "¿Cómo se paga la gestión del encargo?",
-    a: "El encargo se formaliza con contrato de gestión: primero se entrega el Dealer Fee para reservar la gestión y, una vez adjudicada la subasta, se cubren la compra, los fees de subasta y la grúa en los plazos acordados. Cada pago queda documentado.",
+    a: "El encargo se formaliza con contrato de gestión: primero se entrega el Dealer Fee para reservar la gestión y, una vez comprada la unidad, se cubren la compra, los fees de compra y la grúa en los plazos acordados. Cada pago queda documentado.",
   },
   {
     q: "¿Los vehículos híbridos tienen algún beneficio al importar?",
@@ -79,8 +79,8 @@ export const HOME_ARTICLES = [
   {
     href: "/guias/comprar-vehiculos-subastas-estados-unidos-desde-rd",
     category: "Guías",
-    title: "Subastas desde República Dominicana",
-    excerpt: "Cómo leer opciones en plataformas como Copart e IAA antes de ofertar.",
+    title: "Comprar vehículos en EE. UU. desde República Dominicana",
+    excerpt: "Cómo evaluamos opciones en plataformas como Copart e IAA antes de comprar.",
     image: {
       src: "/marketing/seleccion-vehiculos.jpg",
       alt: "Grupo de vehículos, fotografía ilustrativa de búsqueda de opciones",

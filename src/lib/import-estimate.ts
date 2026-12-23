@@ -176,7 +176,7 @@ export function previewImportCosts(v: ImportCandidate) {
   if (!Number.isFinite(totalUsd) || totalUsd * v.fx > 1e12) return null;
   const lines = [
     { key: "purchase", label: "Compra del vehículo", usd: v.purchaseUsd },
-    { key: "auction", label: "Fee de subasta", usd: fees.total },
+    { key: "auction", label: "Fee de compra", usd: fees.total },
     { key: "inland", label: "Grúa USA", usd: v.inlandUsd },
     { key: "freight", label: "Flete marítimo", usd: v.freightUsd },
     ...(taxAmount !== null
@@ -257,7 +257,7 @@ export function clientQuoteLines(v: ImportCandidate) {
     { key: "purchase", label: "Compra del vehículo", usd: v.purchaseUsd },
     {
       key: "auction",
-      label: "Fees de subasta",
+      label: "Fees de compra",
       usd: r.fees.total,
     },
     { key: "inland", label: "Transporte terrestre en USA", usd: v.inlandUsd },

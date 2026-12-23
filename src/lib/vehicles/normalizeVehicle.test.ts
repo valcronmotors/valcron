@@ -108,7 +108,7 @@ describe("vehicle normalization", () => {
     expect(vehicle.listingKind).toBe("auction");
     expect(vehicle.availability).toBe("auction");
     expect(vehicle.source).toBe("manual");
-    expect(publicListingBadge(vehicle).label).toBe("Oportunidad de subasta");
+    expect(publicListingBadge(vehicle).label).toBe("Para importar");
     expect(publicListingBadge(toPublicVehicle(row())).label).toBe("Disponible en Valcron");
   });
 

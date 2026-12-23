@@ -16,7 +16,7 @@ const FOOTER_EXPLORE_V2 = [
     href: "https://www.supercarros.com/Dealers/valcronmotorsgroup/",
     label: "Inventario en SuperCarros",
   },
-  { href: "/subastas", label: "Subastas" },
+  { href: "/subastas", label: "Vehículos" },
 ] as const;
 
 const FOOTER_SERVICES_V2 = [
@@ -72,7 +72,7 @@ export function Footer({
               <BrandLogo size="footer" tone="onDark" variant="full" />
             </Link>
             <p className="mt-3 max-w-[16rem] text-[0.8125rem] leading-relaxed text-[#d4d7de]">
-              Valcron Motors Group, SRL — vehículos, subastas e importación en
+              Valcron Motors Group, SRL — vehículos e importación en
               República Dominicana.
             </p>
             <FooterSocialIcons className="mt-4" />
@@ -121,7 +121,7 @@ export function Footer({
         <div className="mt-6 border-t border-white/10 pt-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
             <h2 className={headingClass + " mb-0 shrink-0"}>
-              Subastas con las que trabajamos
+              Compramos en EE. UU.
             </h2>
             <ul className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[0.875rem] text-[#d4d7de] sm:justify-end">
               {FOOTER_AUCTIONS.map((auction, index) => (

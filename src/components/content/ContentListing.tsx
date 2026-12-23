@@ -26,7 +26,7 @@ const COPY: Record<
   guide: {
     kicker: "Guías",
     title: "Pasos claros, sin tecnicismos",
-    subtitle: "Recursos permanentes sobre inventario, subastas e importación.",
+    subtitle: "Recursos permanentes sobre inventario e importación.",
     empty: "Pronto publicaremos nuevas guías.",
     image: PAGE_HERO_IMAGES.importacion,
     imageAlt: PAGE_HERO_ALTS.importacion,

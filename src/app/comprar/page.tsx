@@ -10,7 +10,7 @@ import { SITE, whatsappHref } from "@/lib/site";
 export const metadata = publicPageMetadata({
   title: "Cómo comprar un vehículo en Valcron Motors",
   description:
-    "Inventario local, búsqueda personalizada, financiamiento u opciones de subasta. Proceso claro en Santo Domingo Este.",
+    "Inventario local, búsqueda personalizada, financiamiento u opciones de importación. Proceso claro en Santo Domingo Este.",
   path: "/comprar",
 });
 
@@ -20,7 +20,7 @@ export default function ComprarPage() {
       <PageHero
         kicker="Comprar"
         title="Elige tu camino"
-        subtitle={`Inventario, búsqueda o subasta — ${SITE.shortName} te orienta sin rodeos.`}
+        subtitle={`Inventario, búsqueda o importación — ${SITE.shortName} te orienta sin rodeos.`}
       />
 
       <Section className="section-light bg-[#f7f8fa]" tight>
@@ -28,10 +28,10 @@ export default function ComprarPage() {
           <SectionHeader kicker="Opciones" title="Entiéndelo de un vistazo" />
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <CompactPathTile
-              title="Importar desde subasta"
-              copy="Revisa las oportunidades publicadas en EE. UU."
+              title="Importar desde EE. UU."
+              copy="Revisa los vehículos publicados en EE. UU."
               href="/subastas"
-              cta="Ver subastas"
+              cta="Ver vehículos"
               image={{ src: EDITORIAL.compactSuv.src, alt: EDITORIAL.compactSuv.alt }}
             />
             <CompactPathTile
@@ -49,7 +49,7 @@ export default function ComprarPage() {
               image={{ src: EDITORIAL.processFinance.src, alt: EDITORIAL.processFinance.alt }}
             />
             <CompactPathTile
-              title="Subasta"
+              title="Comprar en EE. UU."
               copy="Más opciones mediante Copart e IAA."
               href="/subastas"
               cta="Conocer el proceso"

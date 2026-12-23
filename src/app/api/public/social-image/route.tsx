@@ -18,7 +18,7 @@ export async function GET() {
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ display: "flex", fontSize: 72, fontWeight: 700 }}>Tu próximo vehículo.</div>
         <div style={{ display: "flex", fontSize: 72, fontWeight: 700, color: "#ec752f" }}>A tu manera.</div>
-        <div style={{ display: "flex", fontSize: 26, color: "#d4d7de" }}>Inventario · Subastas · Importación por encargo</div>
+        <div style={{ display: "flex", fontSize: 26, color: "#d4d7de" }}>Inventario · Vehículos · Importación por encargo</div>
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, borderTop: "1px solid #555", paddingTop: 24 }}>
         <span>{SITE.address.city}, República Dominicana</span>

@@ -86,7 +86,7 @@ export function HomeFeaturedList({
             href="/subastas"
             className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#08090b] px-8 text-sm font-semibold text-white transition hover:bg-[#191919]"
           >
-            Ver todas las subastas
+            Ver todos los vehículos
           </Link>
           <p className="mt-4 text-sm text-[#676a70]">
             ¿No ves el que buscas?{" "}
@@ -135,7 +135,7 @@ function FeaturedCard({ vehicle }: { vehicle: PublicVehicle }) {
         />
         {hasPrice && !quote ? (
           <span className="absolute right-3 top-3 rounded-md bg-[#ec752f] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-white shadow-sm">
-            Precio en subasta
+            Precio fijo
           </span>
         ) : null}
       </Link>

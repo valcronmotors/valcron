@@ -247,10 +247,10 @@ function CandidateCard({
           </button>
         ) : null}
       </div>
-      <section aria-label="Subasta" className="grid gap-3">
-        <h5 className="font-bold">1. Subasta</h5>
+      <section aria-label="Compra en EE. UU." className="grid gap-3">
+        <h5 className="font-bold">1. Compra en EE. UU.</h5>
         {numeric("purchaseUsd", "Precio de compra estimado (US$)", 0.01)}
-        <Field label="Subasta">
+        <Field label="Plataforma">
           <select
             className={inputClass}
             value={v.provider}
@@ -270,7 +270,7 @@ function CandidateCard({
             className="rounded-xl bg-[#fff7f0] p-3 text-sm"
           >
             <p className="font-bold">
-              Fee de subasta estimado: {usd(previewFees.total)}
+              Fee de compra estimado: {usd(previewFees.total)}
             </p>
             <p className="mt-1 text-xs text-[#676a70]">
               Buyer fee {usd(previewFees.buyer)} · Internet{" "}

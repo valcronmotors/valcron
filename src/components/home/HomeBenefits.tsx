@@ -6,9 +6,9 @@ const BENEFITS = [
   {
     icon: Gavel,
     image: "/marketing/subasta-martillo.jpg",
-    alt: "Martillo de subasta sobre su base, fotografía ilustrativa",
-    title: "Precio de subasta, sin sobreprecio",
-    text: "Compras en Copart o IAAI al precio de la subasta, sin el margen de un vehículo ya importado.",
+    alt: "Martillo sobre su base, fotografía ilustrativa",
+    title: "Precio de compra en EE. UU., sin sobreprecio",
+    text: "Compramos en Copart o IAAI por ti, al precio de compra en EE. UU., sin el margen de un vehículo ya importado.",
   },
   {
     icon: Calculator,
@@ -21,7 +21,7 @@ const BENEFITS = [
     icon: Ship,
     image: "/marketing/transporte-portavehiculos.jpg",
     alt: "Camión portavehículos transportando unidades importadas",
-    title: "Del patio de subasta a tu puerta",
+    title: "De EE. UU. a tu puerta",
     text: "Compra, flete, aduana y primera placa coordinados por Valcron hasta la entrega en República Dominicana.",
   },
   {

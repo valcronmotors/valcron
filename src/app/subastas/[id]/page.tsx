@@ -177,7 +177,7 @@ export default async function SubastaDetallePage({
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Inicio", path: "/" },
-          { name: "Subastas", path: "/subastas" },
+          { name: "Vehículos", path: "/subastas" },
           { name: title, path: vehiclePath(result.data.slug) },
         ])}
       />

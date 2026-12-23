@@ -39,7 +39,7 @@ export function SearchRequestForm() {
         return;
       }
       const mensaje = [
-        "Te lo buscamos (sin resultados en subastas):",
+        "Te lo buscamos (sin resultados en el catálogo):",
         `Vehículo que busca: ${modelo}`,
         presupuesto ? `Presupuesto: US$ ${presupuesto}` : null,
       ]
@@ -79,7 +79,7 @@ export function SearchRequestForm() {
         Te lo buscamos
       </p>
       <p className="mt-2 max-w-md text-sm leading-relaxed text-[#676a70]">
-        No apareció con esos filtros, pero lo conseguimos en subasta en EE. UU.
+        No apareció con esos filtros, pero lo conseguimos en EE. UU.
         Déjanos el modelo, tu presupuesto y tu WhatsApp, y te avisamos con
         opciones.
       </p>

@@ -162,7 +162,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       { type: "h2", id: "despues", text: "Después de ganar" },
       {
         type: "p",
-        text: "Documenta el lote, el pago y el transporte. Enlaza el caso con la [guía de importación](/guias/importar-vehiculo-estados-unidos-republica-dominicana). Si prefieres que Valcron Motors busque por ti, usa [Subastas](/subastas) o WhatsApp.",
+        text: "Documenta el lote, el pago y el transporte. Enlaza el caso con la [guía de importación](/guias/importar-vehiculo-estados-unidos-republica-dominicana). Si prefieres que Valcron Motors busque por ti, usa [Vehículos](/subastas) o WhatsApp.",
       },
     ],
     faq: [
@@ -182,7 +182,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       { kind: "blog", slug: "evaluar-vehiculo-subasta-antes-de-ofertar" },
       { kind: "guide", slug: "importar-vehiculo-estados-unidos-republica-dominicana" },
     ],
-    cta: { href: "/subastas", label: "Ver subastas" },
+    cta: { href: "/subastas", label: "Ver vehículos" },
   },
   {
     kind: "guide",
@@ -274,7 +274,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       { kind: "guide", slug: "comprar-vehiculos-subastas-estados-unidos-desde-rd" },
       { kind: "blog", slug: "copart-vs-iaa-subastas-vehiculos-estados-unidos" },
     ],
-    cta: { href: "/subastas", label: "Ver subastas" },
+    cta: { href: "/subastas", label: "Ver vehículos" },
   },
   {
     kind: "guide",
@@ -432,7 +432,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       {
         type: "callout",
         title: "Compra local vs importar",
-        text: "Localmente ves el auto ya. Importar añade tiempo y partidas. Ninguna es “mejor” en abstracto: depende de stock, plazo y tolerancia a incertidumbre. Compara con el [catálogo de subastas](/subastas).",
+        text: "Localmente ves el auto ya. Importar añade tiempo y partidas. Ninguna es “mejor” en abstracto: depende de stock, plazo y tolerancia a incertidumbre. Compara con el [catálogo de vehículos](/subastas).",
       },
     ],
     faq: [
@@ -452,7 +452,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       { kind: "blog", slug: "vehiculos-hibridos-republica-dominicana" },
       { kind: "guide", slug: "importar-vehiculo-estados-unidos-republica-dominicana" },
     ],
-    cta: { href: "/subastas", label: "Ver subastas" },
+    cta: { href: "/subastas", label: "Ver vehículos" },
   },
   {
     kind: "guide",
@@ -531,7 +531,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       { kind: "guide", slug: "checklist-vehiculo-usado-antes-de-comprar" },
       { kind: "blog", slug: "clean-title-salvage-rebuilt-diferencias" },
     ],
-    cta: { href: "/subastas", label: "Ver subastas" },
+    cta: { href: "/subastas", label: "Ver vehículos" },
   },
   {
     kind: "guide",
@@ -539,7 +539,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
     title: "Importación por encargo: cómo funciona el servicio paso a paso",
     seoTitle: "Importación por encargo en República Dominicana",
     description:
-      "Cómo funciona la importación por encargo con Valcron Motors: tú eliges el vehículo y eres su dueño; nosotros gestionamos subasta, transporte, aduana y primera placa. Pasos, costos y gestión única de US$1,000.",
+      "Cómo funciona la importación por encargo con Valcron Motors: tú eliges el vehículo y eres su dueño; nosotros gestionamos la compra, el transporte, la aduana y la primera placa. Pasos, costos y gestión única de US$1,000.",
     publishedAt: "2026-12-02",
     updatedAt: "2026-12-02",
     category: "Importación",
@@ -596,7 +596,7 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
       },
       {
         type: "p",
-        text: "Si todavía estás en la etapa de entender el proceso general, la [guía completa para importar un vehículo desde Estados Unidos](/guias/importar-vehiculo-estados-unidos-republica-dominicana) y la [guía de costo total](/guias/calcular-costo-total-importar-vehiculo) son el complemento natural de esta página. Y si prefieres ver las oportunidades ya publicadas, revisa el [catálogo de subastas](/subastas).",
+        text: "Si todavía estás en la etapa de entender el proceso general, la [guía completa para importar un vehículo desde Estados Unidos](/guias/importar-vehiculo-estados-unidos-republica-dominicana) y la [guía de costo total](/guias/calcular-costo-total-importar-vehiculo) son el complemento natural de esta página. Y si prefieres ver las oportunidades ya publicadas, revisa el [catálogo de vehículos](/subastas).",
       },
     ],
     faq: [

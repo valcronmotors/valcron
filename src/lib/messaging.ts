@@ -136,5 +136,5 @@ export function draftIaReply(input: {
   const interest = input.vehiculo
     ? `Vi tu interés en ${input.vehiculo}. `
     : "";
-  return `Hola ${input.nombre.split(" ")[0]}, soy el Asesor IA de Valcron Motors. ${interest}${stockLine} También podemos buscar unidades en plataformas de subasta como Copart e IAA. Si aplica Ley 103-13, un asesor humano valida la elegibilidad. ¿Te paso con un vendedor o agendamos visita en ${SITE.address.street}?`;
+  return `Hola ${input.nombre.split(" ")[0]}, soy el Asesor IA de Valcron Motors. ${interest}${stockLine} También podemos buscar unidades en plataformas de EE. UU. como Copart e IAA. Si aplica Ley 103-13, un asesor humano valida la elegibilidad. ¿Te paso con un vendedor o agendamos visita en ${SITE.address.street}?`;
 }

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "vehículos en venta Santo Domingo Este",
     "comprar vehículo RD",
     "financiamiento de vehículos RD",
-    "subastas de vehículos USA",
+    "vehículos para importar desde USA",
     "importación de vehículos RD",
     "dealer Santo Domingo Este",
   ],

@@ -10,7 +10,7 @@ import { publicPageMetadata } from "@/lib/seo";
 export const metadata = publicPageMetadata({
   title: "Importa tu vehículo a República Dominicana",
   description:
-    "Importa por encargo con Valcron Motors: búsqueda, compra en subasta, transporte y entrega en RD. Calcula un estimado y solicita tu cotización por WhatsApp.",
+    "Importa por encargo con Valcron Motors: búsqueda, compra en EE. UU., transporte y entrega en RD. Calcula un estimado y solicita tu cotización por WhatsApp.",
   path: "/importacion",
 });
 const steps = [
@@ -102,7 +102,7 @@ export default async function ImportacionPage() {
               href="/subastas"
               className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#08090b] px-5 font-semibold text-white"
             >
-              Ver oportunidades de subasta
+              Ver vehículos para importar
             </Link>
             <a
               href={whatsappHref(
@@ -136,7 +136,7 @@ export default async function ImportacionPage() {
                 Guía de importación por encargo
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#676a70]">
-                El proceso paso a paso: selección en subasta, compra estimada y
+                El proceso paso a paso: selección en EE. UU., compra estimada y
                 fees, grúa, flete marítimo, aduana, primera placa y entrega — y
                 la gestión única de US$1,000 de Valcron.
               </p>

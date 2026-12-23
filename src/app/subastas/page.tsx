@@ -13,9 +13,9 @@ import { SITE, whatsappHref } from "@/lib/site";
 import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata = publicPageMetadata({
-  title: "Subastas de vehículos de EE. UU. para RD",
+  title: "Vehículos para importar de EE. UU. a República Dominicana",
   description:
-    "Vehículos seleccionados por Valcron en plataformas de subasta de EE.UU. (Copart e IAA). Cotización clara. Santo Domingo Este.",
+    "Vehículos seleccionados por Valcron en EE. UU. (Copart e IAA), con precio fijo y el total puesto en RD. Cotización clara. Santo Domingo Este.",
   path: "/subastas",
 });
 
@@ -79,7 +79,7 @@ const PLATFORMS = [
   },
   {
     name: "IAA",
-    copy: "Otra plataforma de subasta. Revisamos datos antes de avanzar.",
+    copy: "Otra plataforma de compra en EE. UU. Revisamos datos antes de avanzar.",
   },
 ];
 
@@ -137,8 +137,8 @@ export default function SubastasPage({
   return (
     <main>
       <PageHero
-        kicker="Oportunidades de subasta"
-        title="Vehículos en subasta en EE. UU."
+        kicker="Vehículos para importar"
+        title="Vehículos para importar de EE. UU."
         compact
       />
 
@@ -165,7 +165,7 @@ export default function SubastasPage({
             <InfoAccordion
               items={[
                 {
-                  title: "¿Cómo funciona la compra en subasta?",
+                  title: "¿Cómo funciona la compra en EE. UU.?",
                   content: (
                     <>
                       <VisualStepSequence steps={STEPS} tone="light" />
@@ -174,7 +174,7 @@ export default function SubastasPage({
                           Solicitar vehículo
                         </Link>
                         <a
-                          href={whatsappHref("Hola, quiero información sobre oportunidades de subasta.")}
+                          href={whatsappHref("Hola, quiero información sobre los vehículos para importar.")}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn-whatsapp"

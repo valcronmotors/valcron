@@ -68,7 +68,7 @@ export function ImportQuoteForm() {
           />
         </label>
         <label className="block text-sm text-muted md:col-span-2">
-          Fuente de subasta
+          Fuente en EE. UU.
           <select
             value={fuente}
             onChange={(event) => setFuente(event.target.value)}

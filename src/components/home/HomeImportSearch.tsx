@@ -39,7 +39,7 @@ export function HomeImportSearch({ options }: { options: ImportSearchOptions }) 
     <form
       onSubmit={submit}
       className="mx-auto mt-4 grid w-full max-w-[42rem] gap-2.5 sm:mt-6 sm:grid-cols-[1fr_1fr_auto] sm:gap-3"
-      aria-label="Buscar vehículos de subasta por marca y modelo"
+      aria-label="Buscar vehículos por marca y modelo"
     >
       <label className="block min-w-0 text-left">
         <span className="sr-only">Marca</span>

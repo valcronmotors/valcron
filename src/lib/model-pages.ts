@@ -19,7 +19,7 @@ export const MODEL_PAGES: readonly ModelPage[] = [
     model: "CR-V",
     display: "Honda CR-V",
     blurb:
-      "La CR-V es de las SUV más pedidas en RD: repuestos en todas partes, buen valor de reventa y consumo razonable. En subasta se consiguen unidades 2021 en adelante con título limpio o daño menor a precios que dejan margen frente al mercado local.",
+      "La CR-V es de las SUV más pedidas en RD: repuestos en todas partes, buen valor de reventa y consumo razonable. Comprando en EE. UU. se consiguen unidades 2021 en adelante con título limpio o daño menor a precios que dejan margen frente al mercado local.",
   },
   {
     slug: "toyota-rav4",
@@ -35,7 +35,7 @@ export const MODEL_PAGES: readonly ModelPage[] = [
     model: "Highlander",
     display: "Toyota Highlander",
     blurb:
-      "Tres filas, motor fuerte y reventa sólida: la Highlander es la SUV familiar grande más buscada. En subasta aparecen versiones XLE, Limited y Platinum con buen historial.",
+      "Tres filas, motor fuerte y reventa sólida: la Highlander es la SUV familiar grande más buscada. En EE. UU. aparecen versiones XLE, Limited y Platinum con buen historial.",
   },
   {
     slug: "hyundai-santa-fe",
@@ -43,7 +43,7 @@ export const MODEL_PAGES: readonly ModelPage[] = [
     model: "Santa Fe",
     display: "Hyundai Santa Fe",
     blurb:
-      "La Santa Fe ofrece equipamiento alto por menos dinero que sus rivales japonesas, y en subasta suele salir con daño menor y título limpio: una de las mejores relaciones precio-equipamiento para importar.",
+      "La Santa Fe ofrece equipamiento alto por menos dinero que sus rivales japonesas, y comprada en EE. UU. suele salir con daño menor y título limpio: una de las mejores relaciones precio-equipamiento para importar.",
   },
   {
     slug: "kia-sportage",
@@ -75,7 +75,7 @@ export const MODEL_PAGES: readonly ModelPage[] = [
     model: "Telluride",
     display: "Kia Telluride",
     blurb:
-      "La Telluride es la SUV grande premium de Kia, muy demandada y escasa en RD. Por encargo se elige la unidad exacta en subasta en vez de esperar stock local.",
+      "La Telluride es la SUV grande premium de Kia, muy demandada y escasa en RD. Por encargo se elige la unidad exacta en EE. UU. en vez de esperar stock local.",
   },
   {
     slug: "hyundai-palisade",
@@ -91,7 +91,7 @@ export const MODEL_PAGES: readonly ModelPage[] = [
     model: "CX-5",
     display: "Mazda CX-5",
     blurb:
-      "La CX-5 destaca por manejo y acabado interior. En subasta se encuentran unidades recientes con daño menor que puestas en RD quedan por debajo del precio local.",
+      "La CX-5 destaca por manejo y acabado interior. En EE. UU. se encuentran unidades recientes con daño menor que puestas en RD quedan por debajo del precio local.",
   },
 ] as const;
 

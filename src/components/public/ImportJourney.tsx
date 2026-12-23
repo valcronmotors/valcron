@@ -101,7 +101,7 @@ export function ImportJourney() {
           <p className="kicker">Estimación</p>
           <h3 className="mt-3 font-display text-3xl text-foreground">Flete y ahorro</h3>
           <label className="mt-6 block text-sm text-muted">
-            Valor de la unidad en subasta (USD)
+            Valor de la unidad en EE. UU. (USD)
             <input
               type="range"
               min={8000}

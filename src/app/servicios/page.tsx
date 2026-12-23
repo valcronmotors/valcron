@@ -9,16 +9,16 @@ import { publicPageMetadata } from "@/lib/seo";
 export const metadata = publicPageMetadata({
   title: "Servicios automotrices en Santo Domingo Este",
   description:
-    "Inventario, búsqueda, financiamiento con bancos locales, subastas, importación y trade-in.",
+    "Inventario, búsqueda, financiamiento con bancos locales, importación y trade-in.",
   path: "/servicios",
 });
 
 const SERVICES = [
   {
-    title: "Importación desde subasta",
-    copy: "Oportunidades en EE. UU. listas para cotizar e importar.",
+    title: "Importación desde EE. UU.",
+    copy: "Vehículos en EE. UU. listos para cotizar e importar.",
     href: "/subastas",
-    cta: "Ver subastas",
+    cta: "Ver vehículos",
     image: { src: EDITORIAL.compactSuv.src, alt: EDITORIAL.compactSuv.alt },
   },
   {
@@ -36,10 +36,10 @@ const SERVICES = [
     image: { src: EDITORIAL.processFinance.src, alt: EDITORIAL.processFinance.alt },
   },
   {
-    title: "Subastas",
-    copy: "Asistencia con Copart e IAA cuando aplica.",
+    title: "Vehículos en EE. UU.",
+    copy: "Compramos en Copart e IAA por ti cuando aplica.",
     href: "/subastas",
-    cta: "Ver subastas",
+    cta: "Ver vehículos",
     image: { src: EDITORIAL.processBrowse.src, alt: EDITORIAL.processBrowse.alt },
   },
   {

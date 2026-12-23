@@ -47,7 +47,7 @@ export default function ImportacionChinaJaponPage() {
       <PageHero
         kicker="Importación"
         title="Importación desde China y Japón"
-        subtitle="Además de las subastas de EE. UU., traemos por encargo los modelos compactos que más pide el mercado dominicano desde China y Japón."
+        subtitle="Además de los vehículos de EE. UU., traemos por encargo los modelos compactos que más pide el mercado dominicano desde China y Japón."
         image={PAGE_HERO_IMAGES.importacion}
         imageAlt={PAGE_HERO_ALTS.importacion}
       />

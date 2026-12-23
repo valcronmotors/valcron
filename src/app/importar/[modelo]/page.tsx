@@ -27,7 +27,7 @@ export async function generateMetadata({
   if (!page) return {};
   return publicPageMetadata({
     title: `Importar ${page.display} desde USA a RD`,
-    description: `Importa tu ${page.display} desde las subastas de EE. UU. con Valcron Motors: precio de subasta, costo total estimado puesto en RD y entrega con primera placa.`,
+    description: `Importa tu ${page.display} desde EE. UU. con Valcron Motors: precio de compra, costo total estimado puesto en RD y entrega con primera placa.`,
     path: `/importar/${page.slug}`,
   });
 }
@@ -68,10 +68,10 @@ export default async function ImportarModeloPage({
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#3a3d42]">{page.blurb}</p>
             <p className="mt-4 text-base leading-relaxed text-[#3a3d42]">
-              El precio publicado de cada lote es su precio en subasta. El costo
+              El precio publicado de cada unidad es su precio de compra. El costo
               total puesto en RD —flete, impuestos, primera placa y gestión— se
               estima en la calculadora y se confirma por WhatsApp antes de
-              pujar: sin tu aprobación del monto máximo, no se compra.
+              comprar: sin tu aprobación del monto máximo, no se compra.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
@@ -97,11 +97,11 @@ export default async function ImportarModeloPage({
         <PageContainer>
           <SectionHeader
             kicker="Disponibles ahora"
-            title={`${page.display} en subasta`}
+            title={`${page.display} para importar`}
             subtitle={
               available.length
-                ? "Unidades publicadas ahora mismo. Cada tarjeta muestra solo el precio de subasta; el desglose completo está en su ficha."
-                : "Ahora mismo no hay unidades publicadas de este modelo. Escríbenos y lo buscamos en las próximas subastas."
+                ? "Unidades publicadas ahora mismo. Cada tarjeta muestra solo el precio de compra; el desglose completo está en su ficha."
+                : "Ahora mismo no hay unidades publicadas de este modelo. Escríbenos y lo buscamos en EE. UU."
             }
           />
           {available.length ? (
@@ -116,7 +116,7 @@ export default async function ImportarModeloPage({
               href={catalogHref}
               className="inline-flex min-h-11 items-center text-sm font-semibold text-[#a54d1c] underline underline-offset-4"
             >
-              Ver todas las {page.display} en el catálogo de subastas
+              Ver todas las {page.display} en el catálogo de vehículos
             </Link>
           </div>
         </PageContainer>

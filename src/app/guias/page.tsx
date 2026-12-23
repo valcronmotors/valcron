@@ -5,7 +5,7 @@ import { publicPageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 export const metadata = publicPageMetadata({
   title: "Guías para Comprar e Importar Vehículos",
   description:
-    "Guías de Valcron Motors para comprar un vehículo, entender financiamiento, subastas e importación a República Dominicana.",
+    "Guías de Valcron Motors para comprar un vehículo, entender financiamiento e importación a República Dominicana.",
   path: "/guias",
 });
 

@@ -431,16 +431,16 @@ export function VehicleCatalog({
         {catalogKind === "auction" ? (
           <p className="text-center text-xs leading-relaxed text-[#676a70]">
             Cada tarjeta muestra el total estimado puesto en RD; el desglose
-            completo está en la ficha de cada vehículo. La puja actual puede
-            cambiar el día de la subasta y la cotización final se confirma por
-            WhatsApp según el lote.
+            completo está en la ficha de cada vehículo. La disponibilidad
+            puede cambiar y la cotización final se confirma por
+            WhatsApp según la unidad.
           </p>
         ) : null}
         {catalogKind === "local" ? (
           <p className="text-center text-sm text-[#676a70]">
-            ¿Buscas opciones en subasta?{" "}
+            ¿Buscas un vehículo para importar?{" "}
             <Link href="/subastas" className="font-semibold text-[#2b6cff]">
-              Explorar oportunidades
+              Explorar vehículos
             </Link>
           </p>
         ) : null}

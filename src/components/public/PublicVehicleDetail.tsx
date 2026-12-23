@@ -174,7 +174,7 @@ export function PublicVehicleDetail({
                   </li>
                 </ul>
                 <p className="mt-2 text-xs leading-relaxed text-[#676a70]">
-                  Total estimado con el desglose de esta ficha. La cotización final se confirma por WhatsApp según el lote y el día de la subasta.
+                  Total estimado con el desglose de esta ficha. La cotización final se confirma por WhatsApp según la unidad y el día de la compra.
                 </p>
               </>
             ) : (
@@ -189,7 +189,7 @@ export function PublicVehicleDetail({
                 <p className="mt-3 text-xs leading-relaxed text-[#676a70]">
                   {hasAuctionPrice
                     ? AUCTION_PRICE_NOTE
-                    : "Precio estimado. La cotización final se confirma por WhatsApp según el lote y el día de la subasta."}
+                    : "Precio estimado. La cotización final se confirma por WhatsApp según la unidad y el día de la compra."}
                 </p>
               </>
             )}
@@ -202,7 +202,7 @@ export function PublicVehicleDetail({
             <div className="mt-6 rounded-xl border border-[#eef0f3] bg-[#f8f9fa] px-4 py-4">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a8d91]">Ubicación / Envío</p>
               <p className="mt-1.5 text-sm leading-relaxed text-[#3a3d42]">
-                Vehículo en subasta en Estados Unidos. Valcron lo compra por ti, lo importa y te lo entrega en República Dominicana.
+                Vehículo en venta en Estados Unidos. Valcron lo compra por ti, lo importa y te lo entrega en República Dominicana.
               </p>
             </div>
           </aside>
@@ -280,7 +280,7 @@ export function PublicVehicleDetail({
             <li>
               {auctionListing ? (
                 <Link href="/subastas" className="hover:text-[#08090b]">
-                  Subastas
+                  Vehículos
                 </Link>
               ) : (
                 <Link href="/inventario" className="hover:text-[#08090b]">

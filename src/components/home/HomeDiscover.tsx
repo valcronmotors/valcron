@@ -19,11 +19,11 @@ const TABS = [
   },
   {
     id: "subastas",
-    label: "Subastas",
-    title: "Oportunidades en Estados Unidos.",
-    copy: "Solo oportunidades que Valcron publica desde Admin.",
+    label: "Vehículos",
+    title: "Vehículos en Estados Unidos.",
+    copy: "Unidades seleccionadas por Valcron en EE. UU., listas para importar.",
     href: "/subastas",
-    cta: "Ver subastas",
+    cta: "Ver vehículos",
     image: EDITORIAL.processBrowse,
   },
   {

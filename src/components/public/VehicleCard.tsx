@@ -106,7 +106,7 @@ export function VehicleCard({
             <div className="flex min-w-0 flex-col items-end gap-1.5">
               {isAuction && !quote && (vehicle.pricing.auctionPriceUsd ?? 0) > 0 ? (
                 <span className="rounded-md bg-[#ec752f] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-white shadow-sm">
-                  Precio en subasta
+                  Precio fijo
                 </span>
               ) : null}
               {sale ? (

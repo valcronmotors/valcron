@@ -5,7 +5,7 @@ import { publicPageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 export const metadata = publicPageMetadata({
   title: "Blog Automotriz en RD",
   description:
-    "Artículos de Valcron Motors sobre comprar vehículos en República Dominicana, financiamiento, subastas e importación.",
+    "Artículos de Valcron Motors sobre comprar vehículos en República Dominicana, financiamiento e importación.",
   path: "/blog",
 });
 

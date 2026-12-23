@@ -37,7 +37,7 @@ export const PAGE_HERO_ALTS = {
   financiamiento: "Escritorio de trabajo, fotografía ilustrativa de planificación financiera",
   nosotros: "SUV en un entorno abierto, fotografía ilustrativa. No representa las instalaciones de Valcron.",
   contacto: "Detalle de faros de un vehículo, fotografía ilustrativa",
-  subastas: "Patio de vehículos en revisión, fotografía ilustrativa de búsqueda y subasta",
+  subastas: "Patio de vehículos en revisión, fotografía ilustrativa de búsqueda en EE. UU.",
   servicios: "SUV en un entorno urbano, fotografía ilustrativa de servicios automotrices",
 } as const;
 

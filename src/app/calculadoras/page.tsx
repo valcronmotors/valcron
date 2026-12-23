@@ -8,7 +8,7 @@ import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata = publicPageMetadata({
   title: "Calculadoras de importación y financiamiento",
-  description: `Estimaciones de ${SITE.shortName} para financiamiento, importación y subastas. No son cifras oficiales.`,
+  description: `Estimaciones de ${SITE.shortName} para financiamiento e importación. No son cifras oficiales.`,
   path: "/calculadoras",
 });
 
@@ -25,8 +25,8 @@ const CARDS = [
   },
   {
     href: "/calculadoras/importacion",
-    title: "Subasta USA",
-    copy: "Estima el costo total de una unidad de subasta puesta en RD.",
+    title: "Compra en EE. UU.",
+    copy: "Estima el costo total de una unidad para importar puesta en RD.",
   },
 ];
 

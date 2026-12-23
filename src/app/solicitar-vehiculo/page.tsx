@@ -8,7 +8,7 @@ import { publicPageMetadata } from "@/lib/seo";
 export const metadata = publicPageMetadata({
   title: "Solicitar vehículo",
   description:
-    "Cuéntanos qué buscas. Revisamos inventario, subastas e importación según tu presupuesto.",
+    "Cuéntanos qué buscas. Revisamos inventario e importación según tu presupuesto.",
   path: "/solicitar-vehiculo",
 });
 
@@ -35,7 +35,7 @@ export default function SolicitarVehiculoPage() {
               WhatsApp {SITE.whatsappDisplay}
             </a>
             <Link href="/subastas" className="btn-secondary w-full sm:w-auto">
-              Ver subastas
+              Ver vehículos
             </Link>
           </div>
         </PageContainer>

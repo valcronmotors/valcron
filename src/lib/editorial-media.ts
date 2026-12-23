@@ -107,7 +107,7 @@ export const EDITORIAL = {
   processBrowse: {
     src: photo("patio-vehiculos-inspeccion.jpg"),
     alt: "Patio de vehículos para revisión de opciones, fotografía ilustrativa",
-    caption: "Opciones mediante plataformas de subasta",
+    caption: "Opciones que compramos en EE. UU.",
   },
   processQuote: {
     src: photo("planificacion-documentos.jpg"),

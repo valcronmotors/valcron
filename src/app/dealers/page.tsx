@@ -22,11 +22,11 @@ export const metadata = publicPageMetadata({
 const STEPS = [
   {
     title: "Eliges las unidades",
-    text: "Nos dices marca, modelo, año y presupuesto, o nos pasas los lotes de Copart/IAAI que ya identificaste. Revisamos título, daño, millaje y ubicación del patio antes de ofertar.",
+    text: "Nos dices marca, modelo, año y presupuesto, o nos pasas las unidades de Copart/IAAI que ya identificaste. Revisamos título, daño, millaje y ubicación del patio antes de comprar.",
   },
   {
     title: "Apruebas el presupuesto",
-    text: "Te presentamos el costo estimado por unidad con el techo de puja. Sin tu aprobación del monto máximo, no se puja.",
+    text: "Te presentamos el costo estimado por unidad con el monto máximo. Sin tu aprobación, no se compra.",
   },
   {
     title: "Compra y transporte",
@@ -44,11 +44,11 @@ const STEPS = [
 
 const DEALER_PROGRAM = [
   {
-    title: "Compra a su nombre desde la subasta",
+    title: "Compra a su nombre desde EE. UU.",
     text: "La factura de Copart/IAAI y el Bill of Lading salen a nombre de su dealer, no de Valcron.",
     image: {
       src: "/marketing/firma-compra-nombre.jpg",
-      alt: "Documentos de compra de un vehículo en subasta a nombre del dealer",
+      alt: "Documentos de compra de un vehículo en EE. UU. a nombre del dealer",
     },
   },
   {
@@ -60,11 +60,11 @@ const DEALER_PROGRAM = [
     },
   },
   {
-    title: "Puja asistida con tope acordado",
-    text: "El día de la subasta se puja hasta el monto que él fije, con confirmación por WhatsApp antes de pasar el tope.",
+    title: "Compra asistida con tope acordado",
+    text: "El día de la compra se actúa hasta el monto que él fije, con confirmación por WhatsApp antes de pasar el tope.",
     image: {
       src: "/marketing/puja-en-linea-laptop.jpg",
-      alt: "Compra en línea de un vehículo en subasta con tarjeta, fotografía ilustrativa de la puja asistida",
+      alt: "Compra en línea de un vehículo en EE. UU., fotografía ilustrativa de la compra asistida",
     },
   },
   {
@@ -85,7 +85,7 @@ const DEALER_PROGRAM = [
   },
   {
     title: "Material listo para sus redes",
-    text: "Las fotos y la ficha del vehículo para anunciarlo desde que gana la subasta.",
+    text: "Las fotos y la ficha del vehículo para anunciarlo desde que se compra la unidad.",
     image: {
       src: "/marketing/grabando-contenido-auto.jpg",
       alt: "Grabación con celular del contenido de un vehículo listo para anunciar en redes",
@@ -112,7 +112,7 @@ export default async function DealersPage() {
       <PageHero
         kicker="Para dealers"
         title="Importa para tu dealer"
-        subtitle="Compra en las subastas de EE. UU. al precio de subasta y quédate con el margen que hoy se lleva el importador. Valcron gestiona todo el proceso; el vehículo y el margen son tuyos."
+        subtitle="Compra en EE. UU. al precio de compra y quédate con el margen que hoy se lleva el importador. Valcron gestiona todo el proceso; el vehículo y el margen son tuyos."
         image={PAGE_HERO_IMAGES.importacion}
         imageAlt={PAGE_HERO_ALTS.importacion}
         cta={
@@ -132,9 +132,9 @@ export default async function DealersPage() {
         <Section className="section-light bg-[#f7f8fa]" tight>
           <PageContainer>
             <SectionHeader
-              kicker="Subastas de hoy"
+              kicker="Vehículos de hoy"
               title="Vehículos que puedes importar ahora"
-              subtitle="Unidades reales publicadas en subasta, con su total puesto en RD. Estas mismas unidades puede venderlas tu dealer."
+              subtitle="Unidades reales publicadas para importar, con su total puesto en RD. Estas mismas unidades puede venderlas tu dealer."
             />
             <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {vehicles.map((vehicle) => (
@@ -146,7 +146,7 @@ export default async function DealersPage() {
                 href="/subastas"
                 className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#08090b] px-8 text-sm font-semibold text-white transition hover:bg-[#191919]"
               >
-                Ver subastas
+                Ver vehículos
               </Link>
             </div>
           </PageContainer>
@@ -171,15 +171,15 @@ export default async function DealersPage() {
                   content: (
                     <>
                       <p className="max-w-3xl text-sm leading-relaxed text-[#3a3d42]">
-                        En el modelo tradicional, el importador compra barato en subasta y te
-                        revende con su margen encima. Con Valcron compras tú en la subasta: pagas
+                        En el modelo tradicional, el importador compra barato en EE. UU. y te
+                        revende con su margen encima. Con Valcron compras tú en EE. UU.: pagas
                         el vehículo y los costos reales, más una gestión única de US$1,000. La
                         diferencia entre tu costo puesto en RD y tu precio de venta es tu ganancia
                         completa.
                       </p>
                       <div className="mt-6 grid gap-4 md:grid-cols-3">
                         <div className="rounded-2xl border border-[#e4e6ea] bg-[#f8f9fa] p-5">
-                          <h3 className="font-display text-lg font-bold text-[#08090b]">Precio de subasta real</h3>
+                          <h3 className="font-display text-lg font-bold text-[#08090b]">Precio de compra real</h3>
                           <p className="mt-2 text-sm leading-relaxed text-[#3a3d42]">
                             Compras en Copart e IAAI con la liquidación oficial de la plataforma como respaldo. Sin precios inflados de reventa.
                           </p>
@@ -187,13 +187,13 @@ export default async function DealersPage() {
                         <div className="rounded-2xl border border-[#e4e6ea] bg-[#f8f9fa] p-5">
                           <h3 className="font-display text-lg font-bold text-[#08090b]">Gestión única de US$1,000</h3>
                           <p className="mt-2 text-sm leading-relaxed text-[#3a3d42]">
-                            Sabes cuánto cuesta la gestión antes de pujar: US$1,000 por toda la gestión, para cualquier vehículo. Sin sorpresas posteriores.
+                            Sabes cuánto cuesta la gestión antes de comprar: US$1,000 por toda la gestión, para cualquier vehículo. Sin sorpresas posteriores.
                           </p>
                         </div>
                         <div className="rounded-2xl border border-[#e4e6ea] bg-[#f8f9fa] p-5">
                           <h3 className="font-display text-lg font-bold text-[#08090b]">Expediente completo</h3>
                           <p className="mt-2 text-sm leading-relaxed text-[#3a3d42]">
-                            Título, liquidación de subasta, Bill of Lading y documentos de aduana: la unidad llega lista para vender sin fricción.
+                            Título, liquidación de compra, Bill of Lading y documentos de aduana: la unidad llega lista para vender sin fricción.
                           </p>
                         </div>
                       </div>
@@ -268,7 +268,7 @@ export default async function DealersPage() {
                             Todo el proceso, una sola gestión
                           </h3>
                           <p className="mt-1.5 text-sm leading-relaxed text-[#3a3d42]">
-                            De la puja en EE. UU. a la entrega en tu piso de ventas, con el expediente a nombre de
+                            De la compra en EE. UU. a la entrega en tu piso de ventas, con el expediente a nombre de
                             tu dealer en cada paso.
                           </p>
                         </article>
@@ -285,8 +285,8 @@ export default async function DealersPage() {
                             de tu dealer
                           </h3>
                           <p className="mt-4 max-w-md text-sm leading-relaxed text-[#482008]">
-                            Escríbenos por WhatsApp y armamos la primera unidad de tu dealer: lote, tope de puja
-                            y costo total estimado antes de ofertar.
+                            Escríbenos por WhatsApp y armamos la primera unidad de tu dealer: unidad, monto máximo
+                            y costo total estimado antes de comprar.
                           </p>
                         </div>
                         <div className="relative mt-7 flex flex-col items-center justify-center md:mt-0">
@@ -326,7 +326,7 @@ export default async function DealersPage() {
                     <>
                       <p className="max-w-3xl text-sm leading-relaxed text-[#3a3d42]">
                         Una sola tarifa por unidad, sin importar el valor del vehículo. No incluye
-                        el costo del vehículo, los fees de subasta, el transporte ni los impuestos:
+                        el costo del vehículo, los fees de compra, el transporte ni los impuestos:
                         esos se pagan por lo que realmente cuestan, con sus documentos.
                       </p>
                       <div className="mt-6 rounded-2xl border border-[#e4e6ea] bg-[#f8f9fa] p-6 text-center sm:p-8">
@@ -391,7 +391,7 @@ export default async function DealersPage() {
                           Cotizar por WhatsApp
                         </a>
                         <Link href="/subastas" className="btn-secondary">
-                          Ver subastas de hoy
+                          Ver vehículos de hoy
                         </Link>
                       </div>
                     </>

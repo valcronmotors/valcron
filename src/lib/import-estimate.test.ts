@@ -131,7 +131,7 @@ describe("Calculadora única Valcron", () => {
     ).toBe(base.totalUsd);
     expect(clientQuoteLines(example).find((l) => l.key === "auction")).toEqual({
       key: "auction",
-      label: "Fees de subasta",
+      label: "Fees de compra",
       usd: 1409,
     });
     expect(

@@ -221,7 +221,7 @@ export function ArticleView({ article }: { article: ContentArticle }) {
             <div className="mt-4 rounded-2xl border border-white/10 bg-[#0D0E10] p-5 text-[#D4D4D4]">
               <p className="text-sm font-semibold text-white">{SITE.shortName}</p>
               <p className="mt-2 text-sm leading-relaxed">
-                Dealer en Santo Domingo Este. Orientación de inventario, importación y subastas.
+                Dealer en Santo Domingo Este. Orientación de inventario e importación.
               </p>
               <Link
                 href={article.cta.href}
