@@ -3,11 +3,11 @@ import type { ReactNode } from "react";
 import { PageContainer } from "@/components/public/layout";
 
 /**
- * Encabezado de página (estilo home 2026-12-22): sin foto, una banda
- * oscura cinematográfica — kicker verde, titular grande blanco, una
- * línea de subtítulo. Con foto, el hero fotográfico oscuro de siempre.
- * El nombre del tono se conserva por compatibilidad: «light» ahora
- * renderiza la banda oscura.
+ * Encabezado de página (tema claro de Gabriel, 2026-12-22): sin foto,
+ * una banda CLARA — fondo blanco, kicker naranja, titular oscuro
+ * grande, una línea de subtítulo. Con foto, el hero fotográfico de
+ * siempre. El nombre del tono se conserva por compatibilidad: «light»
+ * renderiza la banda clara.
  */
 export function PageHero({
   kicker,
@@ -35,10 +35,10 @@ export function PageHero({
   if (tone === "light" || !image) {
     return (
       <section
-        className={`relative overflow-hidden bg-[#050608] text-white ${className}`}
+        className={`relative overflow-hidden border-b border-[#e8eaed] bg-white ${className}`}
       >
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#101216] via-[#050608] to-[#050608]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white via-white to-[#f7f8fa]"
           aria-hidden="true"
         />
         <PageContainer
@@ -49,12 +49,12 @@ export function PageHero({
           }
         >
           <div className="max-w-[36rem] lg:max-w-[46rem]">
-            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#3ecf6f]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#c44d03]">
               {kicker}
             </p>
-            <h1 className="display-xl mt-4 text-balance text-white">{title}</h1>
+            <h1 className="display-xl mt-4 text-balance text-[#08090b]">{title}</h1>
             {subtitle ? (
-              <p className="mt-4 max-w-[32rem] text-[length:var(--text-body-lg)] leading-[1.5] text-white/70">
+              <p className="mt-4 max-w-[32rem] text-[length:var(--text-body-lg)] leading-[1.5] text-[#676a70]">
                 {subtitle}
               </p>
             ) : null}

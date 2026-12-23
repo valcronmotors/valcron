@@ -370,14 +370,10 @@ export function configuredSocialLinks() {
           display: SITE.facebookDisplay,
         }
       : null,
-    SITE.tiktokUrl
-      ? {
-          id: "tiktok" as const,
-          href: SITE.tiktokUrl,
-          label: "TikTok de Valcron Motors",
-          display: "@valcronmotors",
-        }
-      : null,
+    // TikTok FUERA del sitio público (orden de Gabriel, 2026-12-22:
+    // «no tenemos cuenta de TikTok, sácala de todos lados»). El dato
+    // SITE.tiktokUrl se conserva en el objeto SITE solo como registro
+    // interno; no se enlaza en ninguna superficie pública.
   ].filter((item): item is NonNullable<typeof item> => Boolean(item));
 }
 
@@ -411,7 +407,7 @@ export function autoDealerJsonLd() {
       "@type": "Country",
       name: "República Dominicana",
     },
-    sameAs: [SITE.instagramUrl, SITE.facebookUrl, SITE.tiktokUrl],
+    sameAs: [SITE.instagramUrl, SITE.facebookUrl],
     hasMap: SITE.maps.directionsUrl,
   };
 

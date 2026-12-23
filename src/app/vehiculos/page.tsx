@@ -173,14 +173,14 @@ export default function VehiculosPage({
         compact
       />
 
+      {/* Catálogo DE LADO A LADO (Gabriel, 2026-12-22): sin
+          PageContainer — los controles del catálogo llevan su propio
+          contenedor interno y la parrilla de vehículos ocupa todo el
+          ancho de la pantalla. */}
       <Section className="section-light bg-[#f7f8fa]" tight>
-        <PageContainer>
-          <div>
-            <Suspense fallback={<CatalogSkeleton />}>
-              <AuctionMarketplace searchParams={searchParams} />
-            </Suspense>
-          </div>
-        </PageContainer>
+        <Suspense fallback={<CatalogSkeleton />}>
+          <AuctionMarketplace searchParams={searchParams} />
+        </Suspense>
       </Section>
 
       {/* Simplificación 2026-12-21: los bloques largos van en un acordeón

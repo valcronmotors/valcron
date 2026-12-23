@@ -387,47 +387,11 @@ export function VehicleCatalog({
   }, [filtersOpen]);
 
   return (
-    <div className="grid min-w-0 gap-6 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:items-start lg:gap-10">
-      <aside className="hidden lg:block">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8a8d91]">
-          {catalogKind === "auction" ? "Vehículos para importar" : "Todos los modelos"}
-        </p>
-        <nav className="mt-4 grid" aria-label="Filtrar por marca">
-          <button
-            type="button"
-            className={`border-l-2 py-2 pl-3 text-left text-sm transition-colors ${
-              !marca
-                ? "border-[#08090b] font-semibold text-[#08090b]"
-                : "border-transparent text-[#58595b] hover:text-[#08090b]"
-            }`}
-            onClick={() => {
-              setMarca("");
-              setModelo("");
-            }}
-          >
-            Todos
-          </button>
-          {marcas.map((option) => (
-            <button
-              type="button"
-              key={option}
-              className={`border-l-2 py-2 pl-3 text-left text-sm transition-colors ${
-                marca === option
-                  ? "border-[#08090b] font-semibold text-[#08090b]"
-                  : "border-transparent text-[#58595b] hover:text-[#08090b]"
-              }`}
-              onClick={() => {
-                setMarca(option);
-                setModelo("");
-              }}
-            >
-              {option}
-            </button>
-          ))}
-        </nav>
-      </aside>
-
-      <div className="grid min-w-0 gap-4">
+    <div className="grid min-w-0 gap-6">
+      {/* Controles dentro del contenedor del sitio: conteo, búsqueda,
+          orden, chips y el panel de filtros. La parrilla de resultados
+          va DEBAJO a todo ancho (orden de Gabriel, 2026-12-22). */}
+      <div className="mx-auto grid w-full min-w-0 max-w-[var(--content-wide)] gap-4 px-[var(--page-gutter)]">
         <div className="grid gap-3">
           <p className="text-sm font-medium text-[#676a70]">
             {visible.length === 1
@@ -543,8 +507,11 @@ export function VehicleCatalog({
           </div>
         ) : null}
 
-        {visible.length === 0 ? (
-          emptyCatalog ? (
+      </div>
+
+      {visible.length === 0 ? (
+        <div className="mx-auto w-full min-w-0 max-w-[var(--content-wide)] px-[var(--page-gutter)]">
+          {emptyCatalog ? (
             <InventoryEmptyState
               tone="light"
               title={PUBLIC_INVENTORY_EMPTY.title}
@@ -564,35 +531,40 @@ export function VehicleCatalog({
                 </button>
               </div>
             </div>
-          )
-        ) : (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-            {visible.map((vehicle) => (
-              <VehicleCard
-                key={vehicle.id}
-                vehicle={vehicle}
-                tone="light"
-              />
-            ))}
-          </div>
-        )}
-        {catalogKind === "auction" ? (
-          <p className="text-center text-xs leading-relaxed text-[#676a70]">
-            Cada tarjeta muestra el total estimado puesto en RD; el desglose
-            completo está en la ficha de cada vehículo. La disponibilidad
-            puede cambiar y la cotización final se confirma por
-            WhatsApp según la unidad.
-          </p>
-        ) : null}
-        {catalogKind === "local" ? (
-          <p className="text-center text-sm text-[#676a70]">
-            ¿Buscas un vehículo para importar?{" "}
-            <Link href="/vehiculos" className="font-semibold text-[#2b6cff]">
-              Explorar vehículos
-            </Link>
-          </p>
-        ) : null}
-      </div>
+          )}
+        </div>
+      ) : (
+        /* Resultados DE LADO A LADO (Gabriel, 2026-12-22): parrilla a
+           todo el ancho de la pantalla, sin gutter, tarjetas grandes
+           con la foto protagonista separadas por filetes — el mismo
+           lenguaje de la cinta de la home. */
+        <div className="grid min-w-0 gap-px border-y border-[#e8eaed] bg-[#e8eaed] sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+          {visible.map((vehicle) => (
+            <VehicleCard
+              key={vehicle.id}
+              vehicle={vehicle}
+              tone="light"
+              edge
+            />
+          ))}
+        </div>
+      )}
+      {catalogKind === "auction" ? (
+        <p className="mx-auto w-full max-w-[var(--content-wide)] px-[var(--page-gutter)] text-center text-xs leading-relaxed text-[#676a70]">
+          Cada tarjeta muestra el total estimado puesto en RD; el desglose
+          completo está en la ficha de cada vehículo. La disponibilidad
+          puede cambiar y la cotización final se confirma por
+          WhatsApp según la unidad.
+        </p>
+      ) : null}
+      {catalogKind === "local" ? (
+        <p className="mx-auto w-full max-w-[var(--content-wide)] px-[var(--page-gutter)] text-center text-sm text-[#676a70]">
+          ¿Buscas un vehículo para importar?{" "}
+          <Link href="/vehiculos" className="font-semibold text-[#2b6cff]">
+            Explorar vehículos
+          </Link>
+        </p>
+      ) : null}
     </div>
   );
 }

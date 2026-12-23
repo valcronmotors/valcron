@@ -28,10 +28,15 @@ export function VehicleCard({
   vehicle,
   tone = "light",
   compact = false,
+  edge = false,
 }: {
   vehicle: PublicVehicle;
   tone?: "dark" | "light";
   compact?: boolean;
+  /** Variante de lado a lado (catálogo /vehiculos, 2026-12-22): sin
+   *  borde, sin radio ni sombra — la tarjeta llena su celda del grid
+   *  sin gutter y la foto es panorámica protagonista. */
+  edge?: boolean;
 }) {
   const { currency } = useDisplayCurrency();
   const badge = publicListingBadge(vehicle);
@@ -68,23 +73,29 @@ export function VehicleCard({
   return (
     <article
       className={`vehicle-card group flex h-full flex-col overflow-hidden ${
-        light
-          ? "border border-[#e8eaed] bg-white shadow-[0_8px_28px_rgba(8,9,11,0.04)]"
-          : "gloss-panel"
+        edge
+          ? "bg-white"
+          : light
+            ? "border border-[#e8eaed] bg-white shadow-[0_8px_28px_rgba(8,9,11,0.04)]"
+            : "gloss-panel"
       }`}
-      style={{ borderRadius: "1rem" }}
+      style={{ borderRadius: edge ? 0 : "1rem" }}
     >
       <Link
         href={href}
         aria-label={`Ver desglose total de ${title || "este vehículo"}`}
-        className={`vehicle-card-media relative block aspect-[4/3] overflow-hidden ${
-          light ? "bg-[#f3f4f6]" : "bg-[#12141a]"
-        }`}
+        className={`vehicle-card-media relative block overflow-hidden ${
+          edge ? "aspect-[16/10]" : "aspect-[4/3]"
+        } ${light ? "bg-[#f3f4f6]" : "bg-[#12141a]"}`}
       >
         <VehiclePhoto
           src={cover}
           alt={vehicleImageAlt(vehicle)}
-          sizes="(min-width: 1600px) 20vw, (min-width: 1280px) 24vw, (min-width: 1024px) 31vw, (min-width: 768px) 45vw, 96vw"
+          sizes={
+            edge
+              ? "(min-width: 1600px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              : "(min-width: 1600px) 20vw, (min-width: 1280px) 24vw, (min-width: 1024px) 31vw, (min-width: 768px) 45vw, 96vw"
+          }
           className="object-cover object-center"
         />
         {showBadge ||

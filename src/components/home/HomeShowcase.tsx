@@ -58,10 +58,12 @@ export function sortFeaturedVehicles(
 }
 
 /**
- * Cinta de vehículos de la home (Rediseño 2026-12-22): bandas a todo
- * ancho, de borde a borde, sin contenedor ni gutter — la foto manda y el
- * texto va encima: nombre, total puesto en RD y el par de acciones de
- * siempre («Ver desglose total» / «Cotizar por WhatsApp»).
+ * Cinta de vehículos de la home (tema claro de Gabriel, 2026-12-22):
+ * bandas a todo ancho, de borde a borde, sin contenedor ni gutter —
+ * tarjetas CLARAS separadas por filetes: la foto manda arriba y el
+ * contenido va debajo sobre blanco (nombre, total puesto en RD y el
+ * par de acciones de siempre: «Ver desglose total» / «Cotizar por
+ * WhatsApp»). Acento naranja en el kicker y la etiqueta del total.
  */
 export function HomeShowcase({
   vehicles,
@@ -76,10 +78,10 @@ export function HomeShowcase({
   const rest = vehicles.slice(2, 8);
 
   return (
-    <section aria-label="Vehículos destacados para importar">
+    <section aria-label="Vehículos destacados para importar" className="bg-white">
       <div className="mx-auto flex w-full max-w-[110rem] flex-wrap items-end justify-between gap-3 px-[var(--page-gutter)] pb-6 pt-12 sm:pt-16">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#128c4b]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#c44d03]">
             Destacados
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
@@ -95,14 +97,14 @@ export function HomeShowcase({
       </div>
 
       {large.length ? (
-        <div className="grid w-full lg:grid-cols-2">
+        <div className="grid w-full gap-px border-y border-[#e8eaed] bg-[#e8eaed] lg:grid-cols-2">
           {large.map((vehicle) => (
             <ShowcaseCard key={vehicle.id} vehicle={vehicle} large />
           ))}
         </div>
       ) : null}
       {rest.length ? (
-        <div className="grid w-full sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid w-full gap-px border-b border-[#e8eaed] bg-[#e8eaed] sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((vehicle) => (
             <ShowcaseCard key={vehicle.id} vehicle={vehicle} />
           ))}
@@ -131,7 +133,7 @@ function ShowcaseCard({
   const sale = saleDateInfo(vehicle.auction?.saleDate);
 
   return (
-    <article className="group relative isolate overflow-hidden bg-[#0b0d10]">
+    <article className="group flex h-full flex-col bg-white">
       <Link
         href={href}
         className={`relative block w-full overflow-hidden ${
@@ -146,24 +148,21 @@ function ShowcaseCard({
           className="object-cover object-center transition duration-500 group-hover:scale-[1.04]"
         />
       </Link>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-      <div
-        className={`pointer-events-none absolute inset-x-0 bottom-0 ${large ? "p-5 sm:p-7" : "p-4 sm:p-5"}`}
-      >
+      <div className={`flex flex-1 flex-col ${large ? "p-5 sm:p-7" : "p-4 sm:p-5"}`}>
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
           <h3
-            className={`font-display font-bold tracking-tight text-white ${
+            className={`font-display font-bold tracking-tight text-[#111111] ${
               large ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl"
             }`}
           >
-            <Link href={href} className="pointer-events-auto transition hover:opacity-80">
+            <Link href={href} className="transition hover:opacity-75">
               {title || "Vehículo"}
             </Link>
           </h3>
           {sale && !sale.past ? (
             <p
               className={`text-xs font-semibold ${
-                sale.urgent ? "text-[#ffb59d]" : "text-white/70"
+                sale.urgent ? "text-[#b3401e]" : "text-[#676a70]"
               }`}
             >
               {sale.label}
@@ -172,11 +171,11 @@ function ShowcaseCard({
         </div>
         {quote ? (
           <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2.5">
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#3ecf6f]">
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#c44d03]">
               Total puesto en RD
             </span>
             <span
-              className={`font-display font-bold leading-none tracking-tight text-white ${
+              className={`font-display font-bold leading-none tracking-tight text-[#111111] ${
                 large ? "text-3xl sm:text-4xl" : "text-2xl"
               }`}
             >
@@ -185,21 +184,21 @@ function ShowcaseCard({
           </p>
         ) : price.primary ? (
           <p
-            className={`mt-1.5 font-display font-bold leading-none tracking-tight text-white ${
+            className={`mt-1.5 font-display font-bold leading-none tracking-tight text-[#111111] ${
               large ? "text-3xl sm:text-4xl" : "text-2xl"
             }`}
           >
             {price.primary}
           </p>
         ) : (
-          <p className="mt-1.5 text-base font-semibold text-white/85">
+          <p className="mt-1.5 text-base font-semibold text-[#3a3d42]">
             Precio a consultar
           </p>
         )}
-        <div className="pointer-events-auto mt-3.5 flex gap-2">
+        <div className="mt-auto flex gap-2 pt-3.5">
           <Link
             href={href}
-            className="inline-flex min-h-[3.25rem] flex-1 items-center justify-center rounded-xl bg-white px-3 text-[0.9375rem] font-bold text-[#050608] transition hover:bg-white/85"
+            className="inline-flex min-h-[3.25rem] flex-1 items-center justify-center rounded-xl bg-[#08090b] px-3 text-[0.9375rem] font-bold text-white transition hover:bg-[#191919]"
           >
             Ver desglose total
           </Link>

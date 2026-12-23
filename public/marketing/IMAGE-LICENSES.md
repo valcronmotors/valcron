@@ -70,3 +70,10 @@ New modern photography for the Home sections (Beneficios, Proceso, Pagos por eta
 | `showroom-tucson-moderno.jpg` | [Pexels 19981247](https://www.pexels.com/photo/19981247/) | Hyundai Tucson in a futuristic showroom display. /dealers · «Seguro para su cliente». |
 | `grabando-contenido-auto.jpg` | [Pexels 18285525](https://www.pexels.com/photo/18285525/) | Hand filming a car with a smartphone. /dealers · «Material listo para sus redes». |
 | `patio-dealer-volumen.jpg` | [Pexels 17183439](https://www.pexels.com/photo/17183439/) | Row of new SUVs at a dealership lot (cropped to the vehicles). /dealers · «Condiciones por volumen». |
+
+## Hero de Gabriel (2026-12-22)
+
+| File | Source | Subject |
+| --- | --- | --- |
+| `hero-valcron-cr-v-hybrid.jpg` | Diseño propio de Valcron Motors, elegido por Gabriel (2026-12-22) | Banner de portada: Honda CR-V Hybrid blanca sobre panel diagonal naranja, titular «Tu próximo vehículo. A tu manera.» integrado en la pieza. Home hero (desktop). Pieza diseñada completa; no es una unidad del inventario. |
+| `hero-valcron-cr-v-hybrid-mobile.jpg` | Derivado del banner anterior (recorte vertical 3:4 centrado en el vehículo y el panel naranja) | Mismo banner, encuadre portrait para el hero de la home en móvil. |

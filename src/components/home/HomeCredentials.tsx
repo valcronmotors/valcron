@@ -25,7 +25,7 @@ export function HomeCredentials() {
             key={item.label}
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#17191d]"
           >
-            <item.icon className="h-4.5 w-4.5 shrink-0 text-[#0e703c]" aria-hidden="true" />
+            <item.icon className="h-4.5 w-4.5 shrink-0 text-[#c44d03]" aria-hidden="true" />
             {item.label}
           </span>
         ))}
@@ -35,7 +35,7 @@ export function HomeCredentials() {
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#17191d] transition hover:text-[#0e703c]"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#17191d] transition hover:text-[#c44d03]"
         >
           <WhatsAppIcon className="h-4.5 w-4.5 shrink-0 text-[#128c4b]" />
           WhatsApp directo · {SITE.whatsappDisplay}

@@ -73,10 +73,10 @@ function buildSearchOptions(
 export default async function Home() {
   // Rediseño 2026-12-22 (orden de Gabriel): home visual, de borde a
   // borde. El catálogo real alimenta el buscador del hero, la cinta de
-  // destacados y la imagen del cierre. El hero usa la foto del buque de
-  // carga (importación a primera vista), no un vehículo del catálogo.
-  // Fuera los bloques de accesos por tipo/marca con conteos y la línea
-  // de conteo del hero.
+  // destacados y la imagen del cierre. El hero es el banner diseñado
+  // de Gabriel (Honda CR-V Hybrid, fondo blanco y panel naranja), una
+  // pieza completa sin texto encima. Fuera los bloques de accesos por
+  // tipo/marca con conteos y la línea de conteo del hero.
   const auctions = await loadAuctionCatalogVehicles();
   const searchOptions = buildSearchOptions(auctions.data);
   const featured = sortFeaturedVehicles(
