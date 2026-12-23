@@ -1,20 +1,10 @@
 import type { Metadata } from "next";
-import { HomeFeaturedList } from "@/components/home/HomeFeaturedList";
-import { HomeQuickAccess } from "@/components/home/HomeQuickAccess";
-import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
-import { HomeFinalCta } from "@/components/home/HomeFinalCta";
-import { HomeTrust } from "@/components/home/HomeTrust";
-import HomeTeam from "@/components/public/HomeTeam";
-import { HomeImportContent } from "@/components/home/HomeImport";
 import { HomeHero } from "@/components/home/HomeHero";
+import { HomeShowcase, sortFeaturedVehicles } from "@/components/home/HomeShowcase";
+import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
 import { HomeCredentials } from "@/components/home/HomeCredentials";
-import { HomeBrandCarousel } from "@/components/home/HomeBrandCarousel";
-import { HomeBenefits } from "@/components/home/HomeBenefits";
-import { PaymentStages } from "@/components/public/PaymentStages";
-import { InfoAccordion } from "@/components/public/InfoAccordion";
-import { PageContainer, Section, SectionHeader } from "@/components/public/layout";
+import { HomeFinalCta } from "@/components/home/HomeFinalCta";
 import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
-import { HomeModelSpotlight } from "@/components/home/HomeModelSpotlight";
 import type { ImportSearchOptions } from "@/components/home/HomeImportSearch";
 import { loadAuctionCatalogVehicles } from "@/lib/public-inventory";
 import { formatPublicVehicleModel } from "@/lib/vehicles/vehicle-formatters";
@@ -81,67 +71,35 @@ function buildSearchOptions(
 }
 
 export default async function Home() {
-  // Catálogo de vehículos para importar completo: alimenta el buscador del hero, los accesos rápidos y la lista
-  // destacada (12 vehículos, 3 columnas × 4). Sin inventario local (Fase 1).
+  // Rediseño 2026-12-22 (orden de Gabriel): home visual, de borde a
+  // borde. El catálogo real alimenta el buscador del hero, la foto del
+  // hero (el destacado #1), la cinta de destacados y la imagen del
+  // cierre. Fuera los bloques de accesos por tipo/marca con conteos y la
+  // línea de conteo del hero.
   const auctions = await loadAuctionCatalogVehicles();
   const searchOptions = buildSearchOptions(auctions.data);
-  const liveAuctions = filterAuctionCatalogVehicles(auctions.data);
-  // Sin «desde US$…»: el menor precio suelto no es un
-  // precio de compra y destruía la confianza (auditoría 2026-12-21).
-  const heroStats = {
-    count: liveAuctions.length,
-  };
+  const featured = sortFeaturedVehicles(
+    filterAuctionCatalogVehicles(auctions.data),
+  );
+  const heroVehicle =
+    featured.find((vehicle) => vehicle.images[0]?.url) ?? featured[0] ?? null;
+  const showcaseVehicles = featured
+    .filter((vehicle) => vehicle.id !== heroVehicle?.id)
+    .slice(0, 8);
+  const ctaVehicle =
+    featured.find(
+      (vehicle) => vehicle.id !== heroVehicle?.id && vehicle.images[0]?.url,
+    ) ?? null;
 
   return (
     <>
       <JsonLd data={autoDealerJsonLd()} />
       <main>
-        <HomeHero searchOptions={searchOptions} stats={heroStats} />
-        <HomeBrandCarousel />
-        <HomeQuickAccess vehicles={liveAuctions} />
-        <HomeFeaturedList vehicles={auctions.data} error={auctions.error} />
-        <HomeCredentials />
-        <HomeBenefits />
+        <HomeHero vehicle={heroVehicle} searchOptions={searchOptions} />
+        <HomeShowcase vehicles={showcaseVehicles} error={auctions.error} />
         <HomeHowItWorks />
-        <HomeModelSpotlight />
-        <HomeFinalCta />
-        <HomeTrust />
-        <HomeTeam />
-        {/* Simplificación 2026-12-21: las secciones largas de proceso van
-            en un acordeón colapsado al final de la home; arriba mandan el
-            hero, las ventajas cortas y los vehículos destacados. */}
-        <Section className="section-light bg-[#f7f8fa]" tight>
-          <PageContainer>
-            <SectionHeader
-              kicker="Más información"
-              title="Cómo importar con Valcron"
-              subtitle="El proceso completo y los pagos por etapas, para cuando los quieras leer."
-            />
-            <div className="mt-8">
-              <InfoAccordion
-                items={[
-                  {
-                    title: "Importación por encargo, paso a paso",
-                    content: <HomeImportContent />,
-                  },
-                  {
-                    title: "Así pagas tu importación, por etapas",
-                    content: (
-                      <>
-                        <p className="text-sm leading-relaxed text-[#676a70]">
-                          Sin pagos a ciegas: cada etapa se paga cuando toca y cubre exactamente lo que dice.
-                        </p>
-                        <div className="mt-5">
-                          <PaymentStages variant="compact" withImages />
-                        </div>
-                      </>
-                    ),
-                  },
-                ]}
-              />
-            </div>
-          </PageContainer>
-        </Section>
+        <HomeCredentials />
+        <HomeFinalCta vehicle={ctaVehicle} />
       </main>
     </>
   );

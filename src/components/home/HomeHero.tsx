@@ -1,77 +1,102 @@
 import Image from "next/image";
-import { PageContainer } from "@/components/public/layout";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { VehiclePhoto } from "@/components/shared/VehiclePhoto";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { whatsappHref } from "@/lib/site";
+import { vehicleImageAlt } from "@/lib/vehicles/vehicle-formatters";
 import {
   HomeImportSearch,
   type ImportSearchOptions,
 } from "@/components/home/HomeImportSearch";
+import type { PublicVehicle } from "@/types/vehicle";
+
+const FALLBACK_IMAGE = "/marketing/home-hero-crv-hybrid-2025.jpg";
 
 /**
- * Exact user-supplied campaign artwork. En escritorio la imagen 16:9 se ve
- * completa; en móvil se muestra recortada más panorámica (altura reducida)
- * para que el titular y el buscador suban (Gabriel, 2026-12-21).
- * Desde la Fase 1 (2026-12-18) el hero es de importación: titular de
- * importación, buscador marca/modelo y UN solo botón «Cotizar por WhatsApp»
- * (fuera «Inventario»/«Calculadora» del hero — Gabriel, 2026-12-21).
+ * Hero nuevo (Rediseño 2026-12-22, orden de Gabriel): foto real de un
+ * vehículo del catálogo a todo ancho, de borde a borde, con el titular
+ * encima. Visual primero, texto mínimo: titular corto, una línea, dos
+ * acciones (catálogo y WhatsApp) y el buscador marca/modelo como fila
+ * fina. Sin conteos ni frases de campaña anteriores.
  */
 export function HomeHero({
+  vehicle,
   searchOptions,
-  stats,
 }: {
+  /** Vehículo destacado vigente: su foto real manda en el hero. */
+  vehicle?: PublicVehicle | null;
   searchOptions: ImportSearchOptions;
-  /** Inventario en vivo: conteo de oportunidades publicadas. */
-  stats?: { count: number };
 }) {
+  const cover = vehicle?.images[0]?.url ?? null;
+
   return (
     <section
-      className="section-light overflow-hidden bg-[#f7f6f2]"
+      className="relative isolate overflow-hidden bg-[#050608] text-white"
       aria-label="Portada Valcron Motors"
     >
-      <PageContainer className="py-3 sm:py-6 lg:py-9">
-        <h1 className="sr-only">
-          Importa tu vehículo desde Estados Unidos a República Dominicana —
-          Valcron Motors
-        </h1>
-        <div className="mx-auto w-full max-w-[90rem] overflow-hidden rounded-xl bg-[#f2f0ed] shadow-[0_14px_40px_-32px_rgba(0,0,0,.25)] sm:rounded-[1.75rem]">
-          <Image
-            src="/marketing/home-hero-crv-hybrid-2025.jpg"
-            alt="Valcron Motors Santo Domingo Este: Tu próximo vehículo. A tu manera. Honda CR-V Hybrid 2025 blanca sobre fondo naranja."
-            width={1536}
-            height={864}
+      <div className="absolute inset-0 -z-10">
+        {vehicle && cover ? (
+          <VehiclePhoto
+            src={cover}
+            alt={vehicleImageAlt(vehicle)}
+            sizes="100vw"
             priority
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 95vw, 1440px"
-            className="block h-40 w-full object-cover object-center sm:h-auto sm:object-contain"
+            className="object-cover object-center"
           />
-        </div>
-        <p className="mx-auto mt-4 max-w-[42rem] text-center font-display text-xl font-bold tracking-tight text-[#111111] sm:mt-6 sm:text-2xl">
-          Importa tu vehículo desde EE. UU. a República Dominicana
+        ) : (
+          <Image
+            src={FALLBACK_IMAGE}
+            alt="Vehículo SUV blanco listo para importar con Valcron Motors"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        )}
+        {/* Legibilidad: degradado fuerte abajo (texto) y leve arriba. */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050608] via-[#050608]/35 to-[#050608]/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050608]/55 via-transparent to-transparent" />
+      </div>
+
+      <div className="mx-auto flex min-h-[92svh] w-full max-w-[110rem] flex-col justify-end px-[var(--page-gutter)] pb-10 pt-28 sm:pb-14 lg:min-h-[88vh]">
+        <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-white/75 sm:text-xs">
+          Valcron Motors · Santo Domingo Este
         </p>
-        <HomeImportSearch options={searchOptions} />
-        <a
-          href={whatsappHref(
-            "Hola Valcron, quiero cotizar la importación de un vehículo.",
-          )}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mx-auto mt-4 flex min-h-12 w-full max-w-[42rem] items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-4 text-sm font-bold text-white transition hover:bg-[#0e703c] sm:min-h-14 sm:text-base"
-        >
-          <WhatsAppIcon className="h-5 w-5 shrink-0" />
-          Cotizar por WhatsApp
-        </a>
-        {stats && stats.count > 0 ? (
-          <p className="mx-auto mt-4 flex w-full max-w-[42rem] items-center justify-center gap-2 text-center text-sm font-semibold text-[#17191d]">
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#128c4b] opacity-60" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#128c4b]" />
-            </span>
-            <span>
-              {stats.count} vehículos Buy It Now con el costo total puesto en
-              RD — sin pujas
-            </span>
-          </p>
-        ) : null}
-      </PageContainer>
+        <h1 className="mt-4 max-w-[16ch] font-display text-[2.75rem] font-bold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
+          Tu próximo vehículo.
+          <span className="block text-[#3ecf6f]">Puesto en RD.</span>
+        </h1>
+        <p className="mt-4 max-w-[38rem] text-base leading-relaxed text-white/85 sm:text-lg">
+          Lo compramos por ti en Estados Unidos y te lo entregamos con placa,
+          con el costo total claro desde la primera pantalla.
+        </p>
+
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Link
+            href="/vehiculos"
+            className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-[#050608] transition hover:bg-white/85 sm:text-base"
+          >
+            Ver vehículos
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <a
+            href={whatsappHref(
+              "Hola Valcron, quiero cotizar la importación de un vehículo.",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#0e703c] sm:text-base"
+          >
+            <WhatsAppIcon className="h-5 w-5 shrink-0" />
+            Cotizar por WhatsApp
+          </a>
+        </div>
+
+        <div className="mt-7 max-w-[46rem] [&>form]:mx-0 [&>form]:mt-0">
+          <HomeImportSearch options={searchOptions} />
+        </div>
+      </div>
     </section>
   );
 }
