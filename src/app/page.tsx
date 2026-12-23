@@ -9,6 +9,7 @@ import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
 import type { ImportSearchOptions } from "@/components/home/HomeImportSearch";
 import { loadAuctionCatalogVehicles } from "@/lib/public-inventory";
 import { formatPublicVehicleModel } from "@/lib/vehicles/vehicle-formatters";
+import { parseQuoteBreakdown } from "@/lib/vehicles/quote-breakdown";
 import { SITE, autoDealerJsonLd } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -83,7 +84,17 @@ export default async function Home() {
   const featured = sortFeaturedVehicles(
     filterAuctionCatalogVehicles(auctions.data),
   );
-  const showcaseVehicles = featured.slice(0, 8);
+  // Orden de Gabriel (2026-12-23): en «Oportunidades evaluadas una por
+  // una» SOLO entran vehículos evaluados — desglose completo válido (el
+  // bloque «Evaluación Valcron» de la ficha se construye de él) y foto
+  // de portada. Un vehículo sin evaluación completa no se destaca.
+  const showcaseVehicles = featured
+    .filter(
+      (vehicle) =>
+        parseQuoteBreakdown(vehicle.description) != null &&
+        Boolean(vehicle.images?.[0]?.url),
+    )
+    .slice(0, 8);
 
   return (
     <>
