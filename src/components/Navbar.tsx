@@ -83,7 +83,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`site-header top-0 z-[80] lg:sticky ${compact ? "is-compact" : ""}`}
+        className={`site-header z-[80] ${compact ? "is-compact" : ""}`}
       >
         <div
           className="mx-auto flex h-full w-full max-w-[var(--content-wide)] items-center gap-4 lg:gap-6"
