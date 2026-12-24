@@ -169,7 +169,7 @@ export default function VehiculosPage({
     <main>
       <PageHero
         kicker="Vehículos para importar"
-        title="Vehículos evaluados uno por uno"
+        title="Vehículos evaluados"
         compact
       />
 
