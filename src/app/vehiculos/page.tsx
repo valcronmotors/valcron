@@ -8,7 +8,7 @@ import { InfoAccordion } from "@/components/public/InfoAccordion";
 import { VisualStepSequence } from "@/components/public/VisualStory";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { EDITORIAL } from "@/lib/editorial-media";
-import { loadAuctionCatalogVehicles } from "@/lib/public-inventory";
+import { loadPublicVehicles } from "@/lib/public-inventory";
 import { SITE, whatsappHref } from "@/lib/site";
 import { publicPageMetadata } from "@/lib/seo";
 
@@ -91,15 +91,15 @@ type VehiculosSearchParams = {
   orden?: string;
 };
 
-function AuctionMarketplace({
+function UnifiedCatalog({
   searchParams,
   inventory,
 }: {
   searchParams: VehiculosSearchParams;
-  inventory: Awaited<ReturnType<typeof loadAuctionCatalogVehicles>>;
+  inventory: Awaited<ReturnType<typeof loadPublicVehicles>>;
 }) {
   const filters: CatalogFilters = {
-    listing: "auction",
+    listing: "",
     marca: firstParam(searchParams.marca),
     modelo: firstParam(searchParams.modelo),
     ano: firstParam(searchParams.ano),
@@ -128,7 +128,7 @@ function AuctionMarketplace({
 
   return (
     <VehicleCatalog
-      catalogKind="auction"
+      catalogKind="all"
       basePath="/vehiculos"
       initialVehicles={inventory.data}
       initialError={inventory.error}
@@ -141,8 +141,10 @@ function AuctionMarketplace({
 /**
  * Catálogo vacío (Reenfoque 2026-12-25): con el inventario propio en
  * rotación, la página no puede verse rota ni con controles sin
- * resultados. Panel claro y profesional: qué está pasando con el
- * inventario y los dos caminos reales — WhatsApp y los clasificados.
+ * resultados. Panel claro y profesional con SOLO el título y los dos
+ * caminos reales — WhatsApp y los clasificados (orden de Gabriel:
+ * «solo deja el título», sin textos largos). En este único catálogo
+ * irán tanto los vehículos disponibles como los próximos en llegar.
  */
 function CatalogEmptyPanel() {
   return (
@@ -151,19 +153,9 @@ function CatalogEmptyPanel() {
         className="border border-[#e4e6ea] bg-white px-6 py-10 text-left sm:px-10 sm:py-12"
         style={{ borderRadius: "var(--radius-card)" }}
       >
-        <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#c44d03]">
-          Inventario Valcron
-        </p>
-        <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-[#08090b] sm:text-4xl">
+        <h2 className="max-w-2xl font-display text-3xl font-bold tracking-tight text-[#08090b] sm:text-4xl">
           Nuestro inventario está rotando
         </h2>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#3a3d42]">
-          Estamos preparando las próximas unidades de nuestro inventario
-          propio. Parte del inventario está publicado en los clasificados
-          y cada semana entran vehículos nuevos: por WhatsApp te
-          confirmamos lo disponible ahora y lo próximo en llegar a
-          Valcron.
-        </p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a
             href={whatsappHref(
@@ -185,11 +177,6 @@ function CatalogEmptyPanel() {
             Ver en SuperCarros
           </a>
         </div>
-        <ul className="mt-9 grid gap-4 border-t border-[#e8eaed] pt-6 text-sm font-semibold text-[#17191d] sm:grid-cols-3">
-          <li>Vehículos evaluados uno por uno</li>
-          <li>Financiamiento disponible</li>
-          <li>Próximos en llegar a Valcron, cada semana</li>
-        </ul>
       </div>
     </div>
   );
@@ -200,11 +187,21 @@ async function CatalogSection({
 }: {
   searchParams: VehiculosSearchParams;
 }) {
-  const inventory = await loadAuctionCatalogVehicles();
-  if (inventory.data.length === 0 && !inventory.error) {
+  const inventory = await loadPublicVehicles();
+  // Catálogo único: conviven disponibles y próximos en llegar; los
+  // vendidos nunca se listan.
+  const data = inventory.data.filter(
+    (vehicle) => vehicle.availability !== "sold",
+  );
+  if (data.length === 0 && !inventory.error) {
     return <CatalogEmptyPanel />;
   }
-  return <AuctionMarketplace searchParams={searchParams} inventory={inventory} />;
+  return (
+    <UnifiedCatalog
+      searchParams={searchParams}
+      inventory={{ data, error: inventory.error }}
+    />
+  );
 }
 
 export default async function VehiculosPage({
@@ -219,7 +216,6 @@ export default async function VehiculosPage({
       <PageHero
         kicker="Inventario propio"
         title="Vehículos evaluados"
-        subtitle="Lo disponible ahora y lo próximo en llegar a Valcron."
         compact
       />
 

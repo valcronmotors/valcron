@@ -62,15 +62,18 @@ export function VehicleCatalog({
   initialFilters: CatalogFilters;
   initialVehicles?: PublicVehicle[];
   initialError?: string | null;
-  /** Locks catalog boundary — never mixes local stock with auction opportunities. */
-  catalogKind?: "local" | "auction";
+  /** Catálogo único (Gabriel, 2026-12-25): «all» mezcla en UNA sola
+   *  lista el inventario disponible en el dealer y los próximos en
+   *  llegar; «local»/«auction» mantienen el límite histórico. */
+  catalogKind?: "local" | "auction" | "all";
   basePath?: "/vehiculos";
   initialSort?: string;
 }) {
   const router = useRouter();
   const vehicles = initialVehicles;
   const error = initialError;
-  const listing = catalogKind === "auction" ? "auction" : "dealer";
+  const listing =
+    catalogKind === "auction" ? "auction" : catalogKind === "all" ? "" : "dealer";
   const [marca, setMarca] = useState(initialFilters.marca);
   const [modelo, setModelo] = useState(
     initialFilters.modelo.trim().toUpperCase(),

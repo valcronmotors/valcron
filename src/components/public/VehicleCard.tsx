@@ -80,6 +80,15 @@ export function VehicleCard({
           }
           className="object-cover object-center"
         />
+        {/* Catálogo único (Gabriel, 2026-12-25): en la MISMA lista, las
+            unidades que vienen para el inventario se distinguen con la
+            etiqueta «Próximo en llegar»; las disponibles no llevan
+            etiqueta. */}
+        {isAuction ? (
+          <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-[#c44d03] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white">
+            Próximo en llegar
+          </span>
+        ) : null}
       </Link>
 
       <div
