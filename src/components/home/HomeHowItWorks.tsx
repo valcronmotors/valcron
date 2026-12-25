@@ -3,34 +3,36 @@ import Link from "next/link";
 const STEPS = [
   {
     step: "01",
-    title: "Eliges tu vehículo",
-    copy: "Precio fijo y desglose completo desde la ficha.",
+    title: "Compramos en EE. UU.",
+    copy: "Seleccionamos y compramos unidades para nuestro propio inventario, a nombre de Valcron.",
   },
   {
     step: "02",
-    title: "Ves el costo total",
-    copy: "El total puesto en RD, antes de decidir.",
+    title: "Evaluación uno por uno",
+    copy: "Fotos, condición, historial y costos revisados antes de que la unidad entre al inventario.",
   },
   {
     step: "03",
-    title: "Cotizas y apartas",
-    copy: "Confirmas por WhatsApp y apartas tu unidad.",
+    title: "Transporte y aduana",
+    copy: "Grúa, flete de 30 a 45 días, aduana y primera placa, gestionados por Valcron.",
   },
   {
     step: "04",
-    title: "Lo traemos y entregamos",
-    copy: "Flete de 30 a 45 días, aduana, placa y entrega.",
+    title: "Venta en el dealer",
+    copy: "La unidad se vende en Santo Domingo Este, con financiamiento disponible.",
   },
 ] as const;
 
 /**
  * Franja operativa «Cómo funciona» (tema claro de Gabriel, 2026-12-22):
  * banda clara a todo ancho, numeración grande en naranja suave y una
- * línea por paso. El detalle completo vive en /como-funciona.
+ * línea por paso. Reenfoque 2026-12-25: el proceso ya no es importar
+ * para un cliente, sino cómo Valcron compra y prepara SU inventario.
+ * El detalle completo vive en /como-funciona.
  */
 export function HomeHowItWorks() {
   return (
-    <section className="bg-[#f7f8fa] text-[#111111]" aria-label="Cómo funciona la importación con Valcron">
+    <section className="bg-[#f7f8fa] text-[#111111]" aria-label="Cómo llega el inventario de Valcron">
       <div className="mx-auto w-full max-w-[110rem] px-[var(--page-gutter)] py-14 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -38,7 +40,7 @@ export function HomeHowItWorks() {
               Cómo funciona
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              Operación completa, en 4 pasos
+              Así llega nuestro inventario
             </h2>
           </div>
           <Link

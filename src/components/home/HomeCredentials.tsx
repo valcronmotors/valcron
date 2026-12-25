@@ -31,7 +31,7 @@ export function HomeCredentials() {
         ))}
         <a
           href={whatsappHref(
-            "Hola Valcron, quiero cotizar la importación de un vehículo.",
+            "Hola Valcron, quiero información sobre un vehículo en venta.",
           )}
           target="_blank"
           rel="noopener noreferrer"

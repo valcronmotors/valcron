@@ -17,13 +17,13 @@ const linkClass =
 const FOOTER_EXPLORE = [
   { href: "/vehiculos", label: "Vehículos" },
   { href: "/como-funciona", label: "Cómo funciona" },
-  { href: "/calculadoras/importacion", label: "Calculadora de importación" },
+  { href: "/financiamiento", label: "Financiamiento" },
   { href: "/dealers", label: "Para dealers" },
 ] as const;
 
 const FOOTER_RESOURCES = [
   { href: "/guias", label: "Guías" },
-  { href: "/seguimiento", label: "Sigue tu importación" },
+  { href: "/calculadoras/financiamiento", label: "Calculadora de financiamiento" },
   { href: "/favoritos", label: "Mis favoritos" },
 ] as const;
 
@@ -59,8 +59,8 @@ export function Footer({
               <BrandLogo size="footer" tone="onDark" variant="full" />
             </Link>
             <p className="mt-3 max-w-[17rem] text-[0.8125rem] leading-relaxed text-[#d4d7de]">
-              Valcron Motors Group, SRL — vehículos e importación en
-              República Dominicana.
+              Valcron Motors Group, SRL — dealer de vehículos en Santo
+              Domingo Este, República Dominicana.
             </p>
             <p className="mt-2 text-[0.8125rem] leading-relaxed text-[#b8bdc7]">
               Dealer asociado

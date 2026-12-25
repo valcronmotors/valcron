@@ -78,11 +78,11 @@ export function HomeShowcase({
   const rest = vehicles.slice(2, 8);
 
   return (
-    <section aria-label="Vehículos destacados para importar" className="bg-white">
+    <section aria-label="Próximos en llegar a Valcron" className="bg-white">
       <div className="mx-auto flex w-full max-w-[110rem] flex-wrap items-end justify-between gap-3 px-[var(--page-gutter)] pb-6 pt-12 sm:pt-16">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#c44d03]">
-            Destacados
+            Próximos en llegar a Valcron
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
             Vehículos evaluados

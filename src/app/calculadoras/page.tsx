@@ -6,8 +6,8 @@ import { SITE } from "@/lib/site";
 import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata = publicPageMetadata({
-  title: "Calculadoras de importación y financiamiento",
-  description: `Estimaciones de ${SITE.shortName} para financiamiento e importación. No son cifras oficiales.`,
+  title: "Calculadora de financiamiento",
+  description: `Estima la cuota de tu financiamiento con ${SITE.shortName}. No es una cifra oficial ni una aprobación bancaria.`,
   path: "/calculadoras",
 });
 
@@ -16,16 +16,6 @@ const CARDS = [
     href: "/calculadoras/financiamiento",
     title: "Financiamiento",
     copy: "Inicial, plazo y cuota estimada.",
-  },
-  {
-    href: "/calculadoras/importacion",
-    title: "Importación",
-    copy: "Partidas de referencia para una llegada estimada.",
-  },
-  {
-    href: "/calculadoras/importacion",
-    title: "Compra en EE. UU.",
-    copy: "Estima el costo total de una unidad para importar puesta en RD.",
   },
 ];
 

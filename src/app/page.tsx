@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/HomeHero";
+import { HomeAvailableNow } from "@/components/home/HomeAvailableNow";
 import { HomeShowcase, sortFeaturedVehicles } from "@/components/home/HomeShowcase";
 import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
 import { HomeEvaluation } from "@/components/home/HomeEvaluation";
@@ -101,6 +102,7 @@ export default async function Home() {
       <JsonLd data={autoDealerJsonLd()} />
       <main>
         <HomeHero searchOptions={searchOptions} />
+        <HomeAvailableNow />
         <HomeShowcase vehicles={showcaseVehicles} error={auctions.error} />
         <HomeEvaluation />
         <HomeHowItWorks />

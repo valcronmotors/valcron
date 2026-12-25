@@ -551,10 +551,8 @@ export function VehicleCatalog({
       )}
       {catalogKind === "auction" ? (
         <p className="mx-auto w-full max-w-[var(--content-wide)] px-[var(--page-gutter)] text-center text-xs leading-relaxed text-[#676a70]">
-          Cada tarjeta muestra el total estimado puesto en RD; el desglose
-          completo está en la ficha de cada vehículo. La disponibilidad
-          puede cambiar y la cotización final se confirma por
-          WhatsApp según la unidad.
+          La disponibilidad puede cambiar sin aviso; confirma cada unidad
+          por WhatsApp.
         </p>
       ) : null}
       {catalogKind === "local" ? (

@@ -11,14 +11,15 @@ const CTA_IMAGE = "/marketing/transporte-portavehiculos.jpg";
  * con la acción fuerte a WhatsApp al otro, sobre blanco con acento
  * naranja. Sin bloques negros: el único negro de la home es el
  * footer. La foto es SIEMPRE un activo de marketing con licencia
- * (portavehículos), nunca una foto cruda de lote del catálogo
- * (corrección 2026-12-22: la foto de Copart rompía el diseño limpio).
+ * (portavehículos), nunca una foto cruda de lote del catálogo.
+ * Reenfoque 2026-12-25: el cierre vende el inventario propio de
+ * Valcron (disponible y en camino), no importación por encargo.
  */
 export function HomeFinalCta() {
   return (
     <section
       className="bg-white"
-      aria-label="Cotiza tu vehículo con Valcron"
+      aria-label="Vehículos de Valcron Motors"
     >
       <div className="grid lg:grid-cols-2">
         <div className="relative min-h-[16rem] overflow-hidden sm:min-h-[20rem] lg:min-h-[26rem]">
@@ -33,19 +34,20 @@ export function HomeFinalCta() {
 
         <div className="flex flex-col items-start justify-center px-[var(--page-gutter)] py-14 sm:py-20">
           <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#c44d03] sm:text-xs">
-            Importación por encargo
+            Inventario propio Valcron
           </p>
           <h2 className="mt-4 max-w-[18ch] font-display text-4xl font-bold leading-[1.02] tracking-tight text-[#111111] sm:text-5xl lg:text-6xl">
-            ¿Tienes un vehículo en mente? Lo traemos.
+            Tu próximo vehículo está en Valcron.
           </h2>
           <p className="mt-4 max-w-[36rem] text-base leading-relaxed text-[#3a3d42] sm:text-lg">
-            Dinos el modelo y tu presupuesto. Lo ubicamos en Estados Unidos, lo
-            compramos por ti y te lo entregamos en República Dominicana.
+            Compramos y evaluamos cada unidad antes de ofrecerla. Escríbenos
+            y te mostramos lo disponible ahora y lo próximo en llegar a
+            Valcron.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={whatsappHref(
-                "Hola Valcron, tengo un vehículo en mente y quiero cotizar su importación.",
+                "Hola Valcron, quiero información sobre los vehículos disponibles.",
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -54,8 +56,8 @@ export function HomeFinalCta() {
               <WhatsAppIcon className="h-5 w-5 shrink-0" />
               Hablar con Valcron
             </a>
-            <Link href="/solicitar-vehiculo" className="btn-secondary">
-              Solicitar un vehículo
+            <Link href="/vehiculos" className="btn-secondary">
+              Ver vehículos
             </Link>
           </div>
         </div>

@@ -139,7 +139,7 @@ describe("public website v2 navigation", () => {
     const vehiculos = MEGA_NAV.find((item) => item.id === "vehiculos");
     expect(
       vehiculos?.columns.flatMap((c) => c.links.map((l) => l.label)),
-    ).toEqual(["Vehículos en EE. UU.", "Calculadora de importación"]);
+    ).toEqual(["Vehículos en venta", "Financiamiento"]);
 
     const comprar = MEGA_NAV.find((item) => item.id === "comprar");
     expect(

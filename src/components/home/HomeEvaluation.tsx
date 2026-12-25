@@ -1,7 +1,7 @@
 const CHECKS = [
   {
     title: "Fotos revisadas una por una",
-    text: "Miramos la galería completa del lote antes de publicar: si el daño no es leve, el vehículo no sube.",
+    text: "Miramos la galería completa del lote antes de comprar: si el daño no es leve, el vehículo no entra.",
   },
   {
     title: "Golpe leve confirmado",
@@ -9,15 +9,15 @@ const CHECKS = [
   },
   {
     title: "Grúa real cotizada",
-    text: "La grúa de ese patio específico a Miami, cotizada lote por lote. Nada de tarifas genéricas.",
+    text: "La grúa de ese patio específico a Miami, cotizada lote por lote antes de comprar. Nada de tarifas genéricas.",
   },
   {
     title: "Impuestos y placa calculados",
-    text: "El impuesto de ese vehículo con la tabla oficial, antes de publicar el total.",
+    text: "El impuesto de ese vehículo con la tabla oficial, calculado antes de cerrar la compra.",
   },
   {
-    title: "Beneficio verificado",
-    text: "Comparamos el total contra el mercado en RD. Si no deja un beneficio real para ti, no se publica.",
+    title: "Precio verificado",
+    text: "Comparamos el costo total contra el mercado en RD. Si la unidad no vale su precio, no entra a nuestro inventario.",
   },
 ];
 
@@ -38,9 +38,9 @@ export function HomeEvaluation() {
           Cada vehículo, evaluado uno por uno
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#3a3d42]">
-          Nada se publica automático. Antes de subir un vehículo revisamos su
-          expediente completo, y solo pasan los que dejan un beneficio real
-          para el cliente.
+          Nada entra automático a nuestro inventario. Antes de comprar un
+          vehículo revisamos su expediente completo, y solo pasan los que
+          cumplen el estándar Valcron.
         </p>
         <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
           {CHECKS.map((check) => (

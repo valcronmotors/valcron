@@ -57,6 +57,33 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       {
+        // Reenfoque 2026-12-25 (decisión de Gabriel): se paró la
+        // importación para clientes finales. Las superficies públicas
+        // de importación para terceros se retiran y su tráfico va al
+        // catálogo de inventario propio. Las páginas y los datos se
+        // conservan en el repo/la base; solo se retira el acceso.
+        source: "/calculadoras/importacion",
+        destination: "/vehiculos",
+        statusCode: 301,
+      },
+      {
+        source: "/calculadoras/subasta",
+        destination: "/vehiculos",
+        statusCode: 301,
+      },
+      {
+        source: "/seguimiento",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        // Las landings SEO «Importar [modelo]» eran importación por
+        // encargo para clientes: mismo retiro del 2026-12-25.
+        source: "/importar/:modelo",
+        destination: "/vehiculos",
+        statusCode: 301,
+      },
+      {
         // Fase 1 (2026-12-18): el website es solo importación; el catálogo
         // local /inventario se retira y su tráfico va a /vehiculos.
         // /inventario/[id] lo resuelve la propia ruta con 301 según el tipo
