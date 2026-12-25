@@ -5,6 +5,11 @@ import { attributionPayload } from "@/lib/attribution";
 
 const fieldClass = "field-input";
 
+/** Botón principal del sorteo: misma forma del sistema (3.25rem, radio
+ * 0.75rem, sin flechitas) en el naranja de la página. */
+const orangeButtonClass =
+  "inline-flex h-[3.25rem] items-center justify-center rounded-[0.75rem] px-7 text-[0.9375rem] font-bold text-white transition hover:brightness-110 disabled:opacity-60";
+
 /**
  * Formulario de registro del sorteo público (/sorteo).
  * POST /api/public/sorteo → tabla sorteo_entries. Un registro por número
@@ -75,10 +80,10 @@ export function SorteoForm({
   if (status !== "idle") {
     return (
       <div
-        className="border border-[#e4e6ea] bg-[#f7f8fa] px-5 py-6 sm:px-7 sm:py-7 md:px-8"
+        className="border border-[#e4e6ea] bg-white px-6 py-8 shadow-[0_24px_60px_-24px_rgba(10,42,94,0.35)] sm:px-8"
         style={{ borderRadius: "var(--radius-card)" }}
       >
-        <p role="status" className="font-display text-xl font-semibold text-[#08090b]">
+        <p role="status" className="font-display text-2xl font-semibold text-[#08090b]">
           {status === "sent" ? "¡Ya estás participando!" : "Este número ya está participando"}
         </p>
         <p className="mt-2 max-w-md text-sm leading-relaxed text-[#676a70]">
@@ -91,7 +96,8 @@ export function SorteoForm({
           href={instagramUrl}
           target="_blank"
           rel="noreferrer"
-          className="btn-primary mt-5"
+          className={`${orangeButtonClass} mt-6`}
+          style={{ backgroundColor: "#e85d04" }}
         >
           Seguir a {instagramHandle}
         </a>
@@ -101,10 +107,10 @@ export function SorteoForm({
 
   return (
     <div
-      className="border border-[#e4e6ea] bg-[#f7f8fa] px-5 py-6 sm:px-7 sm:py-7 md:px-8"
+      className="border border-[#e4e6ea] bg-white px-6 py-8 shadow-[0_24px_60px_-24px_rgba(10,42,94,0.35)] sm:px-8"
       style={{ borderRadius: "var(--radius-card)" }}
     >
-      <form action={handleSubmit} className="relative grid gap-3">
+      <form action={handleSubmit} className="relative grid gap-4">
         {error ? (
           <p
             role="alert"
@@ -122,7 +128,7 @@ export function SorteoForm({
             <input name="empresa" tabIndex={-1} autoComplete="off" />
           </label>
         </div>
-        <label className="block min-w-0 text-sm text-[#525252]">
+        <label className="block min-w-0 text-sm font-semibold text-[#08090b]">
           Nombre
           <input
             name="nombre"
@@ -133,7 +139,7 @@ export function SorteoForm({
             className={fieldClass}
           />
         </label>
-        <label className="block min-w-0 text-sm text-[#525252]">
+        <label className="block min-w-0 text-sm font-semibold text-[#08090b]">
           WhatsApp
           <input
             name="whatsapp"
@@ -146,7 +152,7 @@ export function SorteoForm({
             className={fieldClass}
           />
         </label>
-        <label className="block min-w-0 text-sm text-[#525252]">
+        <label className="block min-w-0 text-sm font-semibold text-[#08090b]">
           Usuario de Instagram
           <input
             name="instagram"
@@ -158,8 +164,13 @@ export function SorteoForm({
             className={fieldClass}
           />
         </label>
-        <div className="mt-1">
-          <button type="submit" disabled={pending} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
+        <div className="mt-2">
+          <button
+            type="submit"
+            disabled={pending}
+            className={`${orangeButtonClass} w-full`}
+            style={{ backgroundColor: "#e85d04" }}
+          >
             {pending ? "Guardando..." : "Quiero participar"}
           </button>
         </div>
