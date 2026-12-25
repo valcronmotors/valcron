@@ -72,7 +72,37 @@ export function HomeShowcase({
   vehicles: PublicVehicle[];
   error: string | null;
 }) {
-  if (error || vehicles.length === 0) return null;
+  // Reenfoque 2026-12-25: la sección «Próximos en llegar a Valcron»
+  // existe aunque el catálogo esté vacío — con el inventario en
+  // rotación se muestra el encabezado y el aviso de preparación, no
+  // un hueco en blanco en la home.
+  if (error || vehicles.length === 0) {
+    return (
+      <section aria-label="Próximos en llegar a Valcron" className="bg-white">
+        <div className="mx-auto w-full max-w-[110rem] px-[var(--page-gutter)] pb-12 pt-4 sm:pb-16">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#c44d03]">
+            Próximos en llegar a Valcron
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
+            Vehículos evaluados
+          </h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#3a3d42]">
+            Estamos preparando las próximas unidades que vienen para
+            nuestro inventario. En cuanto se confirman, se publican aquí
+            con su evaluación completa.
+          </p>
+          <div className="mt-5">
+            <Link
+              href="/vehiculos"
+              className="inline-flex items-center text-sm font-bold text-[#111111] underline-offset-4 hover:underline"
+            >
+              Ver el catálogo
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const large = vehicles.slice(0, 2);
   const rest = vehicles.slice(2, 8);
