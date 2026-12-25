@@ -50,9 +50,13 @@ export function HomeHowItWorks() {
             Ver el proceso completo
           </Link>
         </div>
-        <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((item) => (
-            <li key={item.step} className="border-t-2 border-[#e0e2e6] pt-5">
+            <li
+              key={item.step}
+              className="border border-[#e4e6ea] bg-white p-6 shadow-[0_10px_30px_-18px_rgba(10,42,94,0.25)]"
+              style={{ borderRadius: "var(--radius-card)" }}
+            >
               <span className="font-display text-5xl font-bold leading-none tracking-tight text-[#ec752f]/45">
                 {item.step}
               </span>

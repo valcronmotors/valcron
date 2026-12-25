@@ -87,7 +87,7 @@ export default function FinanciamientoPage() {
                   />
                 </div>
                 <div className="p-4 sm:p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2b6cff]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c44d03]">
                     {item.step}
                   </p>
                   <h3 className="mt-1.5 font-display text-lg font-bold text-[#08090b]">{item.title}</h3>
@@ -118,7 +118,7 @@ export default function FinanciamientoPage() {
                   {group.items.map((item) => (
                     <li key={item} className="flex gap-3 leading-relaxed">
                       <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2b6cff]"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#e85d04]"
                         aria-hidden
                       />
                       {item}
@@ -131,7 +131,21 @@ export default function FinanciamientoPage() {
         </PageContainer>
       </Section>
 
-      <Section className="section-dark bg-[#08090b]">
+      <Section
+        className="section-dark relative overflow-hidden"
+      >
+        {/* Azul marino de marca (no negro): el único bloque negro del
+            sitio es el footer. El degradado imita el hero de /sorteo. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            backgroundColor: "#0a2a5e",
+            backgroundImage:
+              "radial-gradient(44rem 24rem at 90% -10%, rgba(232,93,4,0.26), transparent 60%)",
+          }}
+        />
+        <div className="relative">
         <PageContainer>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-14">
             <div>
@@ -154,7 +168,7 @@ export default function FinanciamientoPage() {
             >
               <Suspense
                 fallback={
-                  <div className="border border-white/10 bg-[#12141a] p-8 text-sm text-white/70">
+                  <div className="border border-white/10 bg-white/10 p-8 text-sm text-white/70">
                     Cargando simulador...
                   </div>
                 }
@@ -164,6 +178,7 @@ export default function FinanciamientoPage() {
             </div>
           </div>
         </PageContainer>
+        </div>
       </Section>
     </main>
   );

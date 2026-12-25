@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { CarFront } from "lucide-react";
 import { PageContainer, Section, SectionHeader } from "@/components/public/layout";
 import { PageHero } from "@/components/public/PageHero";
 import { CatalogSkeleton } from "@/components/public/InventorySkeleton";
@@ -17,6 +18,10 @@ export const metadata = publicPageMetadata({
   description:
     "Inventario propio de Valcron Motors: vehículos evaluados uno por uno, disponibles ahora y próximos en llegar a Valcron. Financiamiento disponible. Santo Domingo Este.",
   path: "/vehiculos",
+  image: {
+    url: EDITORIAL.processSearch.src,
+    alt: EDITORIAL.processSearch.alt,
+  },
 });
 
 const STEPS = [
@@ -150,10 +155,17 @@ function CatalogEmptyPanel() {
   return (
     <div className="mx-auto w-full max-w-[var(--content-wide)] px-[var(--page-gutter)]">
       <div
-        className="border border-[#e4e6ea] bg-white px-6 py-10 text-left sm:px-10 sm:py-12"
+        className="border border-[#e4e6ea] bg-white px-6 py-10 text-left shadow-[0_24px_50px_-24px_rgba(10,42,94,0.30)] sm:px-10 sm:py-12"
         style={{ borderRadius: "var(--radius-card)" }}
       >
-        <h2 className="max-w-2xl font-display text-3xl font-bold tracking-tight text-[#08090b] sm:text-4xl">
+        <span
+          className="inline-flex h-12 w-12 items-center justify-center rounded-full text-white"
+          style={{ backgroundColor: "#e85d04" }}
+          aria-hidden="true"
+        >
+          <CarFront className="h-6 w-6" />
+        </span>
+        <h2 className="mt-5 max-w-2xl font-display text-3xl font-bold tracking-tight text-[#08090b] sm:text-4xl">
           Nuestro inventario está rotando
         </h2>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">

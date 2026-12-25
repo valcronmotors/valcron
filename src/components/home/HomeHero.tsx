@@ -61,8 +61,11 @@ export function HomeHero({
           los botones se ocultan: la barra fija inferior ya ofrece
           «Ver vehículos» y «WhatsApp» en todo momento (corrección
           2026-12-22: se veían duplicados en la misma pantalla). El
-          buscador sí se queda bajo el banner en todos los tamaños. */}
-      <div className="border-b border-[#e8eaed] bg-white">
+          buscador sí se queda bajo el banner en todos los tamaños.
+          Pulido 2026-12-25: el buscador vive en una tarjeta blanca con
+          borde y sombra suave (mismo lenguaje que /sorteo), sobre una
+          banda con degradado claro. */}
+      <div className="border-b border-[#e8eaed] bg-gradient-to-b from-white to-[#f7f8fa]">
         <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-4 px-[var(--page-gutter)] py-5 sm:py-6 lg:flex-row lg:items-center lg:gap-8">
           <div className="hidden flex-col gap-3 sm:flex sm:flex-row sm:items-center">
             <Link href="/vehiculos" className="btn-primary">
@@ -80,7 +83,7 @@ export function HomeHero({
               Cotizar ahora
             </a>
           </div>
-          <div className="min-w-0 flex-1 [&>form]:mx-0 [&>form]:mt-0 lg:[&>form]:ml-auto">
+          <div className="min-w-0 flex-1 [&>form]:mx-0 [&>form]:mt-0 [&>form]:w-full [&>form]:max-w-none [&>form]:rounded-[0.75rem] [&>form]:border [&>form]:border-[#e4e6ea] [&>form]:bg-white [&>form]:p-3 [&>form]:shadow-[0_16px_40px_-24px_rgba(10,42,94,0.35)] lg:[&>form]:ml-auto lg:[&>form]:max-w-[46rem]">
             <HomeImportSearch options={searchOptions} />
           </div>
         </div>

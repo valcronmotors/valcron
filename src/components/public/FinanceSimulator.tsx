@@ -23,8 +23,8 @@ export function FinanceSimulator({ priceUsd = 25000, downPaymentDop, vehicleTitl
     `Precio del vehículo: ${formatUsd(Number(price) || 0)}`,
     ...(estimate ? [`Inicial estimada: ${dop(estimate.downPaymentDop)}`, `Plazo: ${years} ${years === 1 ? "año" : "años"}`, `Cuota estimada: ${dop(Math.ceil(estimate.monthlyDop))}/mes`, `Tasa ilustrativa: ${estimate.annualRate * 100}% anual`] : []),
     "Estimación sujeta a evaluación bancaria y cotización final."].filter(Boolean).join("\n");
-  return <section aria-label="Simulador de financiamiento" className="min-w-0 rounded-2xl border border-[#e4e6ea] bg-white p-5 text-left text-[#08090b] sm:p-6">
-    <h3 className="text-xl font-bold">Simula tu cuota</h3>
+  return <section aria-label="Simulador de financiamiento" className="min-w-0 rounded-2xl border border-[#e4e6ea] bg-white p-5 text-left text-[#08090b] shadow-[0_24px_50px_-24px_rgba(10,42,94,0.35)] sm:p-7">
+    <h3 className="font-display text-xl font-bold tracking-tight">Simula tu cuota</h3>
     <p className="mt-1 text-sm text-[#676a70]">Ajusta la inicial, los años y el interés.</p>
     <p aria-live="polite" className="mt-3 rounded-xl bg-[#fff4eb] px-3 py-2 text-sm font-bold text-[#944314]">{estimate ? `Inicial: ${dop(estimate.downPaymentDop)} · ${years} ${years === 1 ? "año" : "años"} · ${Number(interest)}% anual` : "Completa los valores del simulador"}</p>
     <div className="mt-5 grid min-w-0 gap-4">

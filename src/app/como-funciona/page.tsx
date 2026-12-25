@@ -2,7 +2,9 @@ import Link from "next/link";
 import { PageContainer, Section, SectionHeader } from "@/components/public/layout";
 import { PageHero } from "@/components/public/PageHero";
 import { NumberedSteps } from "@/components/public/NumberedSteps";
+import { TrustStrip } from "@/components/public/TrustStrip";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
+import { PAGE_HERO_ALTS, PAGE_HERO_IMAGES } from "@/lib/hero-media";
 import { publicPageMetadata } from "@/lib/seo";
 import { SITE, whatsappHref } from "@/lib/site";
 
@@ -11,6 +13,10 @@ export const metadata = publicPageMetadata({
   description:
     "Valcron compra para su propio inventario: seleccionamos en EE. UU., evaluamos cada vehículo uno por uno y lo vendemos en Santo Domingo Este con financiamiento. Así llega un vehículo a Valcron.",
   path: "/como-funciona",
+  image: {
+    url: PAGE_HERO_IMAGES.inventario,
+    alt: PAGE_HERO_ALTS.inventario,
+  },
 });
 
 const PROCESS_STEPS = [
@@ -117,6 +123,7 @@ export default function ComoFuncionaPage() {
         subtitle={`${SITE.shortName} compra para su propio inventario: seleccionamos en EE. UU., evaluamos unidad por unidad y vendemos en Santo Domingo Este.`}
         cta={<WhatsAppCta label="Preguntar por WhatsApp" />}
       />
+      <TrustStrip />
 
       <Section className="section-light bg-[#f7f8fa]" tight>
         <PageContainer>
@@ -159,7 +166,7 @@ export default function ComoFuncionaPage() {
             {FAQS.map((item) => (
               <article
                 key={item.q}
-                className="border border-[#e4e6ea] bg-white p-6 md:p-7"
+                className="border border-[#e4e6ea] bg-white p-6 shadow-[0_10px_30px_-18px_rgba(10,42,94,0.25)] md:p-7"
                 style={{ borderRadius: "var(--radius-card)" }}
               >
                 <h3 className="font-display text-lg font-semibold tracking-tight text-[#08090b]">
@@ -171,18 +178,26 @@ export default function ComoFuncionaPage() {
               </article>
             ))}
           </div>
-          <div className="mt-10 border border-[#e4e6ea] bg-white p-6 text-center md:p-8" style={{ borderRadius: "var(--radius-card)" }}>
-            <h3 className="font-display text-xl font-semibold tracking-tight text-[#08090b] md:text-2xl">
+          <div
+            className="relative mt-10 overflow-hidden p-6 text-center text-white md:p-10"
+            style={{
+              borderRadius: "var(--radius-card)",
+              backgroundColor: "#0a2a5e",
+              backgroundImage:
+                "radial-gradient(36rem 18rem at 88% -20%, rgba(232,93,4,0.30), transparent 60%)",
+            }}
+          >
+            <h3 className="font-display text-xl font-semibold tracking-tight text-white md:text-2xl">
               ¿Buscas tu próximo vehículo?
             </h3>
-            <p className="mx-auto mt-2 max-w-xl text-base leading-relaxed text-[#676a70]">
+            <p className="mx-auto mt-2 max-w-xl text-base leading-relaxed text-white/80">
               Revisa lo disponible y lo próximo en llegar, o escríbenos y te
               confirmamos el inventario de hoy.
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/vehiculos"
-                className="btn-primary"
+                className="inline-flex h-[3.25rem] items-center justify-center rounded-[0.75rem] bg-white px-7 text-[0.9375rem] font-bold text-[#08090b] transition hover:bg-[#ececec]"
               >
                 Ver vehículos
               </Link>

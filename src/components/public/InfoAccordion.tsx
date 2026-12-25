@@ -50,7 +50,7 @@ export function InfoAccordion({
                 {item.title}
               </span>
               <span
-                className="shrink-0 text-2xl font-light leading-none text-[#2b6cff]"
+                className="shrink-0 text-2xl font-light leading-none text-[#c44d03]"
                 aria-hidden="true"
               >
                 {active ? "−" : "+"}

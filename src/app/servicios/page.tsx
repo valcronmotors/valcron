@@ -9,14 +9,14 @@ import { publicPageMetadata } from "@/lib/seo";
 export const metadata = publicPageMetadata({
   title: "Servicios automotrices en Santo Domingo Este",
   description:
-    "Inventario, búsqueda, financiamiento con bancos locales, importación y trade-in.",
+    "Inventario propio, búsqueda, financiamiento con bancos locales y trade-in.",
   path: "/servicios",
 });
 
 const SERVICES = [
   {
-    title: "Importación desde EE. UU.",
-    copy: "Vehículos en EE. UU. listos para cotizar e importar.",
+    title: "Inventario propio",
+    copy: "Vehículos evaluados uno por uno, listos para entrega.",
     href: "/vehiculos",
     cta: "Ver vehículos",
     image: { src: EDITORIAL.compactSuv.src, alt: EDITORIAL.compactSuv.alt },
@@ -36,17 +36,17 @@ const SERVICES = [
     image: { src: EDITORIAL.processFinance.src, alt: EDITORIAL.processFinance.alt },
   },
   {
-    title: "Vehículos en EE. UU.",
-    copy: "Compramos en Copart e IAA por ti cuando aplica.",
+    title: "Próximos en llegar",
+    copy: "Unidades que Valcron ya compró y vienen en camino: apártalas por WhatsApp.",
     href: "/vehiculos",
     cta: "Ver vehículos",
     image: { src: EDITORIAL.processBrowse.src, alt: EDITORIAL.processBrowse.alt },
   },
   {
-    title: "Importación",
-    copy: "Transporte, costos y llegada coordinados.",
-    href: "/importacion",
-    cta: "Ver importación",
+    title: "Para dealers",
+    copy: "Gestión de importación para dealers, a nombre de su dealer.",
+    href: "/dealers",
+    cta: "Ver el programa",
     image: { src: EDITORIAL.processImport.src, alt: EDITORIAL.processImport.alt },
   },
   {
@@ -80,8 +80,8 @@ export default function ServiciosPage() {
               title="Lo encontramos contigo"
               steps={[
                 "Dinos marca y modelo",
-                "Revisamos opciones",
-                "Cotizamos el proceso",
+                "Revisamos el inventario",
+                "Te confirmamos por WhatsApp",
               ]}
               href="/solicitar-vehiculo"
               cta="Solicitar vehículo"

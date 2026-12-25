@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { SlidersHorizontal, X } from "lucide-react";
 import { InventoryEmptyState } from "@/components/public/LandingInventory";
@@ -189,7 +188,7 @@ export function VehicleCatalog({
 
   const filters = (
     <div className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-4">
-      <label className="hidden min-w-0 text-sm text-[#5c5c5c] lg:block lg:col-span-2 xl:col-span-4">
+      <label className="hidden min-w-0 text-sm font-semibold text-[#3a3d42] lg:block lg:col-span-2 xl:col-span-4">
         Buscar
         <input
           value={search}
@@ -199,7 +198,7 @@ export function VehicleCatalog({
           inputMode="search"
         />
       </label>
-      <label className="block min-w-0 text-sm text-[#5c5c5c]">
+      <label className="block min-w-0 text-sm font-semibold text-[#3a3d42]">
         Marca
         <select
           value={marca}
@@ -217,7 +216,7 @@ export function VehicleCatalog({
           ))}
         </select>
       </label>
-      <label className="block min-w-0 text-sm text-[#5c5c5c]">
+      <label className="block min-w-0 text-sm font-semibold text-[#3a3d42]">
         Modelo
         <select
           value={modelo}
@@ -232,7 +231,7 @@ export function VehicleCatalog({
           ))}
         </select>
       </label>
-      <label className="block min-w-0 text-sm text-[#5c5c5c]">
+      <label className="block min-w-0 text-sm font-semibold text-[#3a3d42]">
         Año
         <select
           value={ano}
@@ -247,7 +246,7 @@ export function VehicleCatalog({
           ))}
         </select>
       </label>
-      <label className="block min-w-0 text-sm text-[#5c5c5c]">
+      <label className="block min-w-0 text-sm font-semibold text-[#3a3d42]">
         Tipo
         <select
           value={tipo}
@@ -262,7 +261,7 @@ export function VehicleCatalog({
         </select>
       </label>
       {titulos.length ? (
-        <label className="block min-w-0 text-sm text-[#5c5c5c]">
+        <label className="block min-w-0 text-sm font-semibold text-[#3a3d42]">
           Título
           <select
             value={titulo}
@@ -279,7 +278,7 @@ export function VehicleCatalog({
         </label>
       ) : null}
       {danos.length ? (
-        <label className="block min-w-0 text-sm text-[#5c5c5c]">
+        <label className="block min-w-0 text-sm font-semibold text-[#3a3d42]">
           Daño
           <select
             value={dano}
@@ -295,7 +294,7 @@ export function VehicleCatalog({
           </select>
         </label>
       ) : null}
-      <label className="block min-w-0 text-sm text-[#5c5c5c]">
+      <label className="block min-w-0 text-sm font-semibold text-[#3a3d42]">
         Precio mínimo (USD)
         <input
           type="number"
@@ -306,7 +305,7 @@ export function VehicleCatalog({
           className={fieldClass}
         />
       </label>
-      <label className="block min-w-0 text-sm text-[#5c5c5c]">
+      <label className="block min-w-0 text-sm font-semibold text-[#3a3d42]">
         Precio máximo (USD)
         <input
           type="number"
@@ -317,7 +316,7 @@ export function VehicleCatalog({
           className={fieldClass}
         />
       </label>
-      <label className="block min-w-0 text-sm text-[#5c5c5c]">
+      <label className="block min-w-0 text-sm font-semibold text-[#3a3d42]">
         Total en RD$ desde
         <input
           type="number"
@@ -328,7 +327,7 @@ export function VehicleCatalog({
           className={fieldClass}
         />
       </label>
-      <label className="block min-w-0 text-sm text-[#5c5c5c]">
+      <label className="block min-w-0 text-sm font-semibold text-[#3a3d42]">
         Total en RD$ hasta
         <input
           type="number"
@@ -343,7 +342,7 @@ export function VehicleCatalog({
         <button
           type="button"
           onClick={clearFilters}
-          className="h-12 w-full rounded-full border border-[#e4e6ea] text-sm font-medium text-[#08090b]"
+          className="h-[3.25rem] w-full rounded-[0.75rem] border border-[#e4e6ea] bg-white text-sm font-bold text-[#08090b] transition hover:border-[#08090b]"
         >
           Limpiar filtros
         </button>
@@ -414,7 +413,7 @@ export function VehicleCatalog({
           <div className="grid grid-cols-2 gap-2 lg:flex lg:flex-wrap lg:items-center lg:justify-end">
             <button
               type="button"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#e4e6ea] bg-white px-4 text-sm font-medium lg:hidden"
+              className="inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-[0.75rem] border border-[#e4e6ea] bg-white px-4 text-sm font-bold text-[#08090b] lg:hidden"
               onClick={() => setFiltersOpen(true)}
             >
               <SlidersHorizontal className="h-4 w-4" />
@@ -423,7 +422,7 @@ export function VehicleCatalog({
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value)}
-              className="h-12 rounded-full border border-[#e4e6ea] bg-white px-4 text-sm"
+              className="h-[3.25rem] rounded-[0.75rem] border border-[#e4e6ea] bg-white px-4 text-sm font-medium text-[#08090b]"
               aria-label="Ordenar"
             >
               <option value="recent">Más recientes</option>
@@ -444,7 +443,7 @@ export function VehicleCatalog({
               <button
                 type="button"
                 key={`${chip.key}-${chip.label}`}
-                className="inline-flex min-h-11 items-center rounded-full border border-[#e4e6ea] px-3 text-xs text-[#0b0c0e]"
+                className="inline-flex min-h-11 items-center rounded-[0.75rem] border border-[#e4e6ea] bg-white px-3 text-xs font-semibold text-[#0b0c0e] transition hover:border-[#c44d03] hover:text-[#c44d03]"
                 onClick={() => {
                   if (chip.key === "marca") {
                     setMarca("");
@@ -468,7 +467,10 @@ export function VehicleCatalog({
           </div>
         ) : null}
 
-        <div className="hidden border-y border-[#e5e5e5] bg-white py-5 lg:block">
+        <div
+          className="hidden border border-[#e4e6ea] bg-white p-5 shadow-[0_10px_30px_-18px_rgba(10,42,94,0.25)] lg:block"
+          style={{ borderRadius: "var(--radius-card)" }}
+        >
           {filters}
         </div>
 
@@ -501,7 +503,7 @@ export function VehicleCatalog({
               {filters}
               <button
                 type="button"
-                className="btn-primary mt-4 h-12 w-full"
+                className="btn-primary mt-4 w-full"
                 onClick={() => setFiltersOpen(false)}
               >
                 Ver resultados
@@ -556,14 +558,6 @@ export function VehicleCatalog({
         <p className="mx-auto w-full max-w-[var(--content-wide)] px-[var(--page-gutter)] text-center text-xs leading-relaxed text-[#676a70]">
           La disponibilidad puede cambiar sin aviso; confirma cada unidad
           por WhatsApp.
-        </p>
-      ) : null}
-      {catalogKind === "local" ? (
-        <p className="mx-auto w-full max-w-[var(--content-wide)] px-[var(--page-gutter)] text-center text-sm text-[#676a70]">
-          ¿Buscas un vehículo para importar?{" "}
-          <Link href="/vehiculos" className="font-semibold text-[#2b6cff]">
-            Explorar vehículos
-          </Link>
         </p>
       ) : null}
     </div>

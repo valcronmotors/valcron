@@ -10,7 +10,7 @@ import { SITE, whatsappHref } from "@/lib/site";
 export const metadata = publicPageMetadata({
   title: "Cómo comprar un vehículo en Valcron Motors",
   description:
-    "Inventario local, búsqueda personalizada, financiamiento u opciones de importación. Proceso claro en Santo Domingo Este.",
+    "Inventario local, búsqueda personalizada y financiamiento. Proceso claro en Santo Domingo Este.",
   path: "/comprar",
 });
 
@@ -20,7 +20,7 @@ export default function ComprarPage() {
       <PageHero
         kicker="Comprar"
         title="Elige tu camino"
-        subtitle={`Inventario, búsqueda o importación — ${SITE.shortName} te orienta sin rodeos.`}
+        subtitle={`Inventario, búsqueda o financiamiento — ${SITE.shortName} te orienta sin rodeos.`}
       />
 
       <Section className="section-light bg-[#f7f8fa]" tight>
@@ -28,8 +28,8 @@ export default function ComprarPage() {
           <SectionHeader kicker="Opciones" title="Entiéndelo de un vistazo" />
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <CompactPathTile
-              title="Importar desde EE. UU."
-              copy="Revisa los vehículos publicados en EE. UU."
+              title="Inventario en el dealer"
+              copy="Vehículos disponibles ahora y próximos en llegar."
               href="/vehiculos"
               cta="Ver vehículos"
               image={{ src: EDITORIAL.compactSuv.src, alt: EDITORIAL.compactSuv.alt }}
@@ -49,9 +49,9 @@ export default function ComprarPage() {
               image={{ src: EDITORIAL.processFinance.src, alt: EDITORIAL.processFinance.alt }}
             />
             <CompactPathTile
-              title="Comprar en EE. UU."
-              copy="Más opciones mediante Copart e IAA."
-              href="/vehiculos"
+              title="Cómo funciona"
+              copy="Así compramos y evaluamos nuestro inventario."
+              href="/como-funciona"
               cta="Conocer el proceso"
               image={{ src: EDITORIAL.processBrowse.src, alt: EDITORIAL.processBrowse.alt }}
             />

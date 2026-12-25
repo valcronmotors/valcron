@@ -11,7 +11,7 @@ export type ImportSearchOptions = {
 
 /**
  * Buscador marca/modelo del hero (Fase 1, §4 del plan 2026-12-17):
- * lleva directo al catálogo de subastas ya filtrado.
+ * lleva directo al catálogo único de /vehiculos ya filtrado.
  */
 export function HomeImportSearch({ options }: { options: ImportSearchOptions }) {
   const router = useRouter();
@@ -33,12 +33,12 @@ export function HomeImportSearch({ options }: { options: ImportSearchOptions }) 
   }
 
   const selectClass =
-    "min-h-12 w-full min-w-0 rounded-xl border border-[#d8dbe0] bg-white px-3 py-2 text-base text-[#08090b] focus:border-[#ec752f] focus:outline-none focus:ring-2 focus:ring-[#ec752f]/20";
+    "min-h-[3.25rem] w-full min-w-0 rounded-xl border border-[#e4e6ea] bg-white px-3 py-2 text-base text-[#08090b] focus:border-[#c44d03] focus:outline-none focus:ring-2 focus:ring-[#c44d03]/20 disabled:bg-[#f3f4f5]";
 
   return (
     <form
       onSubmit={submit}
-      className="mx-auto mt-4 grid w-full max-w-[42rem] gap-2.5 sm:mt-6 sm:grid-cols-[1fr_1fr_auto] sm:gap-3"
+      className="mx-auto grid w-full max-w-[42rem] gap-2.5 sm:grid-cols-[1fr_1fr_auto] sm:gap-3"
       aria-label="Buscar vehículos por marca y modelo"
     >
       <label className="block min-w-0 text-left">
@@ -65,7 +65,7 @@ export function HomeImportSearch({ options }: { options: ImportSearchOptions }) 
           value={model}
           onChange={(event) => setModel(event.target.value)}
           disabled={!make}
-          className={`${selectClass} disabled:bg-[#f3f4f5]`}
+          className={selectClass}
         >
           <option value="">Todos los modelos</option>
           {models.map((option) => (

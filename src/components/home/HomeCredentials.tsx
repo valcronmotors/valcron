@@ -1,4 +1,4 @@
-import { Award, BadgeCheck, MapPin } from "lucide-react";
+import { Award, BadgeCheck, Clock3, MapPin } from "lucide-react";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { SITE, whatsappHref } from "@/lib/site";
 
@@ -12,6 +12,7 @@ export function HomeCredentials() {
     { icon: BadgeCheck, label: "Licencia de Distribuidor Importador · DGII" },
     { icon: Award, label: "Dealer asociado" },
     { icon: MapPin, label: "Santo Domingo Este" },
+    { icon: Clock3, label: "L-V 9AM-7PM · S 9AM-2PM" },
   ] as const;
 
   return (

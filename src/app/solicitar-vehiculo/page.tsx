@@ -8,7 +8,7 @@ import { publicPageMetadata } from "@/lib/seo";
 export const metadata = publicPageMetadata({
   title: "Solicitar vehículo",
   description:
-    "Cuéntanos qué buscas. Revisamos inventario e importación según tu presupuesto.",
+    "Cuéntanos qué buscas. Revisamos el inventario disponible y lo próximo en llegar según tu presupuesto.",
   path: "/solicitar-vehiculo",
 });
 
@@ -22,7 +22,7 @@ export default function SolicitarVehiculoPage() {
             align="center"
             kicker="Búsqueda"
             title="Encuentra el vehículo que buscas"
-            subtitle="Marca, modelo, año y presupuesto. Revisamos opciones en inventario y otras fuentes."
+            subtitle="Marca, modelo, año y presupuesto. Revisamos el inventario disponible y lo próximo en llegar a Valcron."
           />
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a

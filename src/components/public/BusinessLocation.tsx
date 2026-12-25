@@ -122,7 +122,7 @@ export function BusinessLocation({
         }`}
       >
         <p className={`text-sm font-semibold ${light ? "text-[#111]" : "text-white"}`}>
-          {heading ?? "¿Necesitas asesoría para comprar o importar tu vehículo?"}
+          {heading ?? "¿Necesitas asesoría para comprar tu próximo vehículo?"}
         </p>
         <p className="mt-3 text-sm">Visítanos en:</p>
         <AddressBlock className={`mt-2 text-sm ${light ? "text-[#111]" : "text-white"}`} />

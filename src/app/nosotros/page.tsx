@@ -8,15 +8,15 @@ import { SITE } from "@/lib/site";
 import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata = publicPageMetadata({
-  title: "Nosotros | Dealer importador en Santo Domingo Este",
+  title: "Nosotros | Dealer en Santo Domingo Este",
   description:
-    "Valcron Motors Group SRL: dealer importador en Santo Domingo Este con Licencia de Distribuidor Importador DGII vigente. Importación por encargo como servicio e inventario local.",
+    "Valcron Motors Group SRL: dealer en Santo Domingo Este con Licencia de Distribuidor Importador DGII vigente. Inventario propio evaluado uno por uno y programa de importación para dealers.",
   path: "/nosotros",
 });
 
 const POINTS = [
   "Inventario local y búsqueda cuando no hay stock.",
-  "Copart e IAA como fuentes de mercado — no socios.",
+  "Compramos en EE. UU. para nuestro inventario: cada unidad, evaluada.",
   "Proceso claro hasta el cierre, sin promesas vacías.",
 ];
 
@@ -89,35 +89,36 @@ export default function NosotrosPage() {
               <p>
                 Nuestro trabajo diario combina dos frentes: un{" "}
                 <strong className="text-[#08090b]">inventario local</strong> de vehículos
-                ya en el país, listos para ver y probar, y la{" "}
-                <strong className="text-[#08090b]">importación por encargo</strong> desde
-                Estados Unidos para quien quiere elegir una unidad
-                específica. En ambos casos la regla es la misma: datos verificados contra
+                ya en el país, listos para ver y probar, y las unidades que{" "}
+                <strong className="text-[#08090b]">compramos en Estados Unidos para
+                nuestro propio inventario</strong>, evaluadas una por una antes de
+                publicarlas. Además gestionamos la importación de otros dealers, que
+                importan a su propio nombre con nuestro programa Para dealers. En todos
+                los casos la regla es la misma: datos verificados contra
                 el documento oficial, costos explicados partida por partida y nada dado
                 por publicado sin verificarlo antes.
               </p>
             </div>
             <div className="space-y-4 text-[length:var(--text-body-lg)] leading-relaxed text-[#3c3f45]">
               <p>
-                La importación por encargo la trabajamos como lo que es: un{" "}
-                <strong className="text-[#08090b]">servicio de gestión</strong>. El
-                cliente es el dueño del vehículo desde la compra en EE. UU. y paga los
+                La gestión para terceros la trabajamos solo con dealers, como lo que
+                es: un <strong className="text-[#08090b]">servicio de gestión</strong>. El
+                dealer es el dueño del vehículo desde la compra en EE. UU. y paga los
                 costos reales de su unidad —compra, fees, transporte, flete e impuestos—
-                con sus documentos. Valcron cobra una gestión única de US$1,000 por
-                toda la gestión, para cualquier vehículo, más el servicio de dealer
-                en República Dominicana. Sin costos escondidos dentro del precio del carro y sin
+                con sus documentos, todo a su nombre. Valcron cobra una gestión única de US$1,000 por
+                toda la gestión, para cualquier vehículo. Sin costos escondidos y sin
                 presentar plataformas como Copart o IAAI como socios: son las fuentes
                 donde se compra, y lo decimos así.
               </p>
               <p>
                 Nos especializamos en SUV y pickup de años recientes, que es lo que el
                 mercado dominicano busca, y publicamos contenido propio para que el
-                cliente entienda antes de decidir: cómo funciona el encargo, cómo se lee
+                cliente entienda antes de decidir: cómo llega nuestro inventario, cómo se lee
                 una ficha de vehículo y cómo se aplica la Ley 103-13 a los híbridos.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
-                <Link href="/guias/importacion-por-encargo" className="btn-secondary">
-                  Cómo funciona el encargo
+                <Link href="/como-funciona" className="btn-secondary">
+                  Cómo llega nuestro inventario
                 </Link>
                 <Link href="/guias" className="btn-secondary">
                   Ver todas las guías

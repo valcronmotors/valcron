@@ -4,6 +4,7 @@ import { PageContainer, Section, SectionHeader } from "@/components/public/layou
 import { PageHero } from "@/components/public/PageHero";
 import { PaymentStages } from "@/components/public/PaymentStages";
 import { InfoAccordion } from "@/components/public/InfoAccordion";
+import { TrustStrip } from "@/components/public/TrustStrip";
 import { VehicleCard } from "@/components/public/VehicleCard";
 import { VisualMedia } from "@/components/public/VisualStory";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
@@ -17,6 +18,10 @@ export const metadata = publicPageMetadata({
   description:
     "Dealers de República Dominicana: importen desde Copart e IAAI con la gestión de Valcron Motors y quédense con el margen del importador. Gestión única de US$1,000 por toda la gestión.",
   path: "/dealers",
+  image: {
+    url: PAGE_HERO_IMAGES.importacion,
+    alt: PAGE_HERO_ALTS.importacion,
+  },
 });
 
 const STEPS = [
@@ -127,6 +132,7 @@ export default async function DealersPage() {
           </a>
         }
       />
+      <TrustStrip />
 
       {vehicles.length ? (
         <Section className="section-light bg-[#f7f8fa]" tight>

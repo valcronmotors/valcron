@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/HomeHero";
+import { HomeSorteoBand } from "@/components/home/HomeSorteoBand";
 import { HomeAvailableNow } from "@/components/home/HomeAvailableNow";
 import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
+import { HomeFinancingTeaser } from "@/components/home/HomeFinancingTeaser";
 import { HomeEvaluation } from "@/components/home/HomeEvaluation";
 import { HomeCredentials } from "@/components/home/HomeCredentials";
 import { HomeFinalCta } from "@/components/home/HomeFinalCta";
@@ -91,9 +93,11 @@ export default async function Home() {
       <JsonLd data={autoDealerJsonLd()} />
       <main>
         <HomeHero searchOptions={searchOptions} />
+        <HomeSorteoBand />
         <HomeAvailableNow />
         <HomeEvaluation />
         <HomeHowItWorks />
+        <HomeFinancingTeaser />
         <HomeCredentials />
         <HomeFinalCta />
       </main>
