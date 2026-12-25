@@ -80,6 +80,13 @@ export const ADMIN_NAV: AdminNavSection[] = [
     description: "Códigos de seguimiento de importaciones en curso (comprado → entregado).",
   },
   {
+    id: "sorteo",
+    label: "Sorteo",
+    icon: "requests",
+    href: "/admin/sorteo",
+    description: "Participaciones del sorteo público de Instagram (nombre, WhatsApp e Instagram).",
+  },
+  {
     id: "website",
     label: "Website",
     icon: "website",

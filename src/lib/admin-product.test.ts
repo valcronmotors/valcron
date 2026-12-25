@@ -204,6 +204,7 @@ describe("legacy isolation", () => {
       "Subastas",
       "Solicitudes",
       "Seguimiento",
+      "Sorteo",
       "Website",
       "Usuarios",
     ]);
