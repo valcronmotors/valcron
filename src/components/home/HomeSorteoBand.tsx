@@ -12,9 +12,13 @@ import Link from "next/link";
  *
  * Visibilidad: solo hasta el cierre del sorteo (fin del domingo
  * 10 de enero de 2027, hora de RD). Después la banda desaparece sola
- * de la home (la página sigue en ISR de 60 s).
+ * de la home (la página sigue en ISR de 60 s). Además, `visible`
+ * ESPEJA el interruptor `visible` de SORTEO_CONFIG: mientras sea
+ * false la banda no se renderiza (la página /sorteo está oculta).
  */
 const SORTEO_BAND = {
+  /** Espejo de SORTEO_CONFIG.visible: mantener ambos en el mismo valor. */
+  visible: false,
   totalAmount: "RD$17,000",
   drawLine: "Sorteo en vivo: domingo 10 de enero de 2027",
   /** Fin del día del sorteo en RD (UTC-4): la banda se apaga al pasar. */
@@ -23,6 +27,10 @@ const SORTEO_BAND = {
 } as const;
 
 export function HomeSorteoBand() {
+  if (!SORTEO_BAND.visible) {
+    return null;
+  }
+
   // Componente de servidor con ISR (la home revalida cada 60 s): la
   // fecha se evalúa al renderizar en el servidor, no en el cliente.
   // eslint-disable-next-line react-hooks/purity

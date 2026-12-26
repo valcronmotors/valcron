@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { redirect } from "next/navigation";
 import { PageContainer, Section } from "@/components/public/layout";
 import { SorteoCountdown } from "@/components/public/SorteoCountdown";
 import { SorteoForm } from "@/components/public/SorteoForm";
@@ -17,6 +18,13 @@ import { SITE } from "@/lib/site";
  *   del en vivo, se ajusta aquí y la cuenta regresiva la sigue.
  */
 export const SORTEO_CONFIG = {
+  /**
+   * Interruptor de visibilidad pública: con `visible: false` la ruta
+   * /sorteo redirige a la home y la banda de la home no se renderiza.
+   * La página, el formulario y los registros quedan intactos; para
+   * restaurar, basta volver a poner `visible: true`.
+   */
+  visible: false,
   prizes: [
     { place: "1.º premio", short: "1.º", amount: "RD$10,000" },
     { place: "2.º premio", short: "2.º", amount: "RD$5,000" },
@@ -162,6 +170,10 @@ function BuildingIcon() {
 }
 
 export default function SorteoPage() {
+  if (!SORTEO_CONFIG.visible) {
+    redirect("/");
+  }
+
   const {
     prizes,
     totalAmount,
