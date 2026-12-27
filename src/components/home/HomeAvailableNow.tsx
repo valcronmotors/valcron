@@ -15,7 +15,7 @@ export function HomeAvailableNow() {
     <section aria-label="Inventario listo para entrega en Valcron" className="bg-white">
       <div className="mx-auto w-full max-w-[110rem] px-[var(--page-gutter)] pb-2 pt-12 sm:pt-16">
         <h2 className="max-w-3xl font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
-          Inventario Listo Para Entrega
+          Inventario destacado
         </h2>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a
