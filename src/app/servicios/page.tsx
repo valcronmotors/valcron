@@ -9,7 +9,7 @@ import { publicPageMetadata } from "@/lib/seo";
 export const metadata = publicPageMetadata({
   title: "Servicios automotrices en Santo Domingo Este",
   description:
-    "Inventario propio, búsqueda, financiamiento con bancos locales y trade-in.",
+    "Compra y venta de vehículos con garantía, financiamiento con bancos locales, trade-in y búsqueda personalizada. Valcron Motors, dealer en Santo Domingo Este.",
   path: "/servicios",
 });
 

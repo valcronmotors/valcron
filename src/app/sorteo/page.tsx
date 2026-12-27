@@ -322,7 +322,7 @@ export default function SorteoPage() {
             </li>
             <li className="flex items-center gap-2.5">
               <ClockIcon />
-              L-V 9AM-7PM · S 9AM-2PM
+              L-V 10AM-8PM · S 10AM-3PM
             </li>
             <li>
               <a

@@ -28,7 +28,7 @@ export function TrustStrip({ className = "" }: { className?: string }) {
         </span>
         <span className="flex items-center gap-2.5 text-sm font-medium text-[#3a3d42]">
           <Clock3 className={iconClass} aria-hidden="true" />
-          L-V 9AM-7PM · S 9AM-2PM
+          L-V 10AM-8PM · S 10AM-3PM
         </span>
         <a
           href={SITE.whatsappUrl}

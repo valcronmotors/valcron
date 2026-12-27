@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   ...publicPageMetadata({
     title: "Contacto en Santo Domingo Este",
-    description: "Visítanos en Av Principal 20, Santo Domingo Este, o escríbenos por WhatsApp.",
+    description: "Visítanos en Av. Principal No. 20, Santo Domingo Este: L-V 10AM-8PM, S 10AM-3PM. WhatsApp (829) 321-1271.",
     path: "/contacto",
   }),
 };

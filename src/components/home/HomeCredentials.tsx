@@ -12,7 +12,7 @@ export function HomeCredentials() {
     { icon: BadgeCheck, label: "Licencia de Distribuidor Importador · DGII" },
     { icon: Award, label: "Dealer asociado" },
     { icon: MapPin, label: "Santo Domingo Este" },
-    { icon: Clock3, label: "L-V 9AM-7PM · S 9AM-2PM" },
+    { icon: Clock3, label: "L-V 10AM-8PM · S 10AM-3PM" },
   ] as const;
 
   return (

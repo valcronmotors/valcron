@@ -12,7 +12,7 @@ import { publicPageMetadata } from "@/lib/seo";
 export const metadata = publicPageMetadata({
   title: "Financiamiento de vehículos con bancos locales",
   description:
-    "Orientación para financiar con bancos en RD. Valcron no es banco; la aprobación la define cada institución.",
+    "Calcula tu cuota y financia tu vehículo con bancos locales en República Dominicana. Iniciales accesibles y aprobación rápida. Valcron Motors, Santo Domingo Este.",
   path: "/financiamiento",
 });
 

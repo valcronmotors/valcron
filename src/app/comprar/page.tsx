@@ -10,7 +10,7 @@ import { SITE, whatsappHref } from "@/lib/site";
 export const metadata = publicPageMetadata({
   title: "Cómo comprar un vehículo en Valcron Motors",
   description:
-    "Inventario local, búsqueda personalizada y financiamiento. Proceso claro en Santo Domingo Este.",
+    "Compra tu vehículo con garantía y financiamiento en Santo Domingo Este: inventario local listo para entrega, iniciales accesibles y proceso claro de principio a fin.",
   path: "/comprar",
 });
 
