@@ -48,10 +48,7 @@ export function VehicleGallery({ photos, title }: { photos: GalleryPhoto[]; titl
 
   if (!cover) {
     return (
-      <div
-        className="relative aspect-[4/3] overflow-hidden border border-[#e8eaed] bg-[#f3f4f6]"
-        style={{ borderRadius: "1rem" }}
-      >
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#e8eaed] bg-[#f3f4f6] max-lg:-mx-[var(--page-gutter)] max-lg:rounded-none max-lg:border-x-0">
         <VehiclePhoto src={null} alt={title} className="object-cover" />
       </div>
     );
@@ -59,9 +56,13 @@ export function VehicleGallery({ photos, title }: { photos: GalleryPhoto[]; titl
 
   return (
     <div className="min-w-0">
+      {/* Foto DE LADO A LADO (Gabriel, 2026-12-27): en móvil la foto
+          principal se sale del gutter del contenedor y ocupa todo el
+          ancho de la pantalla, sin márgenes ni esquinas redondeadas —
+          el mismo lenguaje de la home y el catálogo. En escritorio
+          llena por completo su columna de la ficha. */}
       <div
-        className="relative aspect-[4/3] overflow-hidden border border-[#e8eaed] bg-[#f3f4f6] lg:min-h-[22rem]"
-        style={{ borderRadius: "1rem" }}
+        className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#e8eaed] bg-[#f3f4f6] max-lg:-mx-[var(--page-gutter)] max-lg:rounded-none max-lg:border-x-0 lg:min-h-[22rem]"
         onTouchStart={(event) => setTouchStart(event.changedTouches[0]?.clientX ?? null)}
         onTouchEnd={(event) => onTouchEnd(event.changedTouches[0]?.clientX ?? 0)}
       >
