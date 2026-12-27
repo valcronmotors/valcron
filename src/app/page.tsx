@@ -9,7 +9,6 @@ import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
 import type { ImportSearchOptions } from "@/components/home/HomeImportSearch";
 import { loadAuctionCatalogVehicles } from "@/lib/public-inventory";
 import { formatPublicVehicleModel } from "@/lib/vehicles/vehicle-formatters";
-import { parseQuoteBreakdown } from "@/lib/vehicles/quote-breakdown";
 import { SITE, autoDealerJsonLd } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -84,16 +83,13 @@ export default async function Home() {
   const featured = sortFeaturedVehicles(
     filterAuctionCatalogVehicles(auctions.data),
   );
-  // Orden de Gabriel (2026-12-23): en «Oportunidades evaluadas una por
-  // una» SOLO entran vehículos evaluados — desglose completo válido (el
-  // bloque «Evaluación Valcron» de la ficha se construye de él) y foto
-  // de portada. Un vehículo sin evaluación completa no se destaca.
+  // Orden de Gabriel (2026-12-27): el formato vigente de las fichas de
+  // subasta es SOLO LA PUJA (sin desglose), así que la cinta muestra
+  // toda ficha de subasta publicada con foto de portada y su precio
+  // público (la puja); la tarjeta cae al precio publicado cuando no hay
+  // desglose. Ya no se exige desglose válido para destacar.
   const showcaseVehicles = featured
-    .filter(
-      (vehicle) =>
-        parseQuoteBreakdown(vehicle.description) != null &&
-        Boolean(vehicle.images?.[0]?.url),
-    )
+    .filter((vehicle) => Boolean(vehicle.images?.[0]?.url))
     .slice(0, 8);
 
   return (
