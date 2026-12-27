@@ -49,7 +49,7 @@ export function VehicleGallery({ photos, title }: { photos: GalleryPhoto[]; titl
   if (!cover) {
     return (
       <div
-        className="relative aspect-[4/3] overflow-hidden border border-[#e8eaed] bg-[#f3f4f6] sm:aspect-[16/10]"
+        className="relative aspect-[4/3] overflow-hidden border border-[#e8eaed] bg-[#f3f4f6]"
         style={{ borderRadius: "1rem" }}
       >
         <VehiclePhoto src={null} alt={title} className="object-cover" />
@@ -60,7 +60,7 @@ export function VehicleGallery({ photos, title }: { photos: GalleryPhoto[]; titl
   return (
     <div className="min-w-0">
       <div
-        className="relative aspect-[4/3] overflow-hidden border border-[#e8eaed] bg-[#f3f4f6] sm:aspect-[16/10] lg:min-h-[22rem]"
+        className="relative aspect-[4/3] overflow-hidden border border-[#e8eaed] bg-[#f3f4f6] lg:min-h-[22rem]"
         style={{ borderRadius: "1rem" }}
         onTouchStart={(event) => setTouchStart(event.changedTouches[0]?.clientX ?? null)}
         onTouchEnd={(event) => onTouchEnd(event.changedTouches[0]?.clientX ?? 0)}

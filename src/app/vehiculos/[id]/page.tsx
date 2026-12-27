@@ -10,7 +10,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { PublicVehicleDetail } from "@/components/public/PublicVehicleDetail";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { loadPublicVehicleById } from "@/lib/public-inventory";
-import { isAuctionCatalogVehicle } from "@/lib/catalogs";
+import { isAuctionCatalogVehicle, isLocalStockVehicle } from "@/lib/catalogs";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, breadcrumbJsonLd, publicPageMetadata, vehicleJsonLd } from "@/lib/seo";
 import { getSimilarVehicles } from "@/lib/vehicles/adapter";
@@ -108,7 +108,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const result = await loadPublicVehicleById(id);
-  if (!result.data || !isAuctionCatalogVehicle(result.data)) {
+  if (!result.data) {
     return { title: "Vehículo" };
   }
   const title = vehicleDisplayTitle(result.data);
@@ -150,12 +150,10 @@ export default async function SubastaDetallePage({
     notFound();
   }
 
-  // El website es solo importación (Fase 1, 2026-12-18): las fichas de
-  // inventario local ya no viven aquí; su URL pública va al catálogo de
-  // subastas, igual que la antigua /inventario/[id].
-  if (!isAuctionCatalogVehicle(result.data)) {
-    permanentRedirect("/vehiculos");
-  }
+  // Reenfoque 2026-12-26: el website es la vitrina del inventario propio;
+  // las fichas locales viven aquí igual que las de subasta (antes esta
+  // ruta redirigía las locales al listado y el botón «Ver detalle» no
+  // llevaba a ninguna ficha).
 
   if (isVehicleUuid(id) && result.data.slug !== id) {
     permanentRedirect(vehiclePath(result.data.slug));
@@ -166,10 +164,12 @@ export default async function SubastaDetallePage({
     loadAuctionRunAndDrive(result.data),
     loadVinSpecs(result.data),
   ]);
-  // Solo oportunidades de subasta como similares: nada de inventario local.
-  const similarAuctions = similar.data
-    .filter(isAuctionCatalogVehicle)
-    .slice(0, 4);
+  // Similares del mismo tipo de catálogo que la ficha abierta.
+  const similarAuctions = (
+    isAuctionCatalogVehicle(result.data)
+      ? similar.data.filter(isAuctionCatalogVehicle)
+      : similar.data.filter(isLocalStockVehicle)
+  ).slice(0, 4);
   const title = vehicleDisplayTitle(result.data);
 
   return (

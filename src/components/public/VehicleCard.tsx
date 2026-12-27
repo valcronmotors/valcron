@@ -67,7 +67,7 @@ export function VehicleCard({
         href={href}
         aria-label={`Ver detalles de ${title || "este vehículo"}`}
         className={`vehicle-card-media relative block overflow-hidden ${
-          edge ? "aspect-[16/10]" : "aspect-[4/3]"
+          edge ? "aspect-[4/3]" : "aspect-[4/3]"
         } ${light ? "bg-[#f3f4f6]" : "bg-[#12141a]"}`}
       >
         <VehiclePhoto

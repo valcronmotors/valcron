@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
+import { VehicleCard } from "@/components/public/VehicleCard";
 import { SITE, whatsappHref } from "@/lib/site";
+import type { PublicVehicle } from "@/types/vehicle";
 
 /**
  * Banda «Disponibles ahora» (Reenfoque 2026-12-25): el website es la
@@ -10,7 +12,11 @@ import { SITE, whatsappHref } from "@/lib/site";
  * sitio, SuperCarros y WhatsApp — sin prometer fichas que no estén
  * publicadas. Tema claro, acento naranja, sin bloques negros.
  */
-export function HomeAvailableNow() {
+export function HomeAvailableNow({
+  vehicles = [],
+}: {
+  vehicles?: PublicVehicle[];
+}) {
   return (
     <section aria-label="Inventario listo para entrega en Valcron" className="bg-white">
       <div className="mx-auto w-full max-w-[110rem] px-[var(--page-gutter)] pb-2 pt-12 sm:pt-16">
@@ -44,6 +50,13 @@ export function HomeAvailableNow() {
             Ver el catálogo
           </Link>
         </div>
+        {vehicles.length > 0 ? (
+          <div className="mt-10 grid gap-5 pb-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {vehicles.map((vehicle) => (
+              <VehicleCard key={vehicle.id} vehicle={vehicle} />
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );

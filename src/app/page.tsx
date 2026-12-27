@@ -9,6 +9,10 @@ import { HomeCredentials } from "@/components/home/HomeCredentials";
 import { HomeFinalCta } from "@/components/home/HomeFinalCta";
 import type { ImportSearchOptions } from "@/components/home/HomeImportSearch";
 import { loadPublicVehicles } from "@/lib/public-inventory";
+import {
+  isAuctionCatalogVehicle,
+  isLocalStockVehicle,
+} from "@/lib/catalogs";
 import { formatPublicVehicleModel } from "@/lib/vehicles/vehicle-formatters";
 import { SITE, autoDealerJsonLd } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -87,6 +91,14 @@ export default async function Home() {
   // el buscador del hero.
   const inventory = await loadPublicVehicles();
   const searchOptions = buildSearchOptions(inventory.data);
+  // Catálogo también en la home (orden de Gabriel, 2026-12-26): la banda
+  // «Inventario destacado» muestra las tarjetas del catálogo único, no
+  // solo los botones — mismos vehículos visibles que en /vehiculos.
+  const catalogVehicles = inventory.data.filter(
+    (vehicle) =>
+      vehicle.availability !== "sold" &&
+      (isLocalStockVehicle(vehicle) || isAuctionCatalogVehicle(vehicle)),
+  );
 
   return (
     <>
@@ -94,7 +106,7 @@ export default async function Home() {
       <main>
         <HomeHero searchOptions={searchOptions} />
         <HomeSorteoBand />
-        <HomeAvailableNow />
+        <HomeAvailableNow vehicles={catalogVehicles} />
         <HomeEvaluation />
         <HomeHowItWorks />
         <HomeFinancingTeaser />
