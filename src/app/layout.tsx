@@ -28,8 +28,8 @@ export const metadata: Metadata = {
     "vehículos en venta Santo Domingo Este",
     "comprar vehículo RD",
     "financiamiento de vehículos RD",
-    "inventario de vehículos RD",
-    "vehículos próximos en llegar",
+    "vehículos para importar desde USA",
+    "importación de vehículos RD",
     "dealer Santo Domingo Este",
   ],
   icons: {

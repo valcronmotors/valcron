@@ -13,9 +13,9 @@ export const SITE = {
   heroEyebrow: "Valcron Motors Group",
   heroTitle: "Más opciones. Más cerca de ti.",
   heroSubtitle:
-    "Vehículos en venta en Santo Domingo Este, de nuestro inventario propio, y orientación con bancos locales para tu financiamiento. Encuentra tu próximo vehículo con Valcron Motors.",
+    "Vehículos en venta en Santo Domingo Este, búsqueda personalizada y orientación con bancos locales. Encuentra tu próximo vehículo con Valcron Motors.",
   valueProposition:
-    "Valcron Motors en Santo Domingo Este: dealer con inventario propio. Compramos cada vehículo para nuestro stock, lo evaluamos uno por uno — fotos, condición, historial y mercado — y solo sale a la venta el que cumple nuestro estándar.",
+    "Valcron Motors en Santo Domingo Este: cada vehículo de importación se evalúa uno por uno — fotos, daño, grúa real, impuestos y mercado — y solo se publican los que dejan un beneficio real para el cliente.",
   address: {
     street: "Av Principal 20",
     streetAddress: "Av Principal 20",
@@ -106,10 +106,10 @@ export const MEGA_NAV: readonly MegaNavItem[] = [
     href: "/vehiculos",
     columns: [
       {
-        title: "Inventario",
+        title: "Catálogos",
         links: [
-          { href: "/vehiculos", label: "Vehículos en venta" },
-          { href: "/financiamiento", label: "Financiamiento" },
+          { href: "/vehiculos", label: "Vehículos en EE. UU." },
+          { href: "/calculadoras/importacion", label: "Calculadora de importación" },
         ],
       },
     ],
@@ -138,8 +138,9 @@ export const MEGA_NAV: readonly MegaNavItem[] = [
       {
         title: "Servicios Valcron",
         links: [
+          { href: "/importacion", label: "Importación" },
           { href: "/dealers", label: "Para dealers" },
-          { href: "/financiamiento", label: "Financiamiento" },
+          { href: "/importacion-china-japon", label: "Importación China y Japón" },
           { href: "/servicios", label: "Ver servicios" },
         ],
       },
@@ -155,6 +156,7 @@ export const MEGA_NAV: readonly MegaNavItem[] = [
         links: [
           { href: "/calculadoras", label: "Calculadoras" },
           { href: "/guias", label: "Guías" },
+          { href: "/guias/importacion-por-encargo", label: "Guía de importación por encargo" },
           { href: "/guias/hibridos-ley-103-13", label: "Híbridos y Ley 103-13" },
           { href: "/blog", label: "Blog" },
           { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },
@@ -172,34 +174,36 @@ export const HEADER_DIRECT_LINKS = [
 
 /**
  * Simplified main header menu (Gabriel, 2026-12-21): only the essentials.
- * The logo covers home; «Guías» lives in the footer. Reenfoque 2026-12-25:
- * fuera la calculadora de importación (la importación a clientes finales
- * se paró); entra Financiamiento, que sí vende el inventario propio.
+ * The logo covers home; «Guías» lives in the footer. The calculator item
+ * points straight at the import calculator.
  */
 export const MAIN_NAV = [
   { href: "/vehiculos", label: "Vehículos" },
   { href: "/como-funciona", label: "Cómo funciona" },
-  { href: "/financiamiento", label: "Financiamiento" },
+  { href: "/calculadoras/importacion", label: "Calculadora" },
   { href: "/dealers", label: "Para dealers" },
   { href: "/contacto", label: "Contacto" },
 ] as const;
 
 /** Generic quote message used by the header WhatsApp CTA (same as the home hero). */
 export const HEADER_WHATSAPP_MESSAGE =
-  "Hola Valcron, quiero información sobre un vehículo en venta.";
+  "Hola Valcron, quiero cotizar la importación de un vehículo.";
 
 export const FOOTER_INVENTORY = [
-  { href: "/vehiculos", label: "Vehículos en venta" },
+  { href: "/vehiculos", label: "Vehículos para importar" },
   { href: "/solicitar-vehiculo", label: "Solicitar vehículo" },
   { href: "/comprar", label: "Cómo comprar" },
 ] as const;
 
 export const FOOTER_SERVICES = [
-  { href: "/vehiculos", label: "Vehículos en venta" },
+  { href: "/vehiculos", label: "Importación de vehículos" },
+  { href: "/contacto", label: "Búsqueda personalizada" },
   { href: "/financiamiento", label: "Financiamiento" },
+  { href: "/vehiculos", label: "Vehículos en EE. UU." },
+  { href: "/importacion", label: "Importación" },
   { href: "/dealers", label: "Para dealers" },
+  { href: "/importacion-china-japon", label: "Importación China y Japón" },
   { href: "/contacto?asunto=trade-in", label: "Trade-in" },
-  { href: "/contacto", label: "Contacto" },
 ] as const;
 
 export const FOOTER_CONTACT = [
@@ -211,6 +215,7 @@ export const FOOTER_CONTACT = [
 export const FOOTER_RESOURCES = [
   { href: "/blog", label: "Blog" },
   { href: "/guias", label: "Guías" },
+  { href: "/guias/importacion-por-encargo", label: "Guía de importación por encargo" },
   { href: "/guias/hibridos-ley-103-13", label: "Híbridos y Ley 103-13" },
   { href: "/calculadoras", label: "Calculadoras" },
   { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },

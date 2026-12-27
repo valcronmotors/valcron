@@ -73,7 +73,7 @@ export function HomeHero({
             </Link>
             <a
               href={whatsappHref(
-                "Hola Valcron, quiero información sobre un vehículo en venta.",
+                "Hola Valcron, quiero cotizar la importación de un vehículo.",
               )}
               target="_blank"
               rel="noopener noreferrer"

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { CarFront } from "lucide-react";
 import { PageContainer, Section, SectionHeader } from "@/components/public/layout";
 import { PageHero } from "@/components/public/PageHero";
 import { CatalogSkeleton } from "@/components/public/InventorySkeleton";
@@ -9,26 +8,22 @@ import { InfoAccordion } from "@/components/public/InfoAccordion";
 import { VisualStepSequence } from "@/components/public/VisualStory";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { EDITORIAL } from "@/lib/editorial-media";
-import { loadPublicVehicles } from "@/lib/public-inventory";
+import { loadAuctionCatalogVehicles } from "@/lib/public-inventory";
 import { SITE, whatsappHref } from "@/lib/site";
 import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata = publicPageMetadata({
-  title: "Vehículos en venta en Santo Domingo Este",
+  title: "Vehículos para importar de EE. UU. a República Dominicana",
   description:
-    "Inventario propio de Valcron Motors: vehículos evaluados uno por uno, disponibles ahora y próximos en llegar a Valcron. Financiamiento disponible. Santo Domingo Este.",
+    "Vehículos seleccionados por Valcron en EE. UU. (Copart e IAA), con precio fijo y el total puesto en RD. Cotización clara. Santo Domingo Este.",
   path: "/vehiculos",
-  image: {
-    url: EDITORIAL.processSearch.src,
-    alt: EDITORIAL.processSearch.alt,
-  },
 });
 
 const STEPS = [
   {
     step: "01",
-    title: "Seleccionamos en EE. UU.",
-    copy: "Modelos que conocemos, con historial y fotos revisadas.",
+    title: "Dinos qué vehículo buscas",
+    copy: "Marca, modelo, año y presupuesto.",
     image: {
       src: EDITORIAL.processSearch.src,
       alt: EDITORIAL.processSearch.alt,
@@ -37,8 +32,8 @@ const STEPS = [
   },
   {
     step: "02",
-    title: "Evaluación Valcron",
-    copy: "Daño leve confirmado; fuera daño estructural, inundación o fuego.",
+    title: "Revisamos opciones disponibles",
+    copy: "Lotes publicados en plataformas de mercado.",
     image: {
       src: EDITORIAL.processBrowse.src,
       alt: EDITORIAL.processBrowse.alt,
@@ -47,8 +42,8 @@ const STEPS = [
   },
   {
     step: "03",
-    title: "Compra a nombre de Valcron",
-    copy: "La unidad entra como inventario propio del dealer.",
+    title: "Preparamos la cotización",
+    copy: "Costos y pasos antes de avanzar.",
     image: {
       src: EDITORIAL.processQuote.src,
       alt: EDITORIAL.processQuote.alt,
@@ -57,67 +52,76 @@ const STEPS = [
   },
   {
     step: "04",
-    title: "Transporte y aduana",
-    copy: "Grúa, flete de 30 a 45 días, impuestos y primera placa gestionados por Valcron.",
-    image: {
-      src: EDITORIAL.processLogistics.src,
-      alt: EDITORIAL.processLogistics.alt,
-      caption: EDITORIAL.processLogistics.caption,
-    },
-  },
-  {
-    step: "05",
-    title: "Venta en el dealer",
-    copy: "Se vende en Santo Domingo Este, con financiamiento disponible.",
+    title: "Seleccionas la unidad",
+    copy: "Tú decides con información clara.",
     image: {
       src: EDITORIAL.processSelect.src,
       alt: EDITORIAL.processSelect.alt,
       caption: EDITORIAL.processSelect.caption,
     },
   },
+  {
+    step: "05",
+    title: "Coordinamos el proceso contratado",
+    copy: "Logística y cierre según lo acordado.",
+    image: {
+      src: EDITORIAL.processLogistics.src,
+      alt: EDITORIAL.processLogistics.alt,
+      caption: EDITORIAL.processLogistics.caption,
+    },
+  },
 ] as const;
+
+const PLATFORMS = [
+  {
+    name: "Copart",
+    copy: "Publicaciones y fotos de lote. Fuente de mercado, no socio.",
+  },
+  {
+    name: "IAA",
+    copy: "Otra plataforma de compra en EE. UU. Revisamos datos antes de avanzar.",
+  },
+];
 
 function firstParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? (value[0] ?? "") : (value ?? "");
 }
 
-type VehiculosSearchParams = {
-  marca?: string;
-  modelo?: string;
-  ano?: string;
-  precioMin?: string;
-  precioMax?: string;
-  q?: string;
-  tipo?: string;
-  titulo?: string;
-  dano?: string;
-  totalMin?: string;
-  totalMax?: string;
-  orden?: string;
-};
-
-function UnifiedCatalog({
+async function AuctionMarketplace({
   searchParams,
-  inventory,
 }: {
-  searchParams: VehiculosSearchParams;
-  inventory: Awaited<ReturnType<typeof loadPublicVehicles>>;
+  searchParams: Promise<{
+    marca?: string;
+    modelo?: string;
+    ano?: string;
+    precioMin?: string;
+    precioMax?: string;
+    q?: string;
+    tipo?: string;
+    titulo?: string;
+    dano?: string;
+    totalMin?: string;
+    totalMax?: string;
+    orden?: string;
+  }>;
 }) {
+  const params = await searchParams;
+  const inventory = await loadAuctionCatalogVehicles();
   const filters: CatalogFilters = {
-    listing: "",
-    marca: firstParam(searchParams.marca),
-    modelo: firstParam(searchParams.modelo),
-    ano: firstParam(searchParams.ano),
-    precioMin: firstParam(searchParams.precioMin),
-    precioMax: firstParam(searchParams.precioMax),
-    search: firstParam(searchParams.q),
-    tipo: firstParam(searchParams.tipo),
-    titulo: firstParam(searchParams.titulo),
-    dano: firstParam(searchParams.dano),
-    totalMin: firstParam(searchParams.totalMin),
-    totalMax: firstParam(searchParams.totalMax),
+    listing: "auction",
+    marca: firstParam(params.marca),
+    modelo: firstParam(params.modelo),
+    ano: firstParam(params.ano),
+    precioMin: firstParam(params.precioMin),
+    precioMax: firstParam(params.precioMax),
+    search: firstParam(params.q),
+    tipo: firstParam(params.tipo),
+    titulo: firstParam(params.titulo),
+    dano: firstParam(params.dano),
+    totalMin: firstParam(params.totalMin),
+    totalMax: firstParam(params.totalMax),
   };
-  const orden = firstParam(searchParams.orden);
+  const orden = firstParam(params.orden);
   const initialSort = [
     "recent",
     "benefit",
@@ -133,7 +137,7 @@ function UnifiedCatalog({
 
   return (
     <VehicleCatalog
-      catalogKind="all"
+      catalogKind="auction"
       basePath="/vehiculos"
       initialVehicles={inventory.data}
       initialError={inventory.error}
@@ -143,90 +147,28 @@ function UnifiedCatalog({
   );
 }
 
-/**
- * Catálogo vacío (Reenfoque 2026-12-25): con el inventario propio en
- * rotación, la página no puede verse rota ni con controles sin
- * resultados. Panel claro y profesional con SOLO el título y los dos
- * caminos reales — WhatsApp y los clasificados (orden de Gabriel:
- * «solo deja el título», sin textos largos). En este único catálogo
- * irán tanto los vehículos disponibles como los próximos en llegar.
- */
-function CatalogEmptyPanel() {
-  return (
-    <div className="mx-auto w-full max-w-[var(--content-wide)] px-[var(--page-gutter)]">
-      <div
-        className="border border-[#e4e6ea] bg-white px-6 py-10 text-left shadow-[0_24px_50px_-24px_rgba(10,42,94,0.30)] sm:px-10 sm:py-12"
-        style={{ borderRadius: "var(--radius-card)" }}
-      >
-        <span
-          className="inline-flex h-12 w-12 items-center justify-center rounded-full text-white"
-          style={{ backgroundColor: "#e85d04" }}
-          aria-hidden="true"
-        >
-          <CarFront className="h-6 w-6" />
-        </span>
-        <h2 className="mt-5 max-w-2xl font-display text-3xl font-bold tracking-tight text-[#08090b] sm:text-4xl">
-          Nuestro inventario está rotando
-        </h2>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a
-            href={whatsappHref(
-              "Hola Valcron, quiero saber qué vehículos tienen disponibles ahora.",
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-whatsapp"
-          >
-            <WhatsAppIcon className="h-5 w-5 shrink-0" />
-            Preguntar por WhatsApp
-          </a>
-          <a
-            href={SITE.supercarrosDealerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary"
-          >
-            Ver en SuperCarros
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-async function CatalogSection({
+export default function VehiculosPage({
   searchParams,
 }: {
-  searchParams: VehiculosSearchParams;
+  searchParams: Promise<{
+    marca?: string;
+    modelo?: string;
+    ano?: string;
+    precioMin?: string;
+    precioMax?: string;
+    q?: string;
+    tipo?: string;
+    titulo?: string;
+    dano?: string;
+    totalMin?: string;
+    totalMax?: string;
+    orden?: string;
+  }>;
 }) {
-  const inventory = await loadPublicVehicles();
-  // Catálogo único: conviven disponibles y próximos en llegar; los
-  // vendidos nunca se listan.
-  const data = inventory.data.filter(
-    (vehicle) => vehicle.availability !== "sold",
-  );
-  if (data.length === 0 && !inventory.error) {
-    return <CatalogEmptyPanel />;
-  }
-  return (
-    <UnifiedCatalog
-      searchParams={searchParams}
-      inventory={{ data, error: inventory.error }}
-    />
-  );
-}
-
-export default async function VehiculosPage({
-  searchParams,
-}: {
-  searchParams: Promise<VehiculosSearchParams>;
-}) {
-  const params = await searchParams;
-
   return (
     <main>
       <PageHero
-        kicker="Inventario propio"
+        kicker="Vehículos para importar"
         title="Vehículos evaluados"
         compact
       />
@@ -234,11 +176,10 @@ export default async function VehiculosPage({
       {/* Catálogo DE LADO A LADO (Gabriel, 2026-12-22): sin
           PageContainer — los controles del catálogo llevan su propio
           contenedor interno y la parrilla de vehículos ocupa todo el
-          ancho de la pantalla. Con el catálogo vacío se muestra el
-          panel de rotación en vez de controles sin resultados. */}
+          ancho de la pantalla. */}
       <Section className="section-light bg-[#f7f8fa]" tight>
         <Suspense fallback={<CatalogSkeleton />}>
-          <CatalogSection searchParams={params} />
+          <AuctionMarketplace searchParams={searchParams} />
         </Suspense>
       </Section>
 
@@ -248,23 +189,23 @@ export default async function VehiculosPage({
         <PageContainer>
           <SectionHeader
             kicker="Más información"
-            title="Así trabaja Valcron"
+            title="Proceso y plataformas"
             subtitle="El detalle, para cuando lo quieras leer."
           />
           <div className="mt-8">
             <InfoAccordion
               items={[
                 {
-                  title: "¿Cómo llega un vehículo a nuestro inventario?",
+                  title: "¿Cómo funciona la compra en EE. UU.?",
                   content: (
                     <>
                       <VisualStepSequence steps={STEPS} tone="light" />
                       <div className="mt-8 flex flex-wrap gap-3">
-                        <Link href="/como-funciona" className="btn-primary">
-                          Ver el proceso completo
+                        <Link href="/solicitar-vehiculo" className="btn-primary">
+                          Solicitar vehículo
                         </Link>
                         <a
-                          href={whatsappHref("Hola, quiero información sobre los vehículos en venta.")}
+                          href={whatsappHref("Hola, quiero información sobre los vehículos para importar.")}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn-whatsapp"
@@ -277,18 +218,24 @@ export default async function VehiculosPage({
                   ),
                 },
                 {
-                  title: "Financiamiento",
+                  title: "Copart e IAA como referencia",
                   content: (
                     <>
-                      <p className="max-w-2xl text-sm leading-relaxed text-[#676a70]">
-                        Te hacemos la gestión de venta con financiamiento con
-                        bancos y financieras locales, según tu caso. Revisa la
-                        calculadora de financiamiento para estimar tu cuota.
+                      <p className="text-sm leading-relaxed text-[#676a70]">
+                        {SITE.shortName} no es socio, partner ni afiliado de esas compañías.
                       </p>
-                      <div className="mt-5 flex flex-wrap gap-3">
-                        <Link href="/financiamiento" className="btn-primary">
-                          Ver financiamiento
-                        </Link>
+                      <div className="mt-5 grid gap-3 md:grid-cols-2">
+                        {PLATFORMS.map((item) => (
+                          <article
+                            key={item.name}
+                            className="border border-[#e4e6ea] bg-white p-5 md:p-6"
+                            style={{ borderRadius: "var(--radius-card)" }}
+                          >
+                            <p className="kicker !text-[#676a70]">Plataforma</p>
+                            <h3 className="mt-2 font-display text-xl font-semibold text-[#08090b]">{item.name}</h3>
+                            <p className="mt-2 text-sm leading-relaxed text-[#676a70]">{item.copy}</p>
+                          </article>
+                        ))}
                       </div>
                     </>
                   ),

@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/HomeHero";
-import { HomeSorteoBand } from "@/components/home/HomeSorteoBand";
-import { HomeAvailableNow } from "@/components/home/HomeAvailableNow";
+import { HomeShowcase, sortFeaturedVehicles } from "@/components/home/HomeShowcase";
 import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
-import { HomeFinancingTeaser } from "@/components/home/HomeFinancingTeaser";
 import { HomeEvaluation } from "@/components/home/HomeEvaluation";
 import { HomeCredentials } from "@/components/home/HomeCredentials";
 import { HomeFinalCta } from "@/components/home/HomeFinalCta";
+import { filterAuctionCatalogVehicles } from "@/lib/catalogs";
 import type { ImportSearchOptions } from "@/components/home/HomeImportSearch";
-import { loadPublicVehicles } from "@/lib/public-inventory";
-import {
-  isAuctionCatalogVehicle,
-  isLocalStockVehicle,
-} from "@/lib/catalogs";
+import { loadAuctionCatalogVehicles } from "@/lib/public-inventory";
 import { formatPublicVehicleModel } from "@/lib/vehicles/vehicle-formatters";
+import { parseQuoteBreakdown } from "@/lib/vehicles/quote-breakdown";
 import { SITE, autoDealerJsonLd } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -49,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 function buildSearchOptions(
-  vehicles: Awaited<ReturnType<typeof loadPublicVehicles>>["data"],
+  vehicles: Awaited<ReturnType<typeof loadAuctionCatalogVehicles>>["data"],
 ): ImportSearchOptions {
   const modelsByMake = new Map<string, Set<string>>();
   for (const vehicle of vehicles) {
@@ -78,38 +74,36 @@ function buildSearchOptions(
 
 export default async function Home() {
   // Rediseño 2026-12-22 (orden de Gabriel): home visual, de borde a
-  // borde. El catálogo único alimenta el buscador del hero. El hero
-  // es el banner diseñado de Gabriel (Honda
+  // borde. El catálogo real alimenta el buscador del hero y la cinta
+  // de destacados. El hero es el banner diseñado de Gabriel (Honda
   // CR-V Hybrid, fondo blanco y panel naranja), una pieza completa
   // sin texto encima. Fuera los bloques de accesos por tipo/marca con
   // conteos y la línea de conteo del hero.
-  // Catálogo ÚNICO (Gabriel, 2026-12-25): un solo inventario en
-  // /vehiculos — los disponibles en el dealer y los próximos en
-  // llegar conviven en la misma lista. La home ya no tiene vitrina
-  // separada de «Próximos en llegar»: la banda «Inventario Listo
-  // Para Entrega» apunta a ese único catálogo, que también alimenta
-  // el buscador del hero.
-  const inventory = await loadPublicVehicles();
-  const searchOptions = buildSearchOptions(inventory.data);
-  // Catálogo también en la home (orden de Gabriel, 2026-12-26): la banda
-  // «Inventario destacado» muestra las tarjetas del catálogo único, no
-  // solo los botones — mismos vehículos visibles que en /vehiculos.
-  const catalogVehicles = inventory.data.filter(
-    (vehicle) =>
-      vehicle.availability !== "sold" &&
-      (isLocalStockVehicle(vehicle) || isAuctionCatalogVehicle(vehicle)),
+  const auctions = await loadAuctionCatalogVehicles();
+  const searchOptions = buildSearchOptions(auctions.data);
+  const featured = sortFeaturedVehicles(
+    filterAuctionCatalogVehicles(auctions.data),
   );
+  // Orden de Gabriel (2026-12-23): en «Oportunidades evaluadas una por
+  // una» SOLO entran vehículos evaluados — desglose completo válido (el
+  // bloque «Evaluación Valcron» de la ficha se construye de él) y foto
+  // de portada. Un vehículo sin evaluación completa no se destaca.
+  const showcaseVehicles = featured
+    .filter(
+      (vehicle) =>
+        parseQuoteBreakdown(vehicle.description) != null &&
+        Boolean(vehicle.images?.[0]?.url),
+    )
+    .slice(0, 8);
 
   return (
     <>
       <JsonLd data={autoDealerJsonLd()} />
       <main>
         <HomeHero searchOptions={searchOptions} />
-        <HomeSorteoBand />
-        <HomeAvailableNow vehicles={catalogVehicles} />
+        <HomeShowcase vehicles={showcaseVehicles} error={auctions.error} />
         <HomeEvaluation />
         <HomeHowItWorks />
-        <HomeFinancingTeaser />
         <HomeCredentials />
         <HomeFinalCta />
       </main>

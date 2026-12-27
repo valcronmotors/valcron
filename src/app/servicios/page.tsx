@@ -9,14 +9,14 @@ import { publicPageMetadata } from "@/lib/seo";
 export const metadata = publicPageMetadata({
   title: "Servicios automotrices en Santo Domingo Este",
   description:
-    "Compra y venta de vehículos con garantía, financiamiento con bancos locales, trade-in y búsqueda personalizada. Valcron Motors, dealer en Santo Domingo Este.",
+    "Inventario, búsqueda, financiamiento con bancos locales, importación y trade-in.",
   path: "/servicios",
 });
 
 const SERVICES = [
   {
-    title: "Inventario propio",
-    copy: "Vehículos evaluados uno por uno, listos para entrega.",
+    title: "Importación desde EE. UU.",
+    copy: "Vehículos en EE. UU. listos para cotizar e importar.",
     href: "/vehiculos",
     cta: "Ver vehículos",
     image: { src: EDITORIAL.compactSuv.src, alt: EDITORIAL.compactSuv.alt },
@@ -36,17 +36,17 @@ const SERVICES = [
     image: { src: EDITORIAL.processFinance.src, alt: EDITORIAL.processFinance.alt },
   },
   {
-    title: "Próximos en llegar",
-    copy: "Unidades que Valcron ya compró y vienen en camino: apártalas por WhatsApp.",
+    title: "Vehículos en EE. UU.",
+    copy: "Compramos en Copart e IAA por ti cuando aplica.",
     href: "/vehiculos",
     cta: "Ver vehículos",
     image: { src: EDITORIAL.processBrowse.src, alt: EDITORIAL.processBrowse.alt },
   },
   {
-    title: "Para dealers",
-    copy: "Gestión de importación para dealers, a nombre de su dealer.",
-    href: "/dealers",
-    cta: "Ver el programa",
+    title: "Importación",
+    copy: "Transporte, costos y llegada coordinados.",
+    href: "/importacion",
+    cta: "Ver importación",
     image: { src: EDITORIAL.processImport.src, alt: EDITORIAL.processImport.alt },
   },
   {
@@ -80,8 +80,8 @@ export default function ServiciosPage() {
               title="Lo encontramos contigo"
               steps={[
                 "Dinos marca y modelo",
-                "Revisamos el inventario",
-                "Te confirmamos por WhatsApp",
+                "Revisamos opciones",
+                "Cotizamos el proceso",
               ]}
               href="/solicitar-vehiculo"
               cta="Solicitar vehículo"

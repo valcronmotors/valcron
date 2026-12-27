@@ -86,15 +86,6 @@ export function VehicleCard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/25 to-transparent"
         />
-        {/* Catálogo único (Gabriel, 2026-12-25): en la MISMA lista, las
-            unidades que vienen para el inventario se distinguen con la
-            etiqueta «Próximo en llegar»; las disponibles no llevan
-            etiqueta. */}
-        {isAuction ? (
-          <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-[#c44d03] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_8px_20px_-6px_rgba(196,77,3,0.7)]">
-            Próximo en llegar
-          </span>
-        ) : null}
       </Link>
 
       <div

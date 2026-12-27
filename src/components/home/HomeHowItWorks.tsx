@@ -3,36 +3,34 @@ import Link from "next/link";
 const STEPS = [
   {
     step: "01",
-    title: "Compramos en EE. UU.",
-    copy: "Seleccionamos y compramos unidades para nuestro propio inventario, a nombre de Valcron.",
+    title: "Eliges tu vehículo",
+    copy: "Precio fijo y desglose completo desde la ficha.",
   },
   {
     step: "02",
-    title: "Evaluación uno por uno",
-    copy: "Fotos, condición, historial y costos revisados antes de que la unidad entre al inventario.",
+    title: "Ves el costo total",
+    copy: "El total puesto en RD, antes de decidir.",
   },
   {
     step: "03",
-    title: "Transporte y aduana",
-    copy: "Grúa, flete de 30 a 45 días, aduana y primera placa, gestionados por Valcron.",
+    title: "Cotizas y apartas",
+    copy: "Confirmas por WhatsApp y apartas tu unidad.",
   },
   {
     step: "04",
-    title: "Venta en el dealer",
-    copy: "La unidad se vende en Santo Domingo Este, con financiamiento disponible.",
+    title: "Lo traemos y entregamos",
+    copy: "Flete de 30 a 45 días, aduana, placa y entrega.",
   },
 ] as const;
 
 /**
  * Franja operativa «Cómo funciona» (tema claro de Gabriel, 2026-12-22):
  * banda clara a todo ancho, numeración grande en naranja suave y una
- * línea por paso. Reenfoque 2026-12-25: el proceso ya no es importar
- * para un cliente, sino cómo Valcron compra y prepara SU inventario.
- * El detalle completo vive en /como-funciona.
+ * línea por paso. El detalle completo vive en /como-funciona.
  */
 export function HomeHowItWorks() {
   return (
-    <section className="bg-[#f7f8fa] text-[#111111]" aria-label="Cómo llega el inventario de Valcron">
+    <section className="bg-[#f7f8fa] text-[#111111]" aria-label="Cómo funciona la importación con Valcron">
       <div className="mx-auto w-full max-w-[110rem] px-[var(--page-gutter)] py-14 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -40,7 +38,7 @@ export function HomeHowItWorks() {
               Cómo funciona
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              Así llega nuestro inventario
+              Operación completa, en 4 pasos
             </h2>
           </div>
           <Link
@@ -50,13 +48,9 @@ export function HomeHowItWorks() {
             Ver el proceso completo
           </Link>
         </div>
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((item) => (
-            <li
-              key={item.step}
-              className="border border-[#e4e6ea] bg-white p-6 shadow-[0_10px_30px_-18px_rgba(10,42,94,0.25)]"
-              style={{ borderRadius: "var(--radius-card)" }}
-            >
+            <li key={item.step} className="border-t-2 border-[#e0e2e6] pt-5">
               <span className="font-display text-5xl font-bold leading-none tracking-tight text-[#ec752f]/45">
                 {item.step}
               </span>

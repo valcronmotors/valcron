@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { isAuctionCatalogVehicle } from "@/lib/catalogs";
 import { listArticles, contentPath } from "@/lib/content";
+import { MODEL_PAGES } from "@/lib/model-pages";
 import { SITE } from "@/lib/site";
 import { getPublicSitemapVehicles } from "@/lib/vehicles/adapter";
 import { vehiclePath } from "@/lib/vehicles/vehicle-slugs";
@@ -20,6 +21,7 @@ const STATIC_PATHS = [
   "/preguntas-frecuentes",
   "/calculadoras",
   "/calculadoras/financiamiento",
+  "/calculadoras/importacion",
   "/dealers",
   "/importacion-china-japon",
   "/mapa-del-sitio",
@@ -56,5 +58,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Preview / local builds without public Supabase config still emit static routes.
   }
 
-  return [...staticEntries, ...blogEntries, ...guideEntries, ...vehicleEntries];
+  const modelEntries: MetadataRoute.Sitemap = MODEL_PAGES.map((page) => ({
+    url: `${SITE.url}/importar/${page.slug}`,
+  }));
+
+  return [...staticEntries, ...blogEntries, ...guideEntries, ...modelEntries, ...vehicleEntries];
 }

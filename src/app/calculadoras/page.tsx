@@ -1,20 +1,14 @@
 import Link from "next/link";
-import { Calculator } from "lucide-react";
 import { PageContainer, Section, SectionHeader } from "@/components/public/layout";
 import { PageHero } from "@/components/public/PageHero";
-import { TrustStrip } from "@/components/public/TrustStrip";
 import { PAGE_HERO_ALTS, PAGE_HERO_IMAGES } from "@/lib/hero-media";
 import { SITE } from "@/lib/site";
 import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata = publicPageMetadata({
-  title: "Calculadora de financiamiento",
-  description: `Estima la cuota de tu financiamiento con ${SITE.shortName}. No es una cifra oficial ni una aprobación bancaria.`,
+  title: "Calculadoras de importación y financiamiento",
+  description: `Estimaciones de ${SITE.shortName} para financiamiento e importación. No son cifras oficiales.`,
   path: "/calculadoras",
-  image: {
-    url: PAGE_HERO_IMAGES.financiamiento,
-    alt: PAGE_HERO_ALTS.financiamiento,
-  },
 });
 
 const CARDS = [
@@ -22,6 +16,16 @@ const CARDS = [
     href: "/calculadoras/financiamiento",
     title: "Financiamiento",
     copy: "Inicial, plazo y cuota estimada.",
+  },
+  {
+    href: "/calculadoras/importacion",
+    title: "Importación",
+    copy: "Partidas de referencia para una llegada estimada.",
+  },
+  {
+    href: "/calculadoras/importacion",
+    title: "Compra en EE. UU.",
+    copy: "Estima el costo total de una unidad para importar puesta en RD.",
   },
 ];
 
@@ -35,7 +39,6 @@ export default function CalculadorasPage() {
         image={PAGE_HERO_IMAGES.financiamiento}
         imageAlt={PAGE_HERO_ALTS.financiamiento}
       />
-      <TrustStrip />
       <Section className="section-light bg-[#f7f8fa]">
         <PageContainer>
           <SectionHeader
@@ -48,21 +51,14 @@ export default function CalculadorasPage() {
               <Link
                 key={card.title}
                 href={card.href}
-                className="group flex flex-col border border-[#e4e6ea] bg-white p-6 shadow-[0_10px_30px_-18px_rgba(10,42,94,0.25)] transition hover:border-[#c44d03]/50 hover:shadow-[0_24px_50px_-24px_rgba(10,42,94,0.35)] md:p-8"
+                className="group flex flex-col border border-[#e4e6ea] bg-white p-6 transition-colors duration-180 hover:border-[#08090b]/20 md:p-8"
                 style={{ borderRadius: "var(--radius-card)" }}
               >
-                <span
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white"
-                  style={{ backgroundColor: "#e85d04" }}
-                  aria-hidden="true"
-                >
-                  <Calculator className="h-5 w-5" />
-                </span>
-                <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight text-[#08090b]">
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-[#08090b]">
                   {card.title}
                 </h2>
                 <p className="mt-3 flex-1 text-base text-[#676a70]">{card.copy}</p>
-                <span className="btn-primary mt-6 w-full">
+                <span className="mt-6 inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-xl bg-[#08090b] px-4 text-[0.9375rem] font-bold text-white transition-colors group-hover:bg-[#12141a]">
                   Abrir
                 </span>
               </Link>
