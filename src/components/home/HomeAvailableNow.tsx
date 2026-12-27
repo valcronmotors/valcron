@@ -50,14 +50,18 @@ export function HomeAvailableNow({
             Ver el catálogo
           </Link>
         </div>
-        {vehicles.length > 0 ? (
-          <div className="mt-10 grid gap-5 pb-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {vehicles.map((vehicle) => (
-              <VehicleCard key={vehicle.id} vehicle={vehicle} />
-            ))}
-          </div>
-        ) : null}
       </div>
+      {/* Catálogo DE LADO A LADO también en la home (Gabriel, 2026-12-26):
+          fuera del gutter, tarjetas «edge» a todo el ancho — en móvil una
+          por fila ocupando la pantalla completa, con la foto 4:3 entera,
+          igual que la parrilla de /vehiculos. */}
+      {vehicles.length > 0 ? (
+        <div className="mt-10 grid min-w-0 gap-px border-y border-[#e8eaed] bg-[#e8eaed] sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+          {vehicles.map((vehicle) => (
+            <VehicleCard key={vehicle.id} vehicle={vehicle} tone="light" edge />
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }
