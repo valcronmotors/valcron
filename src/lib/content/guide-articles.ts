@@ -726,4 +726,301 @@ export const GUIDE_ARTICLES: ContentArticle[] = [
     ],
     cta: { href: "/importacion", label: "Cotizar un híbrido por encargo" },
   },
+  {
+    kind: "guide",
+    slug: "despues-de-ganar-la-subasta-transporte-flete-aduana",
+    title: "Después de ganar la subasta: transporte, flete marítimo y aduana, paso a paso",
+    seoTitle: "Qué pasa después de ganar una subasta en EE. UU.: grúa, flete y aduana",
+    description:
+      "Qué ocurre desde que ganas un vehículo en Copart o IAAI hasta que lo recibes en República Dominicana: pago y liberación, grúa interna, almacenaje, flete marítimo, Bill of Lading, despacho en la DGA y entrega.",
+    publishedAt: "2026-12-30",
+    updatedAt: "2026-12-30",
+    category: "Importación",
+    excerpt:
+      "Ganar la puja es solo el primer paso. Entre la subasta y tu garaje hay liberación, grúa, puerto, barco y aduana: esta guía recorre esa segunda mitad del proceso, que es donde se gana o se pierde dinero.",
+    hero: {
+      src: EDITORIAL.carrier.src,
+      alt: "Imagen ilustrativa de transporte terrestre de vehículos",
+    },
+    blocks: [
+      {
+        type: "p",
+        text: "La mayoría de las guías de importación terminan en el momento de la compra, como si el vehículo apareciera en República Dominicana por arte de magia. La realidad es que ganar la subasta abre una segunda cadena de pasos —pago, liberación, transporte interno, embarque, arribo y despacho— y cada uno tiene plazos y costos propios. Entender esa cadena es lo que separa una importación tranquila de una llena de recargos. En esta guía la recorremos completa, en el orden en que ocurre, con los documentos que se generan en cada etapa.",
+      },
+      { type: "h2", id: "pago-liberacion", text: "1. Pago de la subasta y liberación del vehículo" },
+      {
+        type: "p",
+        text: "Al cerrar la subasta, la casa (Copart o IAAI) emite la factura de venta con el precio de martillo más sus cargos: tarifa de comprador, cargos de manejo y servicios según el tipo de cuenta y el monto. Esa factura tiene una ventana corta de pago, normalmente de pocos días laborables. Pagar tarde genera recargos; no pagar puede significar perder la unidad y penalidades sobre la cuenta. Cuando el pago se confirma, la subasta libera el vehículo y entrega el título o el documento de propiedad que lo acompaña, que es la pieza que acredita la compra y que luego viaja en el expediente de exportación e importación.",
+      },
+      {
+        type: "p",
+        text: "En el modelo de encargo de Valcron Motors, este es el primer pago del cliente: la compra de su vehículo con los cargos de la subasta, documentados con la factura oficial. El cliente es dueño de la unidad desde este momento, aunque todavía esté físicamente en un patio de Estados Unidos.",
+      },
+      { type: "h2", id: "ventana-retiro", text: "2. La ventana de retiro y el almacenaje" },
+      {
+        type: "p",
+        text: "Las subastas no guardan vehículos gratis. Cada patio concede unos días sin costo para retirar la unidad y, a partir de ahí, cobra almacenaje por día. Por eso el transporte interno se coordina de inmediato: una grúa o un transportista autorizado recoge el vehículo en el patio —con la liberación y los datos del lote— y lo lleva al puerto de salida o al patio del consolidador. Si la unidad no enciende o no rueda, el equipo de carga es distinto y el costo también; ese dato se conoce desde la ficha (condición de manejo declarada) y debe estar en la cotización desde el principio, no aparecer como sorpresa.",
+      },
+      { type: "h2", id: "grua-interna", text: "3. Grúa interna: por qué se cotiza lote por lote" },
+      {
+        type: "p",
+        text: "Estados Unidos es grande y las subastas tienen patios en decenas de ciudades. Mover un vehículo desde un patio cercano al puerto no cuesta lo mismo que cruzarlo medio país. Por eso la grúa real se cotiza para ese lote específico: distancia, tipo de unidad y condición de manejo. Una cotización seria no usa una tarifa única de grúa para todos los vehículos; cuando la veas, pregunta de qué patio a qué puerto está calculada. La diferencia entre una grúa bien cotizada y una genérica puede ser de cientos de dólares en el costo total.",
+      },
+      { type: "h2", id: "flete-maritimo", text: "4. Flete marítimo y Bill of Lading" },
+      {
+        type: "p",
+        text: "Ya en el puerto o en el patio del consolidador, el vehículo espera su embarque. Los vehículos viajan en barco, solos en un contenedor o compartiendo espacio según la ruta y la naviera. Al embarcar se emite el Bill of Lading (conocimiento de embarque): el documento que acredita que la naviera recibió esa carga, con el vehículo identificado por su VIN, el puerto de salida y el de destino. Es una pieza central del expediente: sin Bill of Lading no hay despacho en destino. Los tiempos de tránsito dependen de la ruta —la costa este de EE. UU. es la más frecuente hacia República Dominicana— y de la frecuencia de salidas, así que el plazo total se estima con rangos honestos, no con fechas exactas prometidas.",
+      },
+      { type: "h2", id: "arribo-despacho", text: "5. Arribo al puerto dominicano y despacho en aduana" },
+      {
+        type: "p",
+        text: "Al llegar al puerto (Haina o Caucedo, según la ruta), comienza el despacho ante la Dirección General de Aduanas (DGA). Se presenta la declaración con el expediente completo: título o documento de compra, factura de la subasta, Bill of Lading y la identificación del importador. Aduana valora el vehículo —sobre el valor CIF: costo, seguro y flete— y liquida los gravámenes e impuestos que correspondan según la normativa y la tabla oficial vigente. Si el vehículo es híbrido y se va a reclamar el beneficio de la Ley 103-13, es aquí donde debe hacerse constar, con la constancia del fabricante en el expediente. Completado el pago y la verificación, aduana autoriza la salida del puerto.",
+      },
+      {
+        type: "p",
+        text: "Este tramo es el segundo gran pago del proceso: impuestos y gastos de despacho y puerto, cada uno con su comprobante oficial. Ningún gestor serio te pide ese dinero «a ciegas» antes de que exista la liquidación de aduana correspondiente a tu vehículo.",
+      },
+      { type: "h2", id: "primera-placa-entrega", text: "6. Primera placa, registro y entrega" },
+      {
+        type: "p",
+        text: "Con el vehículo fuera del puerto se gestiona su registro y la primera placa ante la DGII, con el impuesto de primera placa calculado sobre el valor que fija la tabla oficial para ese vehículo. Completado el registro, la unidad queda legalmente en el país a nombre de su comprador. La entrega se hace con revisión conjunta: se compara el VIN, el título y el estado físico contra lo documentado en la compra, y se entregan los documentos del expediente. De la compra a la entrega, el plazo habitual completo ronda de 30 a 45 días, según la sede de la subasta y la ruta marítima.",
+      },
+      {
+        type: "callout",
+        title: "La idea que resume todo el proceso",
+        text: "Cada etapa genera un documento y un comprobante de pago. Si en algún punto te piden dinero sin documento que lo respalde, detente y pregunta. En Valcron los pagos se hacen por etapas, contra el avance real, y cada partida de tu cotización corresponde a uno de estos pasos.",
+      },
+      {
+        type: "p",
+        text: "Si estás evaluando un lote concreto, el siguiente paso natural es leer cómo se interpreta su ficha en la [guía para leer una publicación de Copart o IAA](/guias/leer-publicacion-copart-iaa) y cómo se compone el costo total en la [guía de cálculo de costo total](/guias/calcular-costo-total-importar-vehiculo).",
+      },
+    ],
+    faq: [
+      {
+        question: "¿Cuánto tarda todo el proceso desde que gano la subasta?",
+        answer:
+          "El plazo habitual es de 30 a 45 días desde la compra hasta la entrega en RD, según la sede de la subasta, la grúa y la ruta marítima. La etapa de aduana depende de la liquidación y la verificación de cada vehículo.",
+      },
+      {
+        question: "¿Qué es el Bill of Lading y por qué importa?",
+        answer:
+          "Es el conocimiento de embarque que emite la naviera: acredita que tu vehículo, identificado por su VIN, fue recibido para transporte marítimo. Forma parte del expediente y es requisito para el despacho en el puerto dominicano.",
+      },
+      {
+        question: "¿Qué pasa si la grúa tarda en recoger el vehículo?",
+        answer:
+          "La subasta cobra almacenaje por día una vez vence la ventana gratuita de retiro. Por eso el transporte interno se coordina inmediatamente después del pago de la factura de venta.",
+      },
+      {
+        question: "¿Los pagos se hacen todos al principio?",
+        answer:
+          "No. Se pagan por etapas: primero la compra y los cargos de subasta; después transporte y flete; al llegar, impuestos, despacho y placa. Cada etapa con su documento.",
+      },
+    ],
+    related: [
+      { kind: "guide", slug: "importar-vehiculo-estados-unidos-republica-dominicana" },
+      { kind: "guide", slug: "calcular-costo-total-importar-vehiculo" },
+      { kind: "guide", slug: "golpe-leve-danos-que-debes-evitar-al-importar" },
+    ],
+    cta: { href: "/vehiculos", label: "Ver vehículos disponibles para importar" },
+  },
+  {
+    kind: "guide",
+    slug: "golpe-leve-danos-que-debes-evitar-al-importar",
+    title: "Golpe leve de verdad: qué daños revisar y cuáles descartan un vehículo de subasta",
+    seoTitle: "Golpe leve al importar: daños aceptables y daños que debes evitar",
+    description:
+      "Qué significa realmente golpe leve en un vehículo de subasta, qué daños son reparables sin drama (rayones, abolladuras, piezas de carrocería) y cuáles deben descartar la unidad: daño estructural, inundación, fuego, airbags y títulos no exportables.",
+    publishedAt: "2026-12-30",
+    updatedAt: "2026-12-30",
+    category: "Subastas",
+    excerpt:
+      "«Golpe leve» se escribe fácil en cualquier anuncio. Esta guía explica cómo se verifica: qué miramos en las fotos y el reporte del lote, qué daños pasan nuestro filtro y cuáles sacan un vehículo de la lista sin discusión.",
+    hero: {
+      src: EDITORIAL.cabin.src,
+      alt: "Detalle de carrocería de un vehículo, fotografía ilustrativa de inspección",
+    },
+    blocks: [
+      {
+        type: "p",
+        text: "En las subastas de Estados Unidos, buena parte de los vehículos que se venden con título salvage tienen algo en común: el daño que los llevó ahí es menor que el susto que da la palabra «salvage». Pero no todos. Entre un rayón de estacionamiento y un chasis torcido hay un mundo de diferencia, y confundirlos es el error más caro al importar. En Valcron Motors solo publicamos unidades de golpe leve verificado; esta guía explica qué entendemos por golpe leve, cómo lo comprobamos y qué daños descartan un vehículo de inmediato.",
+      },
+      { type: "h2", id: "que-es-golpe-leve", text: "Qué es golpe leve (y qué no)" },
+      {
+        type: "p",
+        text: "Golpe leve es daño concentrado en piezas reemplazables o reparables de la carrocería, sin compromiso de la estructura que protege a los ocupantes ni de los sistemas de seguridad. En la práctica hablamos de rayones y abolladuras menores, guardafangos o bumpers golpeados, una puerta o un cristal afectado, faros o espejos rotos. Son daños que se ven en las fotos, se cotizan con facilidad y no esconden una segunda historia debajo. Lo contrario de golpe leve no es «golpe fuerte» en abstracto: es cualquier daño que comprometa estructura, seguridad o funcionamiento esencial, o cuyo alcance real no se pueda verificar con la información del lote.",
+      },
+      { type: "h2", id: "danos-aceptables", text: "Daños que normalmente pasan el filtro" },
+      {
+        type: "ul",
+        items: [
+          "Rayones y abolladuras menores en paneles exteriores.",
+          "Golpe localizado en bumper, guardafango, puerta o tapa de baúl, sin desplazamiento visible de la estructura.",
+          "Faros, espejos o cristales afectados por el mismo evento.",
+          "Daño declarado como «minor dents/scratches» en el reporte de la subasta, coherente con la galería de fotos.",
+          "Vehículos declarados «Run and Drive» por la subasta, que encienden y se mueven por sus medios en el patio.",
+        ],
+      },
+      {
+        type: "p",
+        text: "La clave es la coherencia: lo que dice el reporte del lote debe verse en las fotos. Si el reporte habla de un golpe frontal leve pero la galería muestra el frente desplazado, la unidad sale de la lista. La galería completa —exterior, interior, motor y odómetro— es la primera fuente; el texto del lote, la segunda.",
+      },
+      { type: "h2", id: "danos-que-descartan", text: "Daños que descartan la unidad, sin excepción" },
+      {
+        type: "ul",
+        items: [
+          "Daño estructural: chasis o compacto torcido, pilares deformados, techo aplastado.",
+          "Inundación: marcas de agua, óxido interior o daño eléctrico asociado; sus fallas aparecen meses después.",
+          "Fuego: aunque sea parcial, compromete cableado y materiales de forma impredecible.",
+          "Airbags desplegados junto a golpe frontal importante: señal de impacto de energía alta.",
+          "Daño mecánico mayor declarado (motor o transmisión) cuando no es verificable ni cotizable de antemano.",
+          "Título con restricciones de exportación o de registro (por ejemplo, documentos que no permiten exportar o solo sirven para piezas).",
+          "Fotos insuficientes o inconsistentes con el reporte: lo que no se puede verificar, no se compra.",
+        ],
+      },
+      { type: "h2", id: "condicion-manejo", text: "La condición de manejo también habla" },
+      {
+        type: "p",
+        text: "Las subastas declaran cómo está la unidad en el patio: si enciende y se mueve (Run and Drive), si enciende pero no se mueve, o si está estacionaria. Para importar con seguridad trabajamos con unidades que encienden y se desplazan, porque eso reduce la incertidumbre mecánica y simplifica la grúa y la carga. Una unidad que no enciende puede ser una ganga o una caja de sorpresas; sin inspección presencial, la decisión prudente es dejarla pasar.",
+      },
+      { type: "h2", id: "como-evaluamos", text: "Cómo lo evalúa Valcron antes de publicar" },
+      {
+        type: "p",
+        text: "Nuestro proceso de evaluación revisa cada lote en cuatro capas. Primero, la galería completa de fotos, una por una, buscando el alcance real del golpe y señales de los daños que descartan. Segundo, el reporte del lote: tipo de daño primario y secundario, tipo de título, condición de manejo y lectura del odómetro. Tercero, la grúa real de ese patio al puerto, porque un vehículo barato con una grúa carísima deja de ser negocio. Cuarto, el cálculo de impuestos y placa con la tabla oficial y la comparación contra el mercado dominicano: si el total no deja un beneficio real para el cliente, la unidad no se publica aunque el golpe sea leve. Puedes ver el método completo en la guía de [cómo leer una publicación de Copart o IAA](/guias/leer-publicacion-copart-iaa) y en el artículo de [cómo evaluar un vehículo de subasta antes de ofertar](/blog/evaluar-vehiculo-subasta-antes-de-ofertar).",
+      },
+      {
+        type: "callout",
+        title: "Regla práctica para cualquier comprador",
+        text: "Si no puedes explicar con las fotos dónde está el golpe, cuánto costaría repararlo y qué título trae la unidad, todavía no estás listo para pujar por ella. La prisa es el impuesto más caro de las subastas.",
+      },
+      {
+        type: "p",
+        text: "Y un matiz importante: Valcron no es un taller. Evaluamos y documentamos el daño con la información oficial del lote para que decidas con los ojos abiertos; la reparación, cuando la unidad la necesita, se planifica aparte y con el alcance que muestran las fotos y el reporte, sin prometer montos cerrados sobre daños que aún no ha visto un técnico en persona.",
+      },
+    ],
+    faq: [
+      {
+        question: "¿Un vehículo con título salvage siempre tiene un golpe fuerte?",
+        answer:
+          "No. Salvage describe la decisión de la aseguradora de declarar pérdida, muchas veces por el costo de reparar en EE. UU. Hay unidades salvage con rayones y abolladuras menores; por eso se evalúa el golpe real, no solo la etiqueta del título.",
+      },
+      {
+        question: "¿Aceptan vehículos que no encienden?",
+        answer:
+          "No publicamos unidades que no enciendan y se desplacen. Sin inspección presencial, una unidad estacionaria esconde demasiada incertidumbre mecánica y encarece grúa y manejo.",
+      },
+      {
+        question: "¿Qué daño es el más peligroso de subestimar?",
+        answer:
+          "La inundación y el daño estructural. La primera falla tarde y por la electrónica; el segundo compromete la seguridad y no se «endereza» con un buen chapistero.",
+      },
+    ],
+    related: [
+      { kind: "guide", slug: "leer-publicacion-copart-iaa" },
+      { kind: "blog", slug: "evaluar-vehiculo-subasta-antes-de-ofertar" },
+      { kind: "guide", slug: "despues-de-ganar-la-subasta-transporte-flete-aduana" },
+    ],
+    cta: { href: "/vehiculos", label: "Ver vehículos de golpe leve verificados" },
+  },
+  {
+    kind: "guide",
+    slug: "primera-placa-e-impuestos-vehiculo-importado-rd",
+    title: "Impuestos de importación y primera placa en República Dominicana: guía general por partidas",
+    seoTitle: "Impuestos al importar un vehículo a RD y primera placa DGII, explicados",
+    description:
+      "Cómo se componen los impuestos de un vehículo importado en República Dominicana: valoración CIF en la DGA, gravámenes, ITBIS, gastos de despacho e impuesto de primera placa de la DGII según la tabla oficial, con el beneficio de la Ley 103-13 para híbridos. Sin cifras prometidas por modelo.",
+    publishedAt: "2026-12-30",
+    updatedAt: "2026-12-30",
+    category: "Importación",
+    excerpt:
+      "«¿Y cuánto paga de impuestos?» es la pregunta que decide si importar conviene. Esta guía explica cada partida —qué es, quién la cobra y sobre qué valor se calcula— para que leas cualquier cotización sin humo.",
+    hero: {
+      src: EDITORIAL.sedan.src,
+      alt: "Sedán familiar en un entorno urbano, fotografía ilustrativa",
+    },
+    blocks: [
+      {
+        type: "p",
+        text: "Ninguna importación se puede juzgar por el precio de compra. Entre la subasta en Estados Unidos y la placa dominicana hay una cadena de impuestos y gastos que, sumados, definen si la operación conviene. Esta guía explica esa cadena partida por partida, en términos generales: qué es cada cargo, qué institución lo cobra y sobre qué base se calcula. No publicamos montos exactos por modelo porque dependen del vehículo concreto y de la tabla oficial vigente al momento del despacho; lo que sí puedes exigir —y lo que hacemos en cada cotización— es el cálculo hecho con esa tabla antes de decidir.",
+      },
+      { type: "h2", id: "valor-cif", text: "La base de todo: el valor CIF" },
+      {
+        type: "p",
+        text: "Aduana no calcula los impuestos solo sobre lo que pagaste en la subasta. La base principal es el valor CIF: el costo del vehículo más el seguro y el flete hasta el puerto dominicano. Sobre ese valor la Dirección General de Aduanas (DGA) liquida los tributos de la importación. Por eso dos vehículos comprados al mismo precio pueden pagar distinto: si uno viene de un puerto lejano con flete mayor, su CIF también es mayor. También por eso la grúa interna y el flete no son «gastos menores»: forman parte de la base sobre la que se calcula lo demás.",
+      },
+      { type: "h2", id: "partidas-aduana", text: "Partidas del despacho en aduana" },
+      {
+        type: "ul",
+        items: [
+          "Gravamen arancelario: el impuesto de importación propiamente dicho, según la clasificación del vehículo en el arancel dominicano.",
+          "ITBIS: el impuesto a la transferencia de bienes industrializados y servicios que la normativa aplica a la importación, calculado según las reglas vigentes para vehículos.",
+          "Impuestos selectivos u otros cargos que la legislación asigne a determinadas categorías de vehículos, cuando apliquen.",
+          "Servicios y tasas portuarias: manejo, almacenaje del puerto y servicios de la terminal mientras dura el despacho.",
+          "Gestión de despacho: el trabajo del agente de aduanas que presenta la declaración, reúne el expediente y mueve el proceso hasta la autorización de salida.",
+        ],
+      },
+      {
+        type: "p",
+        text: "La DGA verifica el valor declarado contra sus referencias y la documentación del expediente: factura de compra, título y Bill of Lading. Declarar por debajo no es un atajo: es la vía rápida a una reliquidación con recargos y a un vehículo retenido. La importación formal paga lo que la tabla y la ley dicen, con comprobantes oficiales de cada pago.",
+      },
+      { type: "h2", id: "primera-placa", text: "La primera placa: el impuesto de registro de la DGII" },
+      {
+        type: "p",
+        text: "Despachado el vehículo, falta registrarlo. La primera placa es el impuesto que cobra la Dirección General de Impuestos Internos (DGII) por la primera inscripción del vehículo en el país, y se calcula sobre el valor que la propia DGII asigna a ese vehículo en su tabla oficial de valores, no sobre lo que tú hayas pagado en la subasta. Es un punto que sorprende a muchos importadores primerizos: el impuesto de placa puede ser una de las partidas grandes del total, y se conoce de antemano consultando la tabla para ese año, marca y modelo. Una vez pagado y completado el registro, el vehículo queda con su placa y su matrícula a nombre del comprador, listo para circular y asegurarse.",
+      },
+      {
+        type: "p",
+        text: "Como referencia de orden —no como cifra de tu caso— conviene saber que además del impuesto de primera placa existen costos menores asociados: emisión de la placa y la matrícula, marbete y las inspecciones o requisitos que el registro exija en el momento. Todo eso se incluye como partidas separadas en una cotización seria.",
+      },
+      { type: "h2", id: "hibridos-103-13", text: "Híbridos: el beneficio de la Ley 103-13" },
+      {
+        type: "p",
+        text: "La Ley 103-13 de incentivo a las energías renovables contempla para los vehículos híbridos una reducción del 50 % que puede alcanzar tanto a tributos de la importación como al impuesto de primera placa. La palabra clave es «puede»: el beneficio no es automático. Hay que reclamarlo en el despacho de aduana y de nuevo en el registro, respaldado por la constancia del fabricante que acredita la tecnología híbrida de la unidad. Quien no lo reclama en el momento correcto, lo pierde. Lo desarrollamos en la [guía de vehículos híbridos y Ley 103-13](/guias/hibridos-ley-103-13).",
+      },
+      { type: "h2", id: "como-se-arma-total", text: "Cómo se arma el costo total, en orden" },
+      {
+        type: "ol",
+        items: [
+          "Compra en subasta: precio de martillo más los cargos de la casa de subasta.",
+          "Transporte interno en EE. UU.: grúa del patio al puerto, cotizada para ese lote.",
+          "Flete marítimo y seguro de transporte hasta el puerto dominicano.",
+          "Impuestos y gastos de aduana: gravámenes sobre el CIF, ITBIS si aplica, tasas portuarias y gestión de despacho.",
+          "Registro: impuesto de primera placa según la tabla de la DGII y costos de emisión.",
+          "Gestión del dealer importador: en Valcron, una gestión única de US$1,000 por toda la gestión de importación, más el servicio de dealer en RD.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Con esas seis partidas sobre la mesa, la comparación honesta es contra el precio de ese mismo vehículo ya en el mercado dominicano. Si el total importado no deja un beneficio real frente a comprar local, la recomendación correcta es no importar esa unidad. Esa es exactamente la prueba que aplicamos antes de publicar cada ficha y antes de pujar por encargo, y puedes reproducirla con nuestra [guía para calcular el costo total aproximado](/guias/calcular-costo-total-importar-vehiculo) y la [calculadora de importación](/calculadoras/importacion).",
+      },
+      {
+        type: "callout",
+        title: "Lo que sí debes exigir en cualquier cotización",
+        text: "Cada impuesto identificado por su nombre y su institución (DGA o DGII), la base sobre la que se calculó y el comprobante oficial cuando se pague. «Impuestos incluidos» sin desglose es una frase, no una cotización.",
+      },
+    ],
+    faq: [
+      {
+        question: "¿Pueden decirme el impuesto exacto de un modelo antes de comprarlo?",
+        answer:
+          "Se puede calcular una estimación seria con la tabla oficial de la DGII y la valoración de aduana para ese vehículo, y eso es lo que incluye la cotización. La liquidación definitiva la emite la DGA al despachar la unidad, por eso ningún sitio responsable promete una cifra cerrada e inamovible por modelo.",
+      },
+      {
+        question: "¿El impuesto de primera placa se paga una sola vez?",
+        answer:
+          "Sí: es el impuesto de la primera inscripción del vehículo importado. Los traspasos posteriores tienen su propio tratamiento y no repiten ese impuesto; el marbete, en cambio, se renueva periódicamente como en cualquier vehículo.",
+      },
+      {
+        question: "¿Un híbrido paga la mitad de todo?",
+        answer:
+          "No de todo: la Ley 103-13 contempla una reducción del 50 % en tributos específicos de la importación y en la primera placa, siempre que se reclame correctamente con la constancia del fabricante. El flete, la grúa y los servicios no llevan esa reducción.",
+      },
+    ],
+    related: [
+      { kind: "guide", slug: "calcular-costo-total-importar-vehiculo" },
+      { kind: "guide", slug: "hibridos-ley-103-13" },
+      { kind: "guide", slug: "despues-de-ganar-la-subasta-transporte-flete-aduana" },
+    ],
+    cta: { href: "/calculadoras/importacion", label: "Estimar el costo de una importación" },
+  },
 ];

@@ -32,6 +32,7 @@ import {
   parseQuoteBreakdown,
 } from "@/lib/vehicles/quote-breakdown";
 import { FavoriteButton } from "@/components/public/FavoriteButton";
+import { VehicleImportGuide } from "@/components/public/VehicleImportGuide";
 import { saleDateInfo } from "@/lib/auctions/sale-date";
 import type { PublicVehicle } from "@/types/vehicle";
 
@@ -358,6 +359,13 @@ export function PublicVehicleDetail({
           </section>
         ) : null}
 
+        {/* Bloque editorial permanente (2026-12-30): contenido original del
+            proceso de importación en cada ficha de subasta. */}
+        <VehicleImportGuide
+          auction
+          hybrid={/hybrid|híbrido|hibrido/i.test(vehicle.fuelType ?? "")}
+        />
+
         {/* Transformación 2026-12-22, Fase 5: guías enlazadas desde la ficha. */}
         <section className="mt-16">
           <h2 className="font-display text-2xl font-bold tracking-tight text-[#08090b]">
@@ -590,6 +598,13 @@ export function PublicVehicleDetail({
             <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-[#3a3d42]">{description}</p>
           </section>
         ) : null}
+
+        {/* Bloque editorial permanente (2026-12-30): contenido original del
+            proceso de importación también en fichas de inventario local. */}
+        <VehicleImportGuide
+          auction={false}
+          hybrid={/hybrid|híbrido|hibrido/i.test(vehicle.fuelType ?? "")}
+        />
 
         {!sold ? (
           <section

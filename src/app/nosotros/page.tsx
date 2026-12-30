@@ -131,6 +131,58 @@ export default function NosotrosPage() {
         </PageContainer>
       </Section>
 
+      <Section className="section-light bg-white" tight>
+        <PageContainer>
+          <SectionHeader
+            kicker="Cómo trabajamos"
+            title="Así trabajamos cada importación"
+          />
+          <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-10">
+            <div className="space-y-4 text-[length:var(--text-body-lg)] leading-relaxed text-[#3c3f45]">
+              <p>
+                Cada vehículo que publicamos pasa primero por una evaluación
+                individual: revisamos la galería completa del lote, el tipo de
+                título y el tipo de golpe, y descartamos daño severo, inundación,
+                fuego y daño estructural. Si la unidad no deja un beneficio real
+                para el cliente frente al mercado dominicano, no se publica.
+              </p>
+              <p>
+                Cuando un cliente encarga una importación, los costos se presentan
+                por partida —compra, cargos de subasta, grúa, flete, impuestos y
+                placa— y los pagos se hacen por etapas, contra el avance del
+                proceso. El vehículo viaja y se registra con documentos a nombre
+                del comprador, y nuestro equipo da seguimiento hasta la entrega
+                en República Dominicana.
+              </p>
+            </div>
+            <div className="space-y-4 text-[length:var(--text-body-lg)] leading-relaxed text-[#3c3f45]">
+              <p>
+                Publicamos guías propias para que decidas con información, no con
+                presión: cómo funciona el encargo, cómo se lee una ficha de
+                subasta, qué pasa después de ganar la puja y cómo se calculan los
+                impuestos y la primera placa. Puedes leerlas en la sección de{" "}
+                <Link href="/guias" className="font-semibold text-[#08090b] underline underline-offset-4">
+                  guías de importación
+                </Link>{" "}
+                y resolver dudas frecuentes en{" "}
+                <Link href="/preguntas-frecuentes" className="font-semibold text-[#08090b] underline underline-offset-4">
+                  preguntas frecuentes
+                </Link>
+                .
+              </p>
+              <p>
+                Visítanos en Av. Principal No. 20, Santo Domingo Este, de{" "}
+                <strong className="text-[#08090b]">
+                  lunes a viernes de 10:00 AM a 8:00 PM y sábados de 10:00 AM a
+                  3:00 PM
+                </strong>
+                , o escríbenos por WhatsApp al {SITE.whatsappDisplay}.
+              </p>
+            </div>
+          </div>
+        </PageContainer>
+      </Section>
+
       <BusinessLocation variant="full" heading="Nuestra ubicación" />
     </main>
   );
